@@ -5,6 +5,7 @@ from dd.autoref import BDD
 import graphviz
 
 import pytest
+from dd import cudd
 from qiskit import QuantumCircuit
 from qiskit.circuit import classical_function,  Int1
 
@@ -17,26 +18,32 @@ from circuit_to_logic import *
 class CircuitToLogicTests(object):
 
     def test_and(self):
-        assert and_string('True', 'True') == 'True'
-        assert and_string('True', 'False') == 'False'
-        assert and_string('False', 'True') == 'False'
-        assert and_string('False', 'False') == 'False'
-        assert and_string('False', 'q0') == 'False'
-        assert and_string('q0', 'False') == 'False'
-        assert and_string('q0', 'q1') == '( q0 /\\ q1 )'
+        bdd = cudd.BDD()
+        bdd.declare('q0','q1')
+
+        assert and_bdd(bdd.add_expr('True'), bdd.add_expr('True')) == bdd.add_expr('True')
+        assert and_bdd(bdd.add_expr('True'), bdd.add_expr('False')) == bdd.add_expr('False')
+        assert and_bdd(bdd.add_expr('False'), bdd.add_expr('True')) == bdd.add_expr('False')
+        assert and_bdd(bdd.add_expr('False'), bdd.add_expr('False')) == bdd.add_expr('False')
+        assert and_bdd(bdd.add_expr('False'), bdd.add_expr('q0')) == bdd.add_expr('False')
+        assert and_bdd(bdd.add_expr('q0'), bdd.add_expr('False')) == bdd.add_expr('False')
+        assert and_bdd(bdd.add_expr('q0'), bdd.add_expr('q1')) == bdd.add_expr('( q0 /\\ q1 )')
 
     def test_or(self):
-        assert or_string('True', 'True') == 'True'
-        assert or_string('True', 'False') == 'True'
-        assert or_string('False', 'True') == 'True'
-        assert or_string('False', 'False') == 'False'
-        assert or_string('False', 'q0') == 'q0'
-        assert or_string('q0', 'False') == 'q0'
-        assert or_string('q0', 'q1') == '( q0 \\/ q1 )'
+        bdd = cudd.BDD()
+        bdd.declare('q0','q1')
+
+        assert or_bdd(bdd.add_expr('True'), bdd.add_expr('True')) == bdd.add_expr('True')
+        assert or_bdd(bdd.add_expr('True'), bdd.add_expr('False')) == bdd.add_expr('True')
+        assert or_bdd(bdd.add_expr('False'), bdd.add_expr('True')) == bdd.add_expr('True')
+        assert or_bdd(bdd.add_expr('False'), bdd.add_expr('False')) == bdd.add_expr('False')
+        assert or_bdd(bdd.add_expr('False'), bdd.add_expr('q0')) == bdd.add_expr('q0')
+        assert or_bdd(bdd.add_expr('q0'), bdd.add_expr('False')) == bdd.add_expr('q0')
+        assert or_bdd(bdd.add_expr('q0'), bdd.add_expr('q1')) == bdd.add_expr('( q0 \\/ q1 )')
 
 
     def test_not(self):
-        bdd = BDD()
+        bdd = cudd.BDD()
         bdd.declare('q0')
 
         qc = QuantumCircuit(1)
@@ -53,7 +60,7 @@ class CircuitToLogicTests(object):
 
 
     def test_cnot(self):
-        bdd = BDD()
+        bdd = cudd.BDD()
         bdd.declare('q0','q1')
 
         qc = QuantumCircuit(2)
@@ -69,7 +76,7 @@ class CircuitToLogicTests(object):
         
 
     def test_mct(self):
-        bdd = BDD()
+        bdd = cudd.BDD()
         bdd.declare('q0','q1','q2')
 
         qc = QuantumCircuit(3)
@@ -84,8 +91,8 @@ class CircuitToLogicTests(object):
         for i in range(len(bdd_exp_list)):
             assert bdd_exp_list[i] == bdd_act_list[i], (bdd_exp_list[i], bdd_act_list[i])
 
-    def not_test_mpmct(self):
-        bdd = BDD()
+    def dont_test_mpmct(self):
+        bdd = cudd.BDD()
         bdd.declare('q0','q1','q2','q3')
 
         @classical_function
@@ -108,7 +115,7 @@ class CircuitToLogicTests(object):
             
     def test_circ(self):
         # example Qiskit Circuit
-        bdd = BDD()
+        bdd = cudd.BDD()
         bdd.declare('q0','q1','q2')
 
         qc = QuantumCircuit(3)

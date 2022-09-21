@@ -1,6 +1,9 @@
-from qiskit import QuantumCircuit
 
+from dd import autoref as _bdd
 
+from qiskit import QuantumRegister, ClassicalRegister, QuantumCircuit
+from qiskit.tools.visualization import circuit_drawer
+import math
 def retrieve_gates(qc):
 
     # Takes a QuantumCircuit object as input, and returns a list of gates in the circuit, in the order they act in the circuit.
@@ -21,7 +24,6 @@ def retrieve_gates(qc):
 
 
 def not_bdd(qubit):
-
     # Takes a qubit as input, and returns the string representation of the NOT gate on that qubit
     # Brackets are added to prevent ambiguity in the string representation of
     # the circuit
@@ -32,25 +34,26 @@ def not_bdd(qubit):
     qubit = '( ~ ' + qubit + ' )'
     return qubit
 
-def and_bdd(qubit_one, qubit_two):
 
+def and_bdd(qubit_one, qubit_two):
     # Takes a qubit as input, and returns the string representation of the NOT gate on that qubit
     # Brackets are added to prevent ambiguity in the string representation of
     # the circuit
-
-    if (qubit_one == 'False') or (qubit_two == 'False'):
-        return 'False'
-
-    if (qubit_one == 'True'):
-        return qubit_two
-    if (qubit_two == 'True'):
-        return qubit_one
-    qubit = '( '+ qubit_one + ' /\\ ' + qubit_two + ' )'
+    return qubit_one & qubit_two;
     
-    return qubit
+    # if (qubit_one == 'False') or (qubit_two == 'False'):
+    #     return 'False'
+
+    # if (qubit_one == 'True'):
+    #     return qubit_two
+    # if (qubit_two == 'True'):
+    #     return qubit_one
+    # qubit = '( ' + qubit_one + ' /\\ ' + qubit_two + ' )'
+
+    # return qubit
+
 
 def or_bdd(qubit_one, qubit_two):
-
     # Takes a qubit as input, and returns the string representation of the NOT gate on that qubit
     # Brackets are added to prevent ambiguity in the string representation of
     # the circuit
@@ -61,47 +64,54 @@ def or_bdd(qubit_one, qubit_two):
         return qubit_two
     if (qubit_two == 'False'):
         return qubit_one
-    
-    qubit = '( '+ qubit_one + ' \\/ ' + qubit_two + ' )'
+
+    qubit = '( ' + qubit_one + ' \\/ ' + qubit_two + ' )'
     return qubit
+
 
 def cnot_bdd(qubit_control, qubit_target):
     qubit_target = ' ( ( ~ ' + qubit_target + ' ) /\\ ' + qubit_control + \
-        ' ) \\/ ( ' + qubit_target + ' /\\ ( ~ ' + qubit_control + ' ) )'
+                   ' ) \\/ ( ' + qubit_target + ' /\\ ( ~ ' + qubit_control + ' ) )'
     return qubit_target
 
 
 def toffoli_bdd(qubit_control_one, qubit_control_two, qubit_target):
-
     # Takes a qubit as input, and returns the string representation of the Toffoli gate with first two arguments as control bits and the third as target bits
     # Brackets are added to prevent ambiguity in the string representation of
     # the circuit
 
     qubit_target = ' ( ( ~ ' + qubit_target + ' )' + ' /\\ ( ' + qubit_control_one + ' /\\ ' + qubit_control_two + ' ) ) ' + \
-        '\\/ ( ' + qubit_target + ' /\\' + ' ( ~ ( ' + qubit_control_one + ' /\\ ' + qubit_control_two + ' ) ) )'
+                   '\\/ ( ' + qubit_target + ' /\\' + ' ( ~ ( ' + qubit_control_one + ' /\\ ' + qubit_control_two + ' ) ) )'
     return qubit_target
 
 
-def get_qc_bdd(qc,bdd):
-    gate_list = retrieve_gates(qc)
-    # prepares the initial state of qubits
-    qubit_states = []
-    for i in range(len(qc.qubits)):
-        qubit_states.append('q' + str(i))
 
-    # applies the circuit gates to the qubits and modifies the qubit_states
-    # list in place
+def get_qc_bdd(qc):
+    # 量子回路をbddに変換
+    qubit = []
+    bdd = _bdd.BDD()
+
+    for i in range(qc.num_qubits):
+        name = "q"+str(i)
+        bdd.declare(name)
+        qubit.append(name)
+        # 変数としての量子ビット、変数宣言
+    gate_list = retrieve_gates(qc)
+    # すべてのドアを手に入れる
     for gate in gate_list:
-        if gate[0] == 'ccx':
-            qubit_states[gate[1][2]] = toffoli_bdd(
-                qubit_states[gate[1][0]], qubit_states[gate[1][1]], qubit_states[gate[1][2]])
-        elif gate[0] == 'x':
-            qubit_states[gate[1][0]] = not_bdd(qubit_states[gate[1][0]])
+        if gate[0] == "h":
+            qubit[gate[1][0]] = not_bdd(qubit[gate[1][0]])
         elif gate[0] == 'cx':
-            qubit_states[gate[1][1]] = cnot_bdd(
-                qubit_states[gate[1][0]], qubit_states[gate[1][1]])
-    
+            qubit[gate[1][1]] = cnot_bdd(
+                qubit[gate[1][0]], qubit[gate[1][1]])
+        if gate[0] == 'ccx':
+            qubit[gate[1][2]] = toffoli_bdd(
+                qubit[gate[1][0]], qubit[gate[1][1]], qubit[gate[1][2]])
+    # ゲートに従って量子ビットの論理関係を構築する
+
     bdd_list = []
-    for i in range(len(qc.qubits)):
-        bdd_list.append(bdd.add_expr(qubit_states[i]))
+    for formula in qubit:
+       bdd_list.append(bdd.add_expr(formula))
+       # bdd ノードの作成
+
     return bdd_list
