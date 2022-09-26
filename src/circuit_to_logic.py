@@ -32,7 +32,6 @@ def not_bdd(qubit):
     # the circuit
     # 入力として量子ビットを受け取り、その量子ビットのNOTゲートを文字列で表現して返す
     # 回路の文字列表現が曖昧にならないように、括弧が追加されています。
-    # 回路
     if (qubit == 'True'):
         return 'False'
     if (qubit == 'False'):
@@ -44,9 +43,8 @@ def not_bdd(qubit):
 def and_bdd(qubit_one, qubit_two):
     # 入力として量子ビットを受け取り、その量子ビットのANDゲートを文字列で表現して返す
     # 回路の文字列表現が曖昧にならないように、括弧が追加されています。
-    # 回路
     return qubit_one & qubit_two;
-    
+
     # if (qubit_one == 'False') or (qubit_two == 'False'):
     #     return 'False'
 
@@ -62,7 +60,6 @@ def and_bdd(qubit_one, qubit_two):
 def or_bdd(qubit_one, qubit_two):
     # 入力として量子ビットを受け取り、その量子ビットの OR ゲートを文字列で表現して返す
     # 回路の文字列表現が曖昧にならないように、括弧が追加されています。
-    # 回路
     if (qubit_one == 'True') or (qubit_two == 'True'):
         return 'True'
 
@@ -77,8 +74,7 @@ def or_bdd(qubit_one, qubit_two):
 
 def cnot_bdd(qubit_control, qubit_target):
     # 入力として量子ビットを受け取り、最初の量子ビットを コントロールビット、2番目の量子ビットをターゲットビットとするcnotゲートの文字列表現を返す。
-    # 文字列表現が曖昧にならないように括弧が追加されています。
-    # 回路
+    # 回路の文字列表現が曖昧にならないように括弧が追加されています。
     qubit_target = ' ( ( ~ ' + qubit_target + ' ) /\\ ' + qubit_control + \
                    ' ) \\/ ( ' + qubit_target + ' /\\ ( ~ ' + qubit_control + ' ) )'
     return qubit_target
@@ -89,8 +85,7 @@ def toffoli_bdd(qubit_control_one, qubit_control_two, qubit_target):
     # Brackets are added to prevent ambiguity in the string representation of
     # the circuit
     # 入力として量子ビットを受け取り、最初の2つの量子ビットを コントロールビット、3番目の量子ビットをターゲットビットとするToffoliゲートの文字列表現を返す。
-    # 文字列表現が曖昧にならないように括弧が追加されています。
-    # 回路
+    # 回路の文字列表現が曖昧にならないように括弧が追加されています。
     qubit_target = ' ( ( ~ ' + qubit_target + ' )' + ' /\\ ( ' + qubit_control_one + ' /\\ ' + qubit_control_two + ' ) ) ' + \
                    '\\/ ( ' + qubit_target + ' /\\' + ' ( ~ ( ' + qubit_control_one + ' /\\ ' + qubit_control_two + ' ) ) )'
     return qubit_target
@@ -107,8 +102,8 @@ def get_qc_bdd(qc):
         bdd.declare(name)
         qubit.append(name)
         # 変数としての量子ビット、変数宣言
-    gate_list = retrieve_gates(qc)
-    # すべてのドアを手に入れる
+    gate_list = retrieve_gates(qc)  # すべてのゲート情報を取得
+    # ゲートに従って量子ビットの論理関係を構築する
     for gate in gate_list:
         if gate[0] == "h":
             qubit[gate[1][0]] = not_bdd(qubit[gate[1][0]])
@@ -118,7 +113,7 @@ def get_qc_bdd(qc):
         if gate[0] == 'ccx':
             qubit[gate[1][2]] = toffoli_bdd(
                 qubit[gate[1][0]], qubit[gate[1][1]], qubit[gate[1][2]])
-    # ゲートに従って量子ビットの論理関係を構築する
+
 
     bdd_list = []
     for formula in qubit:
