@@ -29,7 +29,7 @@ class CircuitToLogicTests(object):
         assert and_bdd(bdd.add_expr('q0'), bdd.add_expr('False')) == bdd.add_expr('False')
         assert and_bdd(bdd.add_expr('q0'), bdd.add_expr('q1')) == bdd.add_expr('( q0 /\\ q1 )')
 
-    def test_or(self):
+    def test_or(elf):
         bdd = cudd.BDD()
         bdd.declare('q0','q1')
 
@@ -75,7 +75,7 @@ class CircuitToLogicTests(object):
             assert bdd_exp_list[i] == bdd_act_list[i], (bdd_exp_list[i], bdd_act_list[i])
         
 
-    def test_mct(self):
+    def dont_test_mct(self):
         bdd = cudd.BDD()
         bdd.declare('q0','q1','q2')
 

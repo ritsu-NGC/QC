@@ -66,7 +66,8 @@ def or_bdd(qubit_one, qubit_two):
         return qubit_one
 
     qubit = '( ' + qubit_one + ' \\/ ' + qubit_two + ' )'
-    return qubit
+
+    return qubit_one | qubit_two
 
 
 def cnot_bdd(qubit_control, qubit_target):
@@ -86,32 +87,30 @@ def toffoli_bdd(qubit_control_one, qubit_control_two, qubit_target):
 
 
 
-def get_qc_bdd(qc):
+def get_qc_bdd(qc,bdd):
     # 量子回路をbddに変換
     qubit = []
-    bdd = _bdd.BDD()
+    #bdd = _bdd.BDD()
 
     for i in range(qc.num_qubits):
         name = "q"+str(i)
         bdd.declare(name)
-        qubit.append(name)
+        qubit.append(bdd.add_expr(name))
         # 変数としての量子ビット、変数宣言
     gate_list = retrieve_gates(qc)
     # すべてのドアを手に入れる
     for gate in gate_list:
-        if gate[0] == "h":
-            qubit[gate[1][0]] = not_bdd(qubit[gate[1][0]])
+        if gate[0] == "x":
+            qubit[gate[1][0]] = ~qubit[gate[1][0]]
         elif gate[0] == 'cx':
-            qubit[gate[1][1]] = cnot_bdd(
-                qubit[gate[1][0]], qubit[gate[1][1]])
+            qubit[gate[1][1]] = (~qubit[gate[1][0]] & qubit[gate[1][1]]) | (qubit[gate[1][0]] & ~qubit[gate[1][1]])
         if gate[0] == 'ccx':
-            qubit[gate[1][2]] = toffoli_bdd(
-                qubit[gate[1][0]], qubit[gate[1][1]], qubit[gate[1][2]])
+            qubit[gate[1][2]] = (qubit[gate[1][0]] & qubit[gate[1][1]] &  ~qubit[gate[1][2]]) | qubit[gate[1][2]]
     # ゲートに従って量子ビットの論理関係を構築する
 
-    bdd_list = []
-    for formula in qubit:
-       bdd_list.append(bdd.add_expr(formula))
+    #bdd_list = []
+    #for formula in qubit:
+       #bdd_list.append(bdd.add_expr(formula))
        # bdd ノードの作成
 
-    return bdd_list
+    return qubit
