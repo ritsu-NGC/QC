@@ -2,6 +2,7 @@ import logging
 import os
 import sys
 from dd.autoref import BDD
+from dd import cudd
 import graphviz
 
 import pytest
@@ -17,6 +18,72 @@ print(sys.path)
 from circuit_synthesis import synthesize,calculate
 
 class SynthesisTests(object):
+    def test_calc_ccx(self):
+        bdd = cudd.BDD()
+        bdd.declare('x0','x1','x2','f','scratch0','scratch1')
+
+        qr = QuantumRegister(4,'x')
+        qc = QuantumCircuit(qr)
+    
+        qc.ccx(qr[0],qr[1],qr[3])
+        print(qc)
+
+        exp_logic_func = [bdd.add_expr('x0'),
+                          bdd.add_expr('x1'),
+                          bdd.add_expr('x2'),
+                          bdd.add_expr('x0 & x1')]
+        # exp_logic_func = [bdd.add_expr('x0'),
+        #                   bdd.add_expr('x1'),
+        #                   bdd.add_expr('~x0 & ~x1 & x2 | x0 & ~x1 & x2 | ~x0 & x1 & x2 | x0 & x1 & ~x2')]
+
+        exp_phase_func = [bdd.add_expr('~(x0 & x1)'),
+                          bdd.add_expr('x0 & x1'),
+                          bdd.add_expr('False'),
+                          bdd.add_expr('False')]
+        # exp_phase_func = [bdd.add_expr('~((x0 & x1) | (x0 & ~x1 & x3) | (x0 & x1 & x3))'),
+        #                   bdd.add_expr('x0 & x1 & ~x3'),
+        #                   bdd.add_expr('x0 & ~x1 & x3'),
+        #                   bdd.add_expr('x0 & x1 & x3')]
+
+        act_func       = calculate(qc,bdd)
+
+        print('bdd expr')                              #DCDEBUG
+        print(bdd.to_expr(act_func[1][0]))             #DCDEBUG
+        bdd.dump('act_test.pdf',roots=[act_func[1][0]]) #DCDEBUG
+        bdd.dump('exp_test.pdf',roots=[exp_phase_func[0]]) #DCDEBUG
+        bdd.dump('exp_test2.pdf',roots=[exp_phase_func[1]]) #DCDEBUG
+        
+        assert exp_logic_func[0] == act_func[0][0]
+        assert exp_logic_func[1] == act_func[0][1]
+        assert exp_logic_func[2] == act_func[0][2]
+        assert exp_logic_func[3] == act_func[0][3]
+        
+        assert exp_phase_func[0] == act_func[1][0]
+        assert exp_phase_func[1] == act_func[1][1]
+        assert exp_phase_func[2] == act_func[1][2]
+        assert exp_phase_func[3] == act_func[1][3]
+
+
+    def test_calc_simple(self):
+        bdd = cudd.BDD()
+        bdd.declare('x0','x1','x2','x3','x4','scratch0','scratch1')
+
+        qr = QuantumRegister(5,'x')
+        qc = QuantumCircuit(qr)
+        qc.cx(qr[0],qr[1])
+
+        qc.ccx(qr[0],qr[1],qr[2])
+        qc.ccx(qr[0],qr[2],qr[1])
+        qc.ccx(qr[1],qr[2],qr[3])
+
+        exp_logic_func = [bdd.add_expr('x0'),
+                          bdd.add_expr('~x0 & x1 & ~x2 | ~x0 & x1 & x2 | x0 & ~x1 & ~x2 | x0 & x1 & ~x2')]
+
+        act_func       = calculate(qc,bdd)
+        assert exp_logic_func[0] == act_func[0][0]
+        assert exp_logic_func[1] == act_func[0][1]
+
+        
     def test_calc_simp(self):
         bdd = BDD()
         bdd.declare('x0','x1','x2','x3','x4')
