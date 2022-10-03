@@ -32,26 +32,13 @@ class SynthesisTests(object):
                           bdd.add_expr('x1'),
                           bdd.add_expr('x2'),
                           bdd.add_expr('x0 & x1')]
-        # exp_logic_func = [bdd.add_expr('x0'),
-        #                   bdd.add_expr('x1'),
-        #                   bdd.add_expr('~x0 & ~x1 & x2 | x0 & ~x1 & x2 | ~x0 & x1 & x2 | x0 & x1 & ~x2')]
 
         exp_phase_func = [bdd.add_expr('~(x0 & x1)'),
                           bdd.add_expr('x0 & x1'),
                           bdd.add_expr('False'),
                           bdd.add_expr('False')]
-        # exp_phase_func = [bdd.add_expr('~((x0 & x1) | (x0 & ~x1 & x3) | (x0 & x1 & x3))'),
-        #                   bdd.add_expr('x0 & x1 & ~x3'),
-        #                   bdd.add_expr('x0 & ~x1 & x3'),
-        #                   bdd.add_expr('x0 & x1 & x3')]
 
         act_func       = calculate(qc,bdd)
-
-        print('bdd expr')                              #DCDEBUG
-        print(bdd.to_expr(act_func[1][0]))             #DCDEBUG
-        bdd.dump('act_test.pdf',roots=[act_func[1][0]]) #DCDEBUG
-        bdd.dump('exp_test.pdf',roots=[exp_phase_func[0]]) #DCDEBUG
-        bdd.dump('exp_test2.pdf',roots=[exp_phase_func[1]]) #DCDEBUG
         
         assert exp_logic_func[0] == act_func[0][0]
         assert exp_logic_func[1] == act_func[0][1]

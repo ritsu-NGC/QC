@@ -27,7 +27,7 @@ def calculate(qc,bdd):
             qubit_states[gate[1][0]] = ~qubit_states[gate[1][0]]
         elif gate[0] == 'ccx':   
             if gate[1][2] == 3:                                          # if the phase change is in the ancilla bit, we need to calculate it 
-                print("Target bit found DCDEBUG")
+
                 add_phase = [bdd.add_expr('True'), bdd.add_expr('False'), bdd.add_expr('False'), bdd.add_expr('False')]             # initializing add_phase
                                                                        # applying and gates to check which add_phase becomes true
                 add_phase[1] = qubit_states[gate[1][0]] &   qubit_states[gate[1][1]] & ~ qubit_states[gate[1][2]]
@@ -36,13 +36,26 @@ def calculate(qc,bdd):
 
                 add_phase[0] = ~(add_phase[1] | add_phase[2] | add_phase[3])
 
-                p = [0,1,2,3]
-                for i in [0,1,2,3]:
-                    for j in [0,1,2,3]:
-                        wrap_phase = 0
-                        if((j-1) < 0):
-                            wrap_phase = 3
-                        total_phase[j] = xor_node(total_phase[j],(total_phase[i] & add_phase[j]),bdd) | (total_phase[i] & add_phase[(wrap_phase)])
+                tmp = total_phase[3]
+                total_phase[3] = xor_node(total_phase[3],(total_phase[3] & add_phase[1]),bdd) | (add_phase[1] & total_phase[(2)])
+                total_phase[2] = xor_node(total_phase[2],(total_phase[2] & add_phase[1]),bdd) | (add_phase[1] & total_phase[(1)])
+                total_phase[1] = xor_node(total_phase[1],(total_phase[1] & add_phase[1]),bdd) | (add_phase[1] & total_phase[(0)])
+                total_phase[0] = xor_node(total_phase[0],(total_phase[0] & add_phase[1]),bdd) | (add_phase[1] & tmp)
+
+                tmp = total_phase[0]
+                total_phase[0] = xor_node(total_phase[0],(total_phase[0] & add_phase[2]),bdd) | (add_phase[2] & total_phase[(2)])
+                total_phase[2] = xor_node(total_phase[2],(total_phase[2] & add_phase[2]),bdd) | (add_phase[2] & tmp)
+
+                tmp = total_phase[1]
+                total_phase[1] = xor_node(total_phase[1],(total_phase[1] & add_phase[2]),bdd) | (add_phase[2] & total_phase[(3)])
+                total_phase[3] = xor_node(total_phase[3],(total_phase[3] & add_phase[2]),bdd) | (add_phase[2] & tmp)
+
+                tmp = total_phase[0]
+                total_phase[0] = xor_node(total_phase[0],(total_phase[0] & add_phase[3]),bdd) | (add_phase[3] & total_phase[(1)])
+                total_phase[1] = xor_node(total_phase[1],(total_phase[1] & add_phase[3]),bdd) | (add_phase[3] & total_phase[(2)])
+                total_phase[2] = xor_node(total_phase[2],(total_phase[2] & add_phase[3]),bdd) | (add_phase[3] & total_phase[(3)])
+                total_phase[3] = xor_node(total_phase[3],(total_phase[3] & add_phase[3]),bdd) | (add_phase[3] & tmp)
+                    
                 qubit_states[gate[1][2]] = (qubit_states[gate[1][0]] & qubit_states[gate[1][1]] &  ~qubit_states[gate[1][2]])  | (~(qubit_states[gate[1][0]] & qubit_states[gate[1][1]]) &  qubit_states[gate[1][2]])
 
     return [qubit_states, total_phase]
@@ -57,3 +70,13 @@ def xor_node(node0,node1,bdd):
     return bdd.let(d,xor_node)
                         
 
+# for i in [0,1,2,3]:
+#     for j in [0,1,2,3]:
+#         if(j % i == 0):
+#             wrap_phase = j-i
+#             if(wrap_phase < 0):
+#                 wrap_phase = 
+#                 #if(j != i):
+#                 #total_phase[j] = xor_node(total_phase[j],(total_phase[i] & add_phase[j]),bdd) | (total_phase[i] & add_phase[(wrap_phase)])
+#                 total_phase[j] = xor_node(total_phase[j],(total_phase[j] & add_phase[i]),bdd) | (add_phase[i] & total_phase[(wrap_phase)])
+#                 print('j[' + str(i) + '] i[' + str(j) + '] ' + bdd.to_expr(total_phase[j]))
