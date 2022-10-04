@@ -56,7 +56,9 @@ class SynthesisTests(object):
         bdd.declare('x0','x1','x2','x3','x4','scratch0','scratch1')
 
         qr = QuantumRegister(5,'x')
+        fr = QuantumRegister(1,'f')
         qc = QuantumCircuit(qr)
+        #qc = QuantumCircuit(qr,fr)
         qc.cx(qr[0],qr[1])
 
         qc.ccx(qr[0],qr[1],qr[2])
@@ -64,11 +66,23 @@ class SynthesisTests(object):
         qc.ccx(qr[1],qr[2],qr[3])
 
         exp_logic_func = [bdd.add_expr('x0'),
-                          bdd.add_expr('~x0 & x1 & ~x2 | ~x0 & x1 & x2 | x0 & ~x1 & ~x2 | x0 & x1 & ~x2')]
-
+                          bdd.add_expr('~x0 & x1 & ~x2 | ~x0 & x1 & x2 | x0 & x1 & x2 | x0 & ~x1 & x2'),
+                          bdd.add_expr('~x0 & ~x1 & x2 | ~x0 & x1 & x2 | x0 & ~x1 & ~x2 | x0 & x1 & x2'),
+                          bdd.add_expr('~x0 & x1 & x2 | x0 & ~x1 & x2')]
+        
         act_func       = calculate(qc,bdd)
         assert exp_logic_func[0] == act_func[0][0]
+
         assert exp_logic_func[1] == act_func[0][1]
+
+        print('DCDEBUG exp_logic_func[2] ' + bdd.to_expr(exp_logic_func[2]))
+        print('DCDEBUG act_func[0][2]] ' + bdd.to_expr(act_func[0][2]))
+        bdd.dump('exp_test.pdf',roots=[exp_logic_func[2]])
+        bdd.dump('act_test.pdf',roots=[act_func[0][2]])
+
+
+        assert exp_logic_func[2] == act_func[0][2]
+        assert exp_logic_func[3] == act_func[0][3]
 
         
     def test_calc_simp(self):
