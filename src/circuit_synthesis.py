@@ -10,12 +10,17 @@ sys.path.append(os.path.join('../src'))
 
 from circuit_to_logic import *
 
-def calculate(qc,bdd):
+def calculate(qc,bdd,output):
     
-    qubit_states = []
+    qubit_states = {}
     for i in range(len(qc.qubits)-1):                                      # generating qubit states
-        qubit_states.append(bdd.add_expr('x'+str(i)))
-    qubit_states.append(bdd.add_expr('False'))
+        qubit_states[qc.qubits[i].register.name + str(qc.qubits[i].index)] = bdd.add_expr(qc.qubits[i].register.name + str(qc.qubits[i].index))
+    qubit_states[output] = (bdd.add_expr('False')) #出力ビットを０に初期化
+
+    #DCDEBUG for i in range(len(qc.qubits)-1):                                      # generating qubit states
+    #     qubit_states.append(bdd.add_expr('x'+str(i)))
+    # qubit_states.append(bdd.add_expr('False'))
+
     qc_gates = retrieve_gates(qc)                                        # generating gates list
     
     total_phase = [bdd.add_expr('True'), bdd.add_expr('False'), bdd.add_expr('False'), bdd.add_expr('False')]                    # initializing total_phase, with total_phase[0] indicating that 0 phase has to be added
@@ -23,12 +28,12 @@ def calculate(qc,bdd):
         print(gate)
         if gate[0] == 'cx':                                              # applying the individual gates
             qubit_states[gate[1][1]] = (qubit_states[gate[1][0]] & ~qubit_states[gate[1][1]]) | (~qubit_states[gate[1][0]] & qubit_states[gate[1][1]])
-            print('DCDEBUG qubit_states[ ' + str(gate[1][1]) + '] = ' + bdd.to_expr(qubit_states[gate[1][1]]))
+            # print('DCDEBUG qubit_states[ ' + str(gate[1][1]) + '] = ' + bdd.to_expr(qubit_states[gate[1][1]]))
         elif gate[0] == 'x':
             qubit_states[gate[1][0]] = ~qubit_states[gate[1][0]]
-            print('DCDEBUG qubit_states[ ' + str(gate[1][0]) + '] = ' + bdd.to_expr(qubit_states[gate[1][0]]))
+            #print('DCDEBUG qubit_states[ ' + str(gate[1][0]) + '] = ' + bdd.to_expr(qubit_states[gate[1][0]]))
         elif gate[0] == 'ccx':   
-            if gate[1][2] == 3:                                          # if the phase change is in the ancilla bit, we need to calculate it 
+            if gate[1][2] == output:                                          # if the phase change is in the ancilla bit, we need to calculate it 
 
                 add_phase = [bdd.add_expr('True'), bdd.add_expr('False'), bdd.add_expr('False'), bdd.add_expr('False')]             # initializing add_phase
                                                                        # applying and gates to check which add_phase becomes true
@@ -59,10 +64,10 @@ def calculate(qc,bdd):
                 total_phase[3] = xor_node(total_phase[3],(total_phase[3] & add_phase[3]),bdd) | (add_phase[3] & tmp)
                     
             #qubit_states[gate[1][2]] = (qubit_states[gate[1][0]] & qubit_states[gate[1][1]] &  ~qubit_states[gate[1][2]])  | ((~qubit_states[gate[1][0]] | ~qubit_states[gate[1][1]]) &  qubit_states[gate[1][2]])
-            print('DCDEBUG qubit_states[ ' + str(gate[1][0]) + '] = ' + bdd.to_expr(qubit_states[gate[1][0]]))
-            print('DCDEBUG qubit_states[ ' + str(gate[1][1]) + '] = ' + bdd.to_expr(qubit_states[gate[1][1]]))
+            # print('DCDEBUG qubit_states[ ' + str(gate[1][0]) + '] = ' + bdd.to_expr(qubit_states[gate[1][0]]))
+            # print('DCDEBUG qubit_states[ ' + str(gate[1][1]) + '] = ' + bdd.to_expr(qubit_states[gate[1][1]]))
             qubit_states[gate[1][2]] = xor_node(qubit_states[gate[1][2]], qubit_states[gate[1][0]] & qubit_states[gate[1][1]],bdd)
-            print('DCDEBUG qubit_states[ ' + str(gate[1][2]) + '] = ' + bdd.to_expr(qubit_states[gate[1][2]]))
+            # print('DCDEBUG qubit_states[ ' + str(gate[1][2]) + '] = ' + bdd.to_expr(qubit_states[gate[1][2]]))
     return [qubit_states, total_phase]
 
 def synthesize(phase_function,bdd,qr):
@@ -70,8 +75,8 @@ def synthesize(phase_function,bdd,qr):
 
 
 def xor_node(node0,node1,bdd):
-    print('DCDEBUG xor node0 ' + bdd.to_expr(node0))
-    print('DCDEBUG xor node1 ' + bdd.to_expr(node1))    
+    # print('DCDEBUG xor node0 ' + bdd.to_expr(node0))
+    # print('DCDEBUG xor node1 ' + bdd.to_expr(node1))    
     return ~node0 & node1 | node0 & ~node1
     #xor_node = bdd.add_expr('scratch0 ^ scratch1')
     #d        = dict(scratch0=node0,scratch1=node1)

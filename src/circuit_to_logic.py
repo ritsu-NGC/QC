@@ -17,7 +17,7 @@ def retrieve_gates(qc):
         temp_list.append(gate[0].name)
         qubit_list = []
         for i in range(len(gate[1])):
-            qubit_list.append(gate[1][i].index)
+            qubit_list.append(gate[1][i].register.name + str(gate[1][i].index))
         temp_list.append(qubit_list)
         gates_list.append(temp_list)
     return gates_list

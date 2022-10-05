@@ -22,11 +22,13 @@ class SynthesisTests(object):
         bdd = cudd.BDD()
         bdd.declare('x0','x1','x2','f','scratch0','scratch1')
 
-        qr = QuantumRegister(4,'x')
-        qc = QuantumCircuit(qr)
+        qr = QuantumRegister(3,'x')
+        qf = QuantumRegister(1,'f')
+        qc = QuantumCircuit(qr,qf)
     
-        qc.ccx(qr[0],qr[1],qr[3])
-        print(qc)
+        qc.ccx(qr[0],qr[1],qf[0])
+
+        #print(qc)
 
         exp_logic_func = [bdd.add_expr('x0'),
                           bdd.add_expr('x1'),
@@ -38,13 +40,13 @@ class SynthesisTests(object):
                           bdd.add_expr('False'),
                           bdd.add_expr('False')]
 
-        act_func       = calculate(qc,bdd)
+        act_func       = calculate(qc,bdd,'f0')
         
-        assert exp_logic_func[0] == act_func[0][0]
-        assert exp_logic_func[1] == act_func[0][1]
-        assert exp_logic_func[2] == act_func[0][2]
-        assert exp_logic_func[3] == act_func[0][3]
-        
+        assert exp_logic_func[0] == act_func[0]['x0']
+        assert exp_logic_func[1] == act_func[0]['x1']
+        assert exp_logic_func[2] == act_func[0]['x2']
+        assert exp_logic_func[3] == act_func[0]['f0']
+
         assert exp_phase_func[0] == act_func[1][0]
         assert exp_phase_func[1] == act_func[1][1]
         assert exp_phase_func[2] == act_func[1][2]
@@ -56,8 +58,11 @@ class SynthesisTests(object):
         bdd.declare('x0','x1','x2','x3','x4','scratch0','scratch1')
 
         qr = QuantumRegister(5,'x')
-        fr = QuantumRegister(1,'f')
         qc = QuantumCircuit(qr)
+
+        #qr = QuantumRegister(3,'x')
+        #fr = QuantumRegister(1,'f')
+
         #qc = QuantumCircuit(qr,fr)
         qc.cx(qr[0],qr[1])
 
@@ -68,22 +73,50 @@ class SynthesisTests(object):
         exp_logic_func = [bdd.add_expr('x0'),
                           bdd.add_expr('~x0 & x1 & ~x2 | ~x0 & x1 & x2 | x0 & x1 & x2 | x0 & ~x1 & x2'),
                           bdd.add_expr('~x0 & ~x1 & x2 | ~x0 & x1 & x2 | x0 & ~x1 & ~x2 | x0 & x1 & x2'),
-                          bdd.add_expr('~x0 & x1 & x2 | x0 & ~x1 & x2')]
+                          bdd.add_expr('~x0 & x1 & x2 | x0 & x1 & x2')]
         
         act_func       = calculate(qc,bdd)
         assert exp_logic_func[0] == act_func[0][0]
 
         assert exp_logic_func[1] == act_func[0][1]
 
-        print('DCDEBUG exp_logic_func[2] ' + bdd.to_expr(exp_logic_func[2]))
-        print('DCDEBUG act_func[0][2]] ' + bdd.to_expr(act_func[0][2]))
-        bdd.dump('exp_test.pdf',roots=[exp_logic_func[2]])
-        bdd.dump('act_test.pdf',roots=[act_func[0][2]])
-
-
         assert exp_logic_func[2] == act_func[0][2]
+
         assert exp_logic_func[3] == act_func[0][3]
 
+    def test_2calc_simple(self):
+        bdd = cudd.BDD()
+        bdd.declare('x0','x1','x2','scratch0','scratch1')
+
+        qr = QuantumRegister(3,'x')
+        fr = QuantumRegister(1,'f')
+
+        qc = QuantumCircuit(qr,fr)
+        qc.cx(qr[0],qr[1])
+
+        qc.ccx(qr[0],qr[1],qr[2])
+        qc.ccx(qr[0],qr[2],qr[1])
+        qc.ccx(qr[1],qr[2],fr[0])
+
+        exp_logic_func = [bdd.add_expr('x0'),
+                          bdd.add_expr('~x0 & x1 & ~x2 | ~x0 & x1 & x2 | x0 & x1 & x2 | x0 & ~x1 & x2'),
+                          bdd.add_expr('~x0 & ~x1 & x2 | ~x0 & x1 & x2 | x0 & ~x1 & ~x2 | x0 & x1 & x2'),
+                          bdd.add_expr('~x0 & x1 & x2 | x0 & x1 & x2')]
+        exp_phase_func = [bdd.add_expr('~(~x0 & x1 & x2 | x0 & x1 & x2)'),
+                          bdd.add_expr('(~x0 & x1 & x2 | x0 & x1 & x2)'),
+                          bdd.add_expr('False'),
+                          bdd.add_expr('False')]
+        
+        act_func       = calculate(qc,bdd,'f0')
+        assert exp_logic_func[0] == act_func[0]['x0']
+        assert exp_logic_func[1] == act_func[0]['x1']
+        assert exp_logic_func[2] == act_func[0]['x2']
+        assert exp_logic_func[3] == act_func[0]['f0']
+
+        assert exp_phase_func[0] == act_func[1][0]
+        assert exp_phase_func[1] == act_func[1][1]
+        assert exp_phase_func[2] == act_func[1][2]
+        assert exp_phase_func[3] == act_func[1][3]
         
     def test_calc_simp(self):
         bdd = BDD()
