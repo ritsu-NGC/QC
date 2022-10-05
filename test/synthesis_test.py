@@ -53,7 +53,7 @@ class SynthesisTests(object):
         assert exp_phase_func[3] == act_func[1][3]
 
 
-    def test_calc_simple(self):
+    def dont_test_calc_simple(self):
         bdd = cudd.BDD()
         bdd.declare('x0','x1','x2','x3','x4','scratch0','scratch1')
 
@@ -84,7 +84,7 @@ class SynthesisTests(object):
 
         assert exp_logic_func[3] == act_func[0][3]
 
-    def test_2calc_simple(self):
+    def test_calc_simple(self):
         bdd = cudd.BDD()
         bdd.declare('x0','x1','x2','scratch0','scratch1')
 
@@ -118,29 +118,32 @@ class SynthesisTests(object):
         assert exp_phase_func[2] == act_func[1][2]
         assert exp_phase_func[3] == act_func[1][3]
         
-    def test_calc_simp(self):
-        bdd = BDD()
-        bdd.declare('x0','x1','x2','x3','x4')
+    def test_paper_example(self):
+        bdd = cudd.BDD()
+        bdd.declare('x0','x1','x2','scratch0','scratch1')
 
-        qr = QuantumRegister(5, 'x')
-        qc = QuantumCircuit(qr)
+        qr = QuantumRegister(3,'x')
+        fr = QuantumRegister(1,'f')
+
+        qc = QuantumCircuit(qr,fr)
+
         #Sousai paper Fig 4
         qc.cx(qr[0],qr[1])
 
-        qc.ccx(qr[0],qr[1],qr[2])
-        qc.ccx(qr[0],qr[2],qr[1])
-        qc.ccx(qr[1],qr[2],qr[3])
-        qc.ccx(qr[2],qr[1],qr[0])
-        qc.ccx(qr[0],qr[2],qr[3])
-        qc.ccx(qr[0],qr[1],qr[3])
+        qc.ccx(qr[0],qr[1],qr[2]) #g1
+        qc.ccx(qr[0],qr[2],qr[1]) #g2
+        qc.ccx(qr[1],qr[2],fr[0]) #g3
+        qc.ccx(qr[2],qr[1],qr[0]) #g4
+        qc.ccx(qr[0],qr[2],fr[0]) #g5
+        qc.ccx(qr[0],qr[1],fr[0]) #g6
 
-        qc.cx(qr[1],qr[2])
-        qc.cx(qr[2],qr[0])
+        qc.cx(qr[1],qr[2])        #g7
+        qc.cx(qr[2],qr[0])        #g8
 
         qc.ccx(qr[0],qr[2],qr[1])
-        qc.ccx(qr[1],qr[2],qr[3])
-        qc.ccx(qr[0],qr[2],qr[3])
-        qc.ccx(qr[0],qr[1],qr[3])
+        qc.ccx(qr[1],qr[2],fr[0])
+        qc.ccx(qr[0],qr[2],fr[0])
+        qc.ccx(qr[0],qr[1],fr[0])
 
         #reverse input
         qc.ccx(qr[0],qr[2],qr[1])        
@@ -150,22 +153,32 @@ class SynthesisTests(object):
         qc.ccx(qr[0],qr[2],qr[1])
         qc.ccx(qr[0],qr[1],qr[2])
         qc.cx(qr[0],qr[1])
-
+        print(qc);
         exp_phase_function = []
-        exp_phase_function.append(bdd.add_expr(("(~x0 & ~x1 & ~x2) | "
-                                                "(x0 & x1 & ~x2) | "
-                                                "(x0 & ~x1 & x2) ")))
-        exp_phase_function.append(bdd.add_expr('False'))
-        exp_phase_function.append(bdd.add_expr(r'~x0 & x1 & x2'))
-        exp_phase_function.append(bdd.add_expr(("(x0 & ~x1 & ~x2) | "
-                                                "(~x0 & x1 & ~x2) | "
-                                                "(~x0 & ~x1 & x2) | "
-                                                "(x0 & x1 & x2)")))
 
-        act_phase_function = calculate(qc,bdd)
+        exp_logic_func = [bdd.add_expr('x0'),
+                          bdd.add_expr('x1'),
+                          bdd.add_expr('x2'),
+                          bdd.add_expr('~x0 & ~x1 & x2 | ~x0 & x1 & ~x2 | x0 & ~x1 & ~x2 | x0 & x1 & x2')]
 
-        for i in range(len(exp_phase_function)):
-            assert exp_phase_function[i] == act_phase_function[i], (exp_phase_function[i], act_phase_function[i])
+        exp_phase_func = [bdd.add_expr('False'),
+                          bdd.add_expr('~x0 & ~x1 & x2'),
+                          bdd.add_expr('False'),
+                          bdd.add_expr('~x0 & x1 & ~x2| x0 & ~x1 & ~x2 | x0 & x1 & x2')]
+        exp_phase_func[0] = ~(exp_phase_func[1] | exp_phase_func[2] | exp_phase_func[3])
+
+        act_func = calculate(qc,bdd,'f0')
+
+        assert exp_logic_func[0] == act_func[0]['x0']
+        assert exp_logic_func[1] == act_func[0]['x1']
+        assert exp_logic_func[2] == act_func[0]['x2']
+        assert exp_logic_func[3] == act_func[0]['f0']
+        
+        assert exp_phase_func[0] == act_func[1][0]
+        assert exp_phase_func[1] == act_func[1][1]
+        assert exp_phase_func[2] == act_func[1][2]
+        assert exp_phase_func[3] == act_func[1][3]
+
 
 
     def dont_test_paper_example(self):
