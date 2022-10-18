@@ -11,11 +11,16 @@ from mqt.qcec import Configuration, Strategy, verify
 from qiskit import *
 from qiskit.circuit import classical_function, Int1
 
+
+
 sys.path.append(os.path.join('../src'))
 print(sys.path)
 
 
 from circuit_synthesis import synthesize,calculate
+from read_real         import readRealFile
+from gen_qc            import build_qc
+
 
 class SynthesisTests(object):
     def test_calc_ccx(self):
@@ -127,33 +132,7 @@ class SynthesisTests(object):
 
         qc = QuantumCircuit(qr,fr)
 
-        #Sousai paper Fig 4
-        qc.cx(qr[0],qr[1])
-
-        qc.ccx(qr[0],qr[1],qr[2]) #g1
-        qc.ccx(qr[0],qr[2],qr[1]) #g2
-        qc.ccx(qr[1],qr[2],fr[0]) #g3
-        qc.ccx(qr[2],qr[1],qr[0]) #g4
-        qc.ccx(qr[0],qr[2],fr[0]) #g5
-        qc.ccx(qr[0],qr[1],fr[0]) #g6
-
-        qc.cx(qr[1],qr[2])        #g7
-        qc.cx(qr[2],qr[0])        #g8
-
-        qc.ccx(qr[0],qr[2],qr[1])
-        qc.ccx(qr[1],qr[2],fr[0])
-        qc.ccx(qr[0],qr[2],fr[0])
-        qc.ccx(qr[0],qr[1],fr[0])
-
-        #reverse input
-        qc.ccx(qr[0],qr[2],qr[1])        
-        qc.cx(qr[2],qr[0])        
-        qc.cx(qr[1],qr[2])
-        qc.ccx(qr[2],qr[1],qr[0])
-        qc.ccx(qr[0],qr[2],qr[1])
-        qc.ccx(qr[0],qr[1],qr[2])
-        qc.cx(qr[0],qr[1])
-        print(qc);
+        qc = paper_example_qc(qc,qr,fr)
         exp_phase_function = []
 
         exp_logic_func = [bdd.add_expr('x0'),
@@ -179,7 +158,19 @@ class SynthesisTests(object):
         assert exp_phase_func[2] == act_func[1][2]
         assert exp_phase_func[3] == act_func[1][3]
 
+    def test_read_paper_example(self):
+        qc_args = readRealFile('paper_example.real')
+        qc      = build_qc(qc_args)
 
+        qr = QuantumRegister(3,'x')
+        fr = QuantumRegister(1,'f')
+
+        exp_qc = QuantumCircuit(qr,fr)
+
+        exp_qc = paper_example_qc(qc,qr,fr)
+        compare_qc(qc,exp_qc)
+        
+        assert result.equivalence != Equivalence.equivalent
 
     def dont_test_paper_example(self):
         qr = QuantumRegister(5, 'x')
@@ -217,3 +208,38 @@ class SynthesisTests(object):
         
         assert str(result.equivalence) == "Equivalence.equivalent", (result)
 
+def paper_example_qc(qc,qr,fr):
+        #Sousai paper Fig 4
+        qc.cx(qr[0],qr[1])
+
+        qc.ccx(qr[0],qr[1],qr[2]) #g1
+        qc.ccx(qr[0],qr[2],qr[1]) #g2
+        qc.ccx(qr[1],qr[2],fr[0]) #g3
+        qc.ccx(qr[2],qr[1],qr[0]) #g4
+        qc.ccx(qr[0],qr[2],fr[0]) #g5
+        qc.ccx(qr[0],qr[1],fr[0]) #g6
+
+        qc.cx(qr[1],qr[2])        #g7
+        qc.cx(qr[2],qr[0])        #g8
+
+        qc.ccx(qr[0],qr[2],qr[1])
+        qc.ccx(qr[1],qr[2],fr[0])
+        qc.ccx(qr[0],qr[2],fr[0])
+        qc.ccx(qr[0],qr[1],fr[0])
+
+        #reverse input
+        qc.ccx(qr[0],qr[2],qr[1])        
+        qc.cx(qr[2],qr[0])        
+        qc.cx(qr[1],qr[2])
+        qc.ccx(qr[2],qr[1],qr[0])
+        qc.ccx(qr[0],qr[2],qr[1])
+        qc.ccx(qr[0],qr[1],qr[2])
+        qc.cx(qr[0],qr[1])
+        return qc
+
+def compare_qc(qc2,qc):
+    config          = Configuration()
+    config.strategy = Strategy.compilationflow
+    
+    result          = verify(qc2,qc,config)
+    return result
