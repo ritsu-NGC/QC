@@ -15,15 +15,13 @@ def calculate(qc,bdd,output):
     qubit_states = {}
     for i in range(len(qc.qubits)-1):                                      # generating qubit states
         qubit_states[qc.qubits[i].register.name + str(qc.qubits[i].index)] = bdd.add_expr(qc.qubits[i].register.name + str(qc.qubits[i].index))
-    qubit_states[output] = (bdd.add_expr('False')) #出力ビットを０に初期化
-
-    #DCDEBUG for i in range(len(qc.qubits)-1):                                      # generating qubit states
-    #     qubit_states.append(bdd.add_expr('x'+str(i)))
-    # qubit_states.append(bdd.add_expr('False'))
+    for n in output:
+        qubit_states[n] = (bdd.add_expr('False')) #出力ビットを０に初期化
 
     qc_gates = retrieve_gates(qc)                                        # generating gates list
     
-    total_phase = [bdd.add_expr('True'), bdd.add_expr('False'), bdd.add_expr('False'), bdd.add_expr('False')]                    # initializing total_phase, with total_phase[0] indicating that 0 phase has to be added
+    total_phase = [bdd.add_expr('True'), bdd.add_expr('False'), bdd.add_expr('False'), bdd.add_expr('False')]  # total_phase初期化.
+    
     for gate in qc_gates:
         print(gate)
         if gate[0] == 'cx':                                              # applying the individual gates
@@ -33,7 +31,7 @@ def calculate(qc,bdd,output):
             qubit_states[gate[1][0]] = ~qubit_states[gate[1][0]]
             #print('DCDEBUG qubit_states[ ' + str(gate[1][0]) + '] = ' + bdd.to_expr(qubit_states[gate[1][0]]))
         elif gate[0] == 'ccx':   
-            if gate[1][2] == output:                                          # if the phase change is in the ancilla bit, we need to calculate it 
+            if gate[1][2] in output:                                          # if the phase change is in the ancilla bit, we need to calculate it 
 
                 add_phase = [bdd.add_expr('True'), bdd.add_expr('False'), bdd.add_expr('False'), bdd.add_expr('False')]             # initializing add_phase
                                                                        # applying and gates to check which add_phase becomes true

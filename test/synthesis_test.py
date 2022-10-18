@@ -45,7 +45,7 @@ class SynthesisTests(object):
                           bdd.add_expr('False'),
                           bdd.add_expr('False')]
 
-        act_func       = calculate(qc,bdd,'f0')
+        act_func       = calculate(qc,bdd,['f0'])
         
         assert exp_logic_func[0] == act_func[0]['x0']
         assert exp_logic_func[1] == act_func[0]['x1']
@@ -56,38 +56,6 @@ class SynthesisTests(object):
         assert exp_phase_func[1] == act_func[1][1]
         assert exp_phase_func[2] == act_func[1][2]
         assert exp_phase_func[3] == act_func[1][3]
-
-
-    def dont_test_calc_simple(self):
-        bdd = cudd.BDD()
-        bdd.declare('x0','x1','x2','x3','x4','scratch0','scratch1')
-
-        qr = QuantumRegister(5,'x')
-        qc = QuantumCircuit(qr)
-
-        #qr = QuantumRegister(3,'x')
-        #fr = QuantumRegister(1,'f')
-
-        #qc = QuantumCircuit(qr,fr)
-        qc.cx(qr[0],qr[1])
-
-        qc.ccx(qr[0],qr[1],qr[2])
-        qc.ccx(qr[0],qr[2],qr[1])
-        qc.ccx(qr[1],qr[2],qr[3])
-
-        exp_logic_func = [bdd.add_expr('x0'),
-                          bdd.add_expr('~x0 & x1 & ~x2 | ~x0 & x1 & x2 | x0 & x1 & x2 | x0 & ~x1 & x2'),
-                          bdd.add_expr('~x0 & ~x1 & x2 | ~x0 & x1 & x2 | x0 & ~x1 & ~x2 | x0 & x1 & x2'),
-                          bdd.add_expr('~x0 & x1 & x2 | x0 & x1 & x2')]
-        
-        act_func       = calculate(qc,bdd)
-        assert exp_logic_func[0] == act_func[0][0]
-
-        assert exp_logic_func[1] == act_func[0][1]
-
-        assert exp_logic_func[2] == act_func[0][2]
-
-        assert exp_logic_func[3] == act_func[0][3]
 
     def test_calc_simple(self):
         bdd = cudd.BDD()
@@ -112,7 +80,7 @@ class SynthesisTests(object):
                           bdd.add_expr('False'),
                           bdd.add_expr('False')]
         
-        act_func       = calculate(qc,bdd,'f0')
+        act_func       = calculate(qc,bdd,['f0'])
         assert exp_logic_func[0] == act_func[0]['x0']
         assert exp_logic_func[1] == act_func[0]['x1']
         assert exp_logic_func[2] == act_func[0]['x2']
@@ -146,7 +114,7 @@ class SynthesisTests(object):
                           bdd.add_expr('~x0 & x1 & ~x2| x0 & ~x1 & ~x2 | x0 & x1 & x2')]
         exp_phase_func[0] = ~(exp_phase_func[1] | exp_phase_func[2] | exp_phase_func[3])
 
-        act_func = calculate(qc,bdd,'f0')
+        act_func = calculate(qc,bdd,['f0'])
 
         assert exp_logic_func[0] == act_func[0]['x0']
         assert exp_logic_func[1] == act_func[0]['x1']
@@ -172,7 +140,7 @@ class SynthesisTests(object):
         
         assert result.equivalence != Equivalence.equivalent
 
-    def dont_test_paper_example(self):
+    def test_gen_paper_example(self):
         qr = QuantumRegister(5, 'x')
 
         #Declare BDDs
@@ -205,7 +173,10 @@ class SynthesisTests(object):
 
         print(result)
         print(str(result.equivalence))
-        
+        print('qc_act')
+        print(qc_act.draw())
+        print('qc_exp')
+        print(qc_exp.draw())
         assert str(result.equivalence) == "Equivalence.equivalent", (result)
 
 def paper_example_qc(qc,qr,fr):
