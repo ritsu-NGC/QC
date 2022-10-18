@@ -114,3 +114,31 @@ def get_qc_bdd(qc,bdd):
        # bdd ノードの作成
 
     return qubit
+
+def convert_rtof(qc,input_qr):
+    ret_qr = QuantumRegister(bits=qc.qubits)
+    ret_qc = QuantumCircuit(ret_qr)
+    flip = 0
+    for j in range(len(qc.data)):
+        if((qc.data[j][0].name == "TOF") and (not flip)):
+            rtof = get_rtof(ret_qr,ret_qc)
+            ret_qc.append(rtof, ret_qr)
+        elif(qc.data[j][0].name == "BARRIER"):
+            flip = 1 #barrierを含まない
+        else:
+            ret_qc.append(qc.data[j][0], qc.data[j][1])
+            #gate   = qc.data[j][0].name
+            #qc_out = append_gate(gate,qc_out)
+
+    return ret_qc
+    
+def get_rtof(qc,qr):
+    ret_qc.h(ret_qr[2])
+    ret_qc.t(ret_qr[2])
+    ret_qc.cx(ret_qr[1],ret_qr[2])
+    ret_qc.t_inv(ret_qr[2])
+    ret_qc.cx(ret_qr[0],ret_qr[2])
+    ret_qc.t(ret_qr[2])
+    ret_qc.cx(ret_qr[1],ret_qr[2])
+    ret_qc.t_inv(ret_qr[2])
+    ret_qc.h(ret_qr[2])    
