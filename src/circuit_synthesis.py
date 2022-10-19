@@ -69,5 +69,8 @@ def synthesize(phase_function,bdd,qr):
 def xor_node(node0,node1,bdd):
 
     return ~node0 & node1 | node0 & ~node1
+
+#def bdd_to_bool(node,bdd):
+    
                         
 
