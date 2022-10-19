@@ -1,4 +1,3 @@
-
 from dd import cudd
 
 from qiskit import QuantumRegister, ClassicalRegister, QuantumCircuit
@@ -40,17 +39,6 @@ def and_bdd(qubit_one, qubit_two):
     # Brackets are added to prevent ambiguity in the string representation of
     # the circuit
     return qubit_one & qubit_two;
-    
-    # if (qubit_one == 'False') or (qubit_two == 'False'):
-    #     return 'False'
-
-    # if (qubit_one == 'True'):
-    #     return qubit_two
-    # if (qubit_two == 'True'):
-    #     return qubit_one
-    # qubit = '( ' + qubit_one + ' /\\ ' + qubit_two + ' )'
-
-    # return qubit
 
 
 def or_bdd(qubit_one, qubit_two):
@@ -108,37 +96,50 @@ def get_qc_bdd(qc,bdd):
             qubit[gate[1][2]] = (qubit[gate[1][0]] & qubit[gate[1][1]] &  ~qubit[gate[1][2]]) | qubit[gate[1][2]]
     # ゲートに従って量子ビットの論理関係を構築する
 
-    #bdd_list = []
-    #for formula in qubit:
-       #bdd_list.append(bdd.add_expr(formula))
-       # bdd ノードの作成
-
     return qubit
 
-def convert_rtof(qc,input_qr):
+def convert_rtof(qc):
     ret_qr = QuantumRegister(bits=qc.qubits)
     ret_qc = QuantumCircuit(ret_qr)
     flip = 0
-    for j in range(len(qc.data)):
-        if((qc.data[j][0].name == "TOF") and (not flip)):
-            rtof = get_rtof(ret_qr,ret_qc)
+    for gate in qc.data:
+        print(gate)
+        if((gate[0].name == "ccx")):
+            print(flip)
+            if(flip==0):
+                rtof = get_rtof(qc,gate[1][0],gate[1][1],gate[1][2])
+            else:
+                rtof = get_rtof_inv(qc,gate[1][0],gate[1][1],gate[1][2])
             ret_qc.append(rtof, ret_qr)
-        elif(qc.data[j][0].name == "BARRIER"):
+        elif(gate[0].name == "barrier"):
             flip = 1 #barrierを含まない
         else:
-            ret_qc.append(qc.data[j][0], qc.data[j][1])
-            #gate   = qc.data[j][0].name
-            #qc_out = append_gate(gate,qc_out)
+            ret_qc.append(gate[0], gate[1])
 
     return ret_qc
     
-def get_rtof(qc,qr):
-    ret_qc.h(ret_qr[2])
-    ret_qc.t(ret_qr[2])
-    ret_qc.cx(ret_qr[1],ret_qr[2])
-    ret_qc.t_inv(ret_qr[2])
-    ret_qc.cx(ret_qr[0],ret_qr[2])
-    ret_qc.t(ret_qr[2])
-    ret_qc.cx(ret_qr[1],ret_qr[2])
-    ret_qc.t_inv(ret_qr[2])
-    ret_qc.h(ret_qr[2])    
+def get_rtof(qc,x0,x1,f):
+    ret_qc = QuantumCircuit(qc.qubits)
+    ret_qc.h(f)
+    ret_qc.t(f)
+    ret_qc.cx(x1,f)
+    ret_qc.tdg(f)
+    ret_qc.cx(x0,f)
+    ret_qc.t(f)
+    ret_qc.cx(x1,f)
+    ret_qc.tdg(f)
+    ret_qc.h(f)
+    return ret_qc.to_instruction(label="rtof")
+
+def get_rtof_inv(qc,x0,x1,f):
+    ret_qc = QuantumCircuit(qc.qubits)
+    ret_qc.h(f)
+    ret_qc.tdg(f)
+    ret_qc.cx(x1,f)
+    ret_qc.t(f)
+    ret_qc.cx(x0,f)
+    ret_qc.tdg(f)
+    ret_qc.cx(x1,f)
+    ret_qc.t(f)
+    ret_qc.h(f)    
+    return ret_qc.to_instruction(label="rtofdg")

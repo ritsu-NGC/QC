@@ -6,7 +6,7 @@ from dd import cudd
 import graphviz
 
 import pytest
-from mqt.qcec import Configuration, Strategy, verify
+from mqt.qcec import Configuration, Strategy, verify,Equivalence
 
 from qiskit import *
 from qiskit.circuit import classical_function, Int1
@@ -16,7 +16,7 @@ from qiskit.circuit import classical_function, Int1
 sys.path.append(os.path.join('../src'))
 print(sys.path)
 
-
+from circuit_to_logic  import convert_rtof
 from circuit_synthesis import synthesize,calculate
 from read_real         import readRealFile
 from gen_qc            import build_qc
@@ -91,6 +91,36 @@ class SynthesisTests(object):
         assert exp_phase_func[2] == act_func[1][2]
         assert exp_phase_func[3] == act_func[1][3]
         
+    def test_replace_paper_example(self):
+        bdd = cudd.BDD()
+        bdd.declare('x0','x1','x2','scratch0','scratch1')
+
+        qr = QuantumRegister(3,'x')
+        fr = QuantumRegister(1,'f')
+
+        qc = QuantumCircuit(qr,fr)
+
+        qc = paper_example_qc(qc,qr,fr)
+        exp_phase_function = []
+
+        exp_logic_func = [bdd.add_expr('x0'),
+                          bdd.add_expr('x1'),
+                          bdd.add_expr('x2'),
+                          bdd.add_expr('~x0 & ~x1 & x2 | ~x0 & x1 & ~x2 | x0 & ~x1 & ~x2 | x0 & x1 & x2')]
+
+        exp_phase_func = [bdd.add_expr('False'),
+                          bdd.add_expr('~x0 & ~x1 & x2'),
+                          bdd.add_expr('False'),
+                          bdd.add_expr('~x0 & x1 & ~x2| x0 & ~x1 & ~x2 | x0 & x1 & x2')]
+        exp_phase_func[0] = ~(exp_phase_func[1] | exp_phase_func[2] | exp_phase_func[3])
+
+        act_func = calculate(qc,bdd,['f0'])
+        act_qc   = convert_rtof(qc)
+
+        result = compare_qc(qc,act_qc)
+        print(act_qc.draw())
+        assert result.equivalence != Equivalence.equivalent
+
     def test_paper_example(self):
         bdd = cudd.BDD()
         bdd.declare('x0','x1','x2','scratch0','scratch1')
@@ -179,34 +209,64 @@ class SynthesisTests(object):
         print(qc_exp.draw())
         assert str(result.equivalence) == "Equivalence.equivalent", (result)
 
+    def test_two_bit_add_calc(self):
+        x  = QuantumRegister(2, 'x')
+        y  = QuantumRegister(2, 'y')
+        fr = QuantumRegister(4, 'f')
+        qc = two_bit_add_qc (x,y,fr)
+        
+        #Declare BDDs
+        bdd = BDD()
+        bdd.declare('x0','x1','y0','y1','f0','f1','f2')
+        
+        exp_logic_func = {}
+        exp_logic_func['x0'] = bdd.add_expr('x0')
+        exp_logic_func['x1'] = bdd.add_expr('x1')
+        exp_logic_func['y0'] = bdd.add_expr('y0')
+        exp_logic_func['y1'] = bdd.add_expr('y1')
+        exp_logic_func['f0'] = bdd.add_expr('x0 ^ y0')
+        exp_logic_func['f1'] = bdd.add_expr('x1 ^ y1 ^ (x0 & y0)') 
+        exp_logic_func['f2'] = bdd.add_expr('(x1 & y1) | (x1 & x0 & y0) | (y1 & x0 & y0)')
+
+        act_func = calculate(qc,bdd,['f0','f1','f2'])
+        assert exp_logic_func['x0'] == act_func[0]['x0']
+        assert exp_logic_func['x1'] == act_func[0]['x1']
+        assert exp_logic_func['y0'] == act_func[0]['y0']
+        assert exp_logic_func['y1'] == act_func[0]['y1']        
+        assert exp_logic_func['f0'] == act_func[0]['f0']
+        assert exp_logic_func['f1'] == act_func[0]['f1']
+        assert exp_logic_func['f2'] == act_func[0]['f2']
+
+        
+        
 def paper_example_qc(qc,qr,fr):
-        #Sousai paper Fig 4
-        qc.cx(qr[0],qr[1])
+    #Sousai paper Fig 4
+    qc.cx(qr[0],qr[1])
 
-        qc.ccx(qr[0],qr[1],qr[2]) #g1
-        qc.ccx(qr[0],qr[2],qr[1]) #g2
-        qc.ccx(qr[1],qr[2],fr[0]) #g3
-        qc.ccx(qr[2],qr[1],qr[0]) #g4
-        qc.ccx(qr[0],qr[2],fr[0]) #g5
-        qc.ccx(qr[0],qr[1],fr[0]) #g6
+    qc.ccx(qr[0],qr[1],qr[2]) #g1
+    qc.ccx(qr[0],qr[2],qr[1]) #g2
+    qc.ccx(qr[1],qr[2],fr[0]) #g3
+    qc.ccx(qr[2],qr[1],qr[0]) #g4
+    qc.ccx(qr[0],qr[2],fr[0]) #g5
+    qc.ccx(qr[0],qr[1],fr[0]) #g6
 
-        qc.cx(qr[1],qr[2])        #g7
-        qc.cx(qr[2],qr[0])        #g8
+    qc.cx(qr[1],qr[2])        #g7
+    qc.cx(qr[2],qr[0])        #g8
 
-        qc.ccx(qr[0],qr[2],qr[1])
-        qc.ccx(qr[1],qr[2],fr[0])
-        qc.ccx(qr[0],qr[2],fr[0])
-        qc.ccx(qr[0],qr[1],fr[0])
+    qc.ccx(qr[0],qr[2],qr[1])
+    qc.ccx(qr[1],qr[2],fr[0])
+    qc.ccx(qr[0],qr[2],fr[0])
+    qc.ccx(qr[0],qr[1],fr[0])
 
-        #reverse input
-        qc.ccx(qr[0],qr[2],qr[1])        
-        qc.cx(qr[2],qr[0])        
-        qc.cx(qr[1],qr[2])
-        qc.ccx(qr[2],qr[1],qr[0])
-        qc.ccx(qr[0],qr[2],qr[1])
-        qc.ccx(qr[0],qr[1],qr[2])
-        qc.cx(qr[0],qr[1])
-        return qc
+    #reverse input
+    qc.ccx(qr[0],qr[2],qr[1])        
+    qc.cx(qr[2],qr[0])        
+    qc.cx(qr[1],qr[2])
+    qc.ccx(qr[2],qr[1],qr[0])
+    qc.ccx(qr[0],qr[2],qr[1])
+    qc.ccx(qr[0],qr[1],qr[2])
+    qc.cx(qr[0],qr[1])
+    return qc
 
 def compare_qc(qc2,qc):
     config          = Configuration()
@@ -214,3 +274,69 @@ def compare_qc(qc2,qc):
     
     result          = verify(qc2,qc,config)
     return result
+
+def two_bit_add_qc(x,y,fr): 
+    qc_out = QuantumCircuit(x,y,fr)
+
+    qc_out.ccx(x[0],y[0],fr[1])
+    qc_out.cx (x[0],y[0])
+    qc_out.ccx(y[0],fr[0],fr[1])
+    qc_out.cx (y[0],fr[0])
+
+    qc_out.ccx(x[1],y[1],fr[2])
+    qc_out.cx (x[1],y[1])
+    qc_out.ccx(y[1],fr[1],fr[2])
+    qc_out.cx (y[1],fr[1])
+
+    #reverse
+    qc_out.barrier()
+    qc_out.cx (x[1],y[1])
+    qc_out.cx (x[0],y[0])
+    
+    return qc_out
+
+def eight_bit_add_qc(x,y,cout,fr): 
+    qc_out = QuantumCircuit(x,y,cout,fr)
+
+    qc.ccx(x[0],y[0],fr[1])
+    qc.cx (x[0],y[0])
+    qc.ccx(y[0],fr[0],fr[1])
+    qc.cx (y[0],fr[0])
+
+    qc.ccx(x[1],y[1],fr[2])
+    qc.cx (x[1],y[1])
+    qc.ccx(y[1],fr[1],fr[2])
+    qc.cx (y[1],fr[1])
+
+    qc.ccx(x[2],y[2],fr[3])
+    qc.cx (x[2],y[2])
+    qc.ccx(y[2],fr[2],fr[3])
+    qc.cx (y[2],fr[2])
+
+    qc.ccx(x[3],y[3],fr[4])
+    qc.cx (x[3],y[3])
+    qc.ccx(y[3],fr[3],fr[4])
+    qc.cx (y[3],fr[3])
+
+    qc.ccx(x[4],y[4],fr[5])
+    qc.cx (x[4],y[4])
+    qc.ccx(y[4],fr[4],fr[5])
+    qc.cx (y[4],fr[4])
+
+    qc.ccx(x[5],y[5],fr[6])
+    qc.cx (x[5],y[5])
+    qc.ccx(y[5],fr[5],fr[6])
+    qc.cx (y[5],fr[5])
+
+    qc.ccx(x[6],y[6],fr[7])
+    qc.cx (x[6],y[6])
+    qc.ccx(y[6],fr[6],fr[7])
+    qc.cx (y[6],fr[6])
+
+    qc.ccx(x[7],y[7],fr[8])
+    qc.cx (x[7],y[7])
+    qc.ccx(y[7],fr[7],fr[8])
+    qc.cx (y[7],fr[7])
+    
+    
+    
