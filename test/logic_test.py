@@ -17,7 +17,7 @@ from circuit_to_logic import *
 
 class CircuitToLogicTests(object):
 
-    def test_and(self):
+    def dont_test_and(self):
         bdd = cudd.BDD()
         bdd.declare('q0','q1')
 
@@ -29,7 +29,7 @@ class CircuitToLogicTests(object):
         assert and_bdd(bdd.add_expr('q0'), bdd.add_expr('False')) == bdd.add_expr('False')
         assert and_bdd(bdd.add_expr('q0'), bdd.add_expr('q1')) == bdd.add_expr('( q0 /\\ q1 )')
 
-    def test_or(elf):
+    def dont_test_or(elf):
         bdd = cudd.BDD()
         bdd.declare('q0','q1')
 
@@ -42,7 +42,7 @@ class CircuitToLogicTests(object):
         assert or_bdd(bdd.add_expr('q0'), bdd.add_expr('q1')) == bdd.add_expr('( q0 \\/ q1 )')
 
 
-    def test_not(self):
+    def dont_test_not(self):
         bdd = cudd.BDD()
         bdd.declare('q0')
 
@@ -59,7 +59,7 @@ class CircuitToLogicTests(object):
         
 
 
-    def test_cnot(self):
+    def dont_test_cnot(self):
         bdd = cudd.BDD()
         bdd.declare('q0','q1')
 
@@ -113,7 +113,7 @@ class CircuitToLogicTests(object):
             assert bdd_exp_list[i] == bdd_act_list[i], (bdd_exp_list[i], bdd_act_list[i])
 
             
-    def test_circ(self):
+    def dont_test_circ(self):
         # example Qiskit Circuit
         bdd = cudd.BDD()
         bdd.declare('q0','q1','q2')

@@ -192,7 +192,7 @@ class SynthesisTests(object):
         qc_exp.s(qr[4])
         qc_exp   = qc_exp.compose(qc_inv)
 
-        qc_act_arr      = synthesize(phase_function,bdd,qr)
+        qc_act_arr      = synthesize(qc_exp)
 
         qc_act          = qc_act_arr[2] #DCDEBUG for now only debug the pi case
 
