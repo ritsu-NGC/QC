@@ -36,9 +36,9 @@ def calculate(qc,bdd,output):
 
                 add_phase = [bdd.add_expr('True'), bdd.add_expr('False'), bdd.add_expr('False'), bdd.add_expr('False')]             # initializing add_phase
                                                                        # applying and gates to check which add_phase becomes true
-                add_phase[1] = qubit_states[gate[1][0]] &   qubit_states[gate[1][1]] & ~ qubit_states[gate[1][2]]
+                #DCTODO add_phase[1] = qubit_states[gate[1][0]] &   qubit_states[gate[1][1]] & ~ qubit_states[gate[1][2]]
                 add_phase[2] = qubit_states[gate[1][0]] & ~ qubit_states[gate[1][1]] &   qubit_states[gate[1][2]]
-                add_phase[3] = qubit_states[gate[1][0]] &   qubit_states[gate[1][1]] &   qubit_states[gate[1][2]]
+                #add_phase[3] = qubit_states[gate[1][0]] &   qubit_states[gate[1][1]] &   qubit_states[gate[1][2]]
 
                 add_phase[0] = ~(add_phase[1] | add_phase[2] | add_phase[3])
 
