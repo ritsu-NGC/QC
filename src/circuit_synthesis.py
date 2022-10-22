@@ -91,11 +91,13 @@ def gen_phase_qc(qc,bdd_func,bdd,regs):
         if(func_exists_in_logic(phase_func,bdd_func[0])):
             raise Exception("not implemented!")
         else:
-            #print(list(bdd.pick_iter(phase_func)))
-            phase_qc = bdd_to_qc(bdd,phase_func,pi_num,qc)
-            #print(phase_qc.draw()) #DCDEBUG
-            #print(ret_qc.draw()) #DCDEBUG
-            ret_qc   = phase_qc.compose(ret_qc,qubits=qc.qubits)
+            if((pi_num == 2) and pi_num > 0):
+                phase_qc = bdd_to_qc(bdd,phase_func,pi_num,qc)
+                # print("DCDEBUG phase_qc")
+                # print(phase_qc.draw()) #DCDEBUG
+                # print("DCDEBUG ret_qc")
+                # print(ret_qc.draw()) #DCDEBUG
+                ret_qc   = phase_qc.compose(ret_qc,qubits=qc.qubits)
         pi_num+=1
     return ret_qc
 
@@ -106,22 +108,23 @@ def func_exists_in_logic(phase_func,logic_func):
     return False
 
 def bdd_to_qc(bdd,node,phase_num,qc):
-    if(len(node.support) == 0):
-        return qc
-
-    cf = ClassicalFunction(dedent(iter_to_bool(bdd,node)))
-    phase_qc  = cf.synth(registerless=False)
-
     ret_qc    = qc.copy()
     ret_qc.clear()
 
+    if(len(node.support) == 0):
+        return ret_qc
+    
+    cf = ClassicalFunction(dedent(iter_to_bool(bdd,node)))
+    phase_qc  = cf.synth(registerless=False)
+
     phase_qubits = []
-    print(phase_qc.draw())
+
+    target_bit = 0
     for phase_qubit in phase_qc.qubits:
-        #print("DCDEBUG " + phase_qubit.register.name)
         found = 0
         function_assign = 0
         if(phase_qubit.register.name == "return"):
+            target_bit = phase_qubit
             function_assign = 1
         for qubit in qc.qubits:
             if(function_assign == 1 and qubit.register.name + str(qubit.index) == "p" + str(phase_num)):
@@ -134,9 +137,14 @@ def bdd_to_qc(bdd,node,phase_num,qc):
             raise Exception("Did Not Find variable " + phase_qubit.register.name)
     #print(phase_qc.draw())
     #print(ret_qc.draw())
+    phase_qc_inv = phase_qc.inverse()
+    for i in range(phase_num):
+        phase_qc.s(target_bit)
+
+    phase_qc = phase_qc.compose(phase_qc_inv)
+
+        
     ret_qc                      = ret_qc.compose(phase_qc,qubits=phase_qubits)
-    #print("DCDEBUG")
-    #print(ret_qc.draw())
     return ret_qc
 
 def xor_node(node0,node1,bdd):
@@ -148,7 +156,6 @@ def xor_node(node0,node1,bdd):
 def iter_to_bool(bdd,node):
     func_str = "def bool_exp("
     var_ct   = 0
-    #print("DCDEBUG ")
     var_tot  = len(node.support)
     for var in node.support:
         func_str = func_str + var + ":Int1"

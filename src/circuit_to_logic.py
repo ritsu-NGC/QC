@@ -99,8 +99,10 @@ def get_qc_bdd(qc,bdd):
     return qubit
 
 def convert_rtof(qc):
-    ret_qr = QuantumRegister(bits=qc.qubits)
-    ret_qc = QuantumCircuit(ret_qr)
+    #ret_qr = QuantumRegister(bits=qc.qubits)
+    #ret_qc = QuantumCircuit(qr)
+    ret_qc = qc.copy()
+    ret_qc.clear()
     flip = 0
     for gate in qc.data:
         print(gate)
@@ -110,7 +112,7 @@ def convert_rtof(qc):
                 rtof = get_rtof(qc,gate[1][0],gate[1][1],gate[1][2])
             else:
                 rtof = get_rtof_inv(qc,gate[1][0],gate[1][1],gate[1][2])
-            ret_qc.append(rtof, ret_qr)
+            ret_qc.append(rtof,qc.qubits)
         elif(gate[0].name == "barrier"):
             flip = 1 #barrierを含まない
         else:
@@ -119,7 +121,10 @@ def convert_rtof(qc):
     return ret_qc
     
 def get_rtof(qc,x0,x1,f):
-    ret_qc = QuantumCircuit(qc.qubits)
+    #ret_qc = QuantumCircuit(qc.qubits)
+    ret_qc = qc.copy()
+    ret_qc.clear()
+    ret_qc.s(f)
     ret_qc.h(f)
     ret_qc.t(f)
     ret_qc.cx(x1,f)
@@ -129,10 +134,14 @@ def get_rtof(qc,x0,x1,f):
     ret_qc.cx(x1,f)
     ret_qc.tdg(f)
     ret_qc.h(f)
+    ret_qc.sdg(f)
     return ret_qc.to_instruction(label="rtof")
 
 def get_rtof_inv(qc,x0,x1,f):
-    ret_qc = QuantumCircuit(qc.qubits)
+#    ret_qc = QuantumCircuit(qc.qubits)
+    ret_qc = qc.copy()
+    ret_qc.clear()
+    ret_qc.s(f)
     ret_qc.h(f)
     ret_qc.tdg(f)
     ret_qc.cx(x1,f)
@@ -142,4 +151,5 @@ def get_rtof_inv(qc,x0,x1,f):
     ret_qc.cx(x1,f)
     ret_qc.t(f)
     ret_qc.h(f)    
+    ret_qc.sdg(f)
     return ret_qc.to_instruction(label="rtofdg")
