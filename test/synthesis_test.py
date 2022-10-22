@@ -200,10 +200,30 @@ class SynthesisTests(object):
         print('qc_exp')
         print(qc_exp.draw())
         assert str(result.equivalence) == "Equivalence.equivalent", (result)
+    def test_gen_two_bit_add(self):
+        x  = QuantumRegister(2, 'x')
+        y  = QuantumRegister(2, 'y')
+        s  = QuantumRegister(3, 's')
+        qp = QuantumRegister(4, 'p')
+        qc_exp   = two_bit_add_qc(x,y,s)
+        qc_act          = synthesize(qc_exp,["s0","s1","s2"],[])
+
+        config          = Configuration()
+        config.strategy = Strategy.compilationflow
+
+        result          = verify(qc_exp,qc_act,config)
+        print(result)
+        print(str(result.equivalence))
+        print('qc_act')
+        print(qc_act.draw())
+        print('qc_exp')
+        print(qc_exp.draw())
+        assert str(result.equivalence) == "Equivalence.equivalent", (result)
 
     def test_two_bit_add_calc(self):
         x  = QuantumRegister(2, 'x')
         y  = QuantumRegister(2, 'y')
+        s  = QuantumRegister(3, 's')
         fr = QuantumRegister(4, 'f')
         qc = two_bit_add_qc (x,y,fr)
         

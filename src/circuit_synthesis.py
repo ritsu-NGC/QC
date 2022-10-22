@@ -32,7 +32,7 @@ def calculate(qc,bdd,output):
         elif gate[0] == 'x':
             qubit_states[gate[1][0]] = ~qubit_states[gate[1][0]]
         elif gate[0] == 'ccx':   
-            if gate[1][2] in output:                                          # if the phase change is in the ancilla bit, we need to calculate it 
+            if gate[1][2] in output:       # if the phase change is in the ancilla bit, we need to calculate it 
 
                 add_phase = [bdd.add_expr('True'), bdd.add_expr('False'), bdd.add_expr('False'), bdd.add_expr('False')]             # initializing add_phase
                                                                        # applying and gates to check which add_phase becomes true
@@ -79,6 +79,11 @@ def synthesize(qc,outputs,regs):
     ret_qc = qc.copy()
 
     bdd_func = calculate(qc,bdd,outputs)
+    print("DCDEBUG")
+    i = 0
+    for i in range(len(bdd_func[1])):
+        print("DCDEBUG bdd_func[" + str(i) + "]")
+        print(list(bdd.pick_iter(bdd_func[1][i])))
     ret_qc   = convert_rtof(qc)
     ret_qc   = gen_phase_qc(ret_qc,bdd_func,bdd,regs)
     qc_p = []
