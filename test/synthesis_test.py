@@ -171,36 +171,28 @@ class SynthesisTests(object):
         assert result.equivalence != Equivalence.equivalent
 
     def test_gen_paper_example(self):
-        qr = QuantumRegister(5, 'x')
+        qr = QuantumRegister(3, 'x')
+        qf = QuantumRegister(1, 'f')
+        qp = QuantumRegister(4, 'p')
+        qc_exp   = QuantumCircuit(qr,qf,qp)
+        #qc_exp   = QuantumCircuit(qr,qf)
+        qc_exp   = paper_example_qc(qc_exp,qr,qf)
+        # qc_exp.x(qr[1])
+        # qc_exp.ccx(qr[0],qr[1],qr[2])
+        # qc_exp.ccx(qr[2],qr[3],qf[0])
+        # qc_inv   = qc_exp.inverse()
+        # qc_exp.s(qf[0])
+        # qc_exp.s(qf[0])
+        # qc_exp   = qc_exp.compose(qc_inv)
 
-        #Declare BDDs
-        bdd = BDD()
-        bdd.declare('x1','x2','x3','f','aux1')
-        phase_function = []
-        phase_function.append(bdd.add_expr('False'))
-        phase_function.append(bdd.add_expr('False'))
-        phase_function.append(bdd.add_expr(r'x1 & x2 & !x3'))
-        phase_function.append(bdd.add_expr('False')) #DCDEBUG Come back to this later
+#        qc_act_arr      = synthesize(qc_exp,["f0"],[qr,qf])
 
-        
-        qc_exp   = QuantumCircuit(qr)
-        qc_exp.x(qr[1])
-        qc_exp.ccx(qr[0],qr[1],qr[3])
-        qc_exp.ccx(qr[2],qr[3],qr[4])
-        qc_inv   = qc_exp.inverse()
-        qc_exp.s(qr[4])
-        qc_exp.s(qr[4])
-        qc_exp   = qc_exp.compose(qc_inv)
-
-        qc_act_arr      = synthesize(qc_exp)
-
-        qc_act          = qc_act_arr[2] #DCDEBUG for now only debug the pi case
-
+#        qc_act          = qc_act_arr[2] #DCDEBUG for now only debug the pi case
+        qc_act          = synthesize(qc_exp,["f0"],[qr,qf])
         config          = Configuration()
         config.strategy = Strategy.compilationflow
 
         result          = verify(qc_exp,qc_act,config)
-
         print(result)
         print(str(result.equivalence))
         print('qc_act')
@@ -259,6 +251,7 @@ def paper_example_qc(qc,qr,fr):
     qc.ccx(qr[0],qr[1],fr[0])
 
     #reverse input
+    qc.barrier()
     qc.ccx(qr[0],qr[2],qr[1])        
     qc.cx(qr[2],qr[0])        
     qc.cx(qr[1],qr[2])

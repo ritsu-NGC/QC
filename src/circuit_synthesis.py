@@ -1,4 +1,6 @@
 from qiskit import QuantumCircuit,QuantumRegister
+from qiskit.circuit.classicalfunction import classical_function,ClassicalFunction
+from qiskit.circuit.classicalfunction.types import Int1
 from dd import cudd
 from textwrap import dedent
 
@@ -64,16 +66,78 @@ def calculate(qc,bdd,output):
     return [qubit_states, total_phase,bdd]
 
 
-def synthesize(qc):
+def synthesize(qc,outputs,regs):
     bdd = cudd.BDD()
+    var_arr  = []
     for qubit in qc.qubits:
+        var_arr.append(qubit.register.name + str(qubit.index))
         bdd.declare(qubit.register.name + str(qubit.index))
-    qc = QuantumCircuit(qc.qubits)
-    cf = ClassicalFunction(dedent(iter_to_bool(iter_gen,node)))
-    qc = cf.synth()
-    
-    return [QuantumCircuit(qr),QuantumCircuit(qr), QuantumCircuit(qr),QuantumCircuit(qr)]
+    for i in range(4):
+        var_arr.append('p' + str(i))
+        bdd.declare('p' + str(i))
+    qp     = QuantumRegister(4,"pi_2_")
+    ret_qc = qc.copy()
 
+    bdd_func = calculate(qc,bdd,outputs)
+    ret_qc   = convert_rtof(qc)
+    ret_qc   = gen_phase_qc(ret_qc,bdd_func,bdd,regs)
+    qc_p = []
+
+    return ret_qc
+def gen_phase_qc(qc,bdd_func,bdd,regs):
+    ret_qc = qc.copy()
+    pi_num = 0
+    for phase_func in bdd_func[1]:
+        if(func_exists_in_logic(phase_func,bdd_func[0])):
+            raise Exception("not implemented!")
+        else:
+            #print(list(bdd.pick_iter(phase_func)))
+            phase_qc = bdd_to_qc(bdd,phase_func,pi_num,qc)
+            print(phase_qc.draw()) #DCDEBUG
+            print(ret_qc.draw()) #DCDEBUG
+            ret_qc   = phase_qc.compose(ret_qc,qubits=qc.qubits)
+        pi_num+=1
+    return ret_qc
+
+def func_exists_in_logic(phase_func,logic_func):
+    #for node in logic_func:
+    #    if(phase_func == node):
+    #        return True
+    return False
+
+def bdd_to_qc(bdd,node,phase_num,qc):
+    if(len(node.support) == 0):
+        return qc
+
+    cf = ClassicalFunction(dedent(iter_to_bool(bdd,node)))
+    phase_qc  = cf.synth(registerless=False)
+
+    ret_qc    = qc.copy()
+    ret_qc.clear()
+
+    phase_qubits = []
+    print(phase_qc.draw())
+    for phase_qubit in phase_qc.qubits:
+        print("DCDEBUG " + phase_qubit.register.name)
+        found = 0
+        function_assign = 0
+        if(phase_qubit.register.name == "return"):
+            function_assign = 1
+        for qubit in qc.qubits:
+            if(function_assign == 1 and qubit.register.name + str(qubit.index) == "p" + str(phase_num)):
+                phase_qubits.append(qubit)
+                found = 1
+            elif((qubit.register.name + str(qubit.index)) == phase_qubit.register.name):
+                phase_qubits.append(qubit)
+                found = 1
+        if(found == 0):
+            raise Exception("Did Not Find variable " + phase_qubit.register.name)
+    print(phase_qc.draw())
+    print(ret_qc.draw())
+    ret_qc                      = ret_qc.compose(phase_qc,qubits=phase_qubits)
+    print("DCDEBUG")
+    print(ret_qc.draw())
+    return ret_qc
 
 def xor_node(node0,node1,bdd):
 
@@ -81,9 +145,10 @@ def xor_node(node0,node1,bdd):
 
 #def bdd_to_bool(node,bdd):
     
-def iter_to_bool(iter_gen,node):
+def iter_to_bool(bdd,node):
     func_str = "def bool_exp("
     var_ct   = 0
+    print("DCDEBUG ")
     var_tot  = len(node.support)
     for var in node.support:
         func_str = func_str + var + ":Int1"
@@ -93,7 +158,7 @@ def iter_to_bool(iter_gen,node):
     func_str = func_str + ")->Int1:\n"
     func_str = func_str + "\treturn ("
     statement_ct = 0
-    iter_list    = list(iter_gen)
+    iter_list    = list(bdd.pick_iter(node))
     iter_len     = len(iter_list)
 
     #print(iter_arr)
@@ -113,6 +178,7 @@ def iter_to_bool(iter_gen,node):
         if(statement_ct < iter_len - 1):
             func_str = func_str + " or "
         statement_ct+=1
-        
+    if(len(iter_list) == 0):
+        func_str = func_str + "False"
     return func_str + ")\r"                        
 
