@@ -16,14 +16,18 @@ def readRealFile(filename):
         if not line:
             keep_reading = 0
             break
+        elif line.split()[0] == '.constants':
+            qc_args["constants"] = line.split()[1]
+        elif line.split()[0] == '.garbage':
+            qc_args["garbage"] = line.split()[1]
         elif not line[0] == "#":
             if (qc_args["state"] == "header"):
                 qc_args = readHeaderLine(line, qc_args)
             elif(qc_args["state"] == "body"):
                 qc_args = readBodyLine(line, qc_args)
-                
+
         #print("Line{}: {}".format(count, line.strip()))
-        
+
     file1.close()
 
     return qc_args

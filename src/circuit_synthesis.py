@@ -13,31 +13,37 @@ sys.path.append(os.path.join('../src'))
 
 from circuit_to_logic import *
 
-def calculate(qc,bdd,output):
-    
+def calculate(qc,bdd,output,constants):
+
     qubit_states = {}
 
-    for i in range(len(qc.qubits)-1):                                      # generating qubit states
+    for i in range(len(qc.qubits)):                                      # generating qubit states
         qubit_states[qc.qubits[i].register.name + str(qc.qubits[i].index)] = bdd.add_expr(qc.qubits[i].register.name + str(qc.qubits[i].index))
-    for n in output:
-        qubit_states[n] = (bdd.add_expr('False')) #出力ビットを０に初期化
+    for qubit, state in constants.items():
+        if state == '0':
+            state = 'False'
+        elif state == '1':
+            state = 'True'
+        qubit_states[qubit] = (bdd.add_expr(state)) #出力ビットを初期化
 
     qc_gates = retrieve_gates(qc)                                        # generating gates list
-    
+
     total_phase = [bdd.add_expr('True'), bdd.add_expr('False'), bdd.add_expr('False'), bdd.add_expr('False')]  # total_phase初期化.
-    
+    bdd_pool = []   # for function search
     for gate in qc_gates:
+        # print(qubit_states)
         if gate[0] == 'cx':                                              # applying the individual gates
             qubit_states[gate[1][1]] = (qubit_states[gate[1][0]] & ~qubit_states[gate[1][1]]) | (~qubit_states[gate[1][0]] & qubit_states[gate[1][1]])
         elif gate[0] == 'x':
             qubit_states[gate[1][0]] = ~qubit_states[gate[1][0]]
-        elif gate[0] == 'ccx':   
-            if gate[1][2] in output:       # if the phase change is in the ancilla bit, we need to calculate it 
+        elif gate[0] == 'ccx' or gate[0] == 'mcx':
+            virtual_state = and_node(gate[1][:-2], qubit_states, bdd)
+            if gate[1][-1] in output:       # if the phase change is in the ancilla bit, we need to calculate it
 
                 add_phase = [bdd.add_expr('True'), bdd.add_expr('False'), bdd.add_expr('False'), bdd.add_expr('False')]             # initializing add_phase
                                                                        # applying and gates to check which add_phase becomes true
                 #DCTODO add_phase[1] = qubit_states[gate[1][0]] &   qubit_states[gate[1][1]] & ~ qubit_states[gate[1][2]]
-                add_phase[2] = qubit_states[gate[1][0]] & ~ qubit_states[gate[1][1]] &   qubit_states[gate[1][2]]
+                add_phase[2] = virtual_state & ~ qubit_states[gate[1][1]] &   qubit_states[gate[1][2]]
                 #add_phase[3] = qubit_states[gate[1][0]] &   qubit_states[gate[1][1]] &   qubit_states[gate[1][2]]
 
                 add_phase[0] = ~(add_phase[1] | add_phase[2] | add_phase[3])
@@ -61,12 +67,15 @@ def calculate(qc,bdd,output):
                 total_phase[1] = xor_node(total_phase[1],(total_phase[1] & add_phase[3]),bdd) | (add_phase[3] & total_phase[(2)])
                 total_phase[2] = xor_node(total_phase[2],(total_phase[2] & add_phase[3]),bdd) | (add_phase[3] & total_phase[(3)])
                 total_phase[3] = xor_node(total_phase[3],(total_phase[3] & add_phase[3]),bdd) | (add_phase[3] & tmp)
-                    
-            qubit_states[gate[1][2]] = xor_node(qubit_states[gate[1][2]], qubit_states[gate[1][0]] & qubit_states[gate[1][1]],bdd)
-    return [qubit_states, total_phase,bdd]
+
+            qubit_states[gate[1][2]] = xor_node(qubit_states[gate[1][2]], virtual_state & qubit_states[gate[1][1]],bdd)
+
+        target_func = bdd.add_expr('True') & qubit_states[gate[1][-1]]
+        bdd_pool.append(target_func)    # pool bdd of each gate
+    return [qubit_states, total_phase, bdd, bdd_pool]
 
 
-def synthesize(qc,outputs,regs):
+def synthesize(qc,outputs,regs,constants):
     bdd = cudd.BDD()
     var_arr  = []
     for qubit in qc.qubits:
@@ -78,38 +87,40 @@ def synthesize(qc,outputs,regs):
     qp     = QuantumRegister(4,"pi_2_")
     ret_qc = qc.copy()
 
-    bdd_func = calculate(qc,bdd,outputs)
-    print("DCDEBUG")
-    i = 0
-    for i in range(len(bdd_func[1])):
-        print("DCDEBUG bdd_func[" + str(i) + "]")
-        print(list(bdd.pick_iter(bdd_func[1][i])))
-    ret_qc   = convert_rtof(qc)
+    bdd_func = calculate(qc,bdd,outputs,constants)
+    # print("DCDEBUG")
+    # i = 0
+    # for i in range(len(bdd_func[1])):
+        # print("DCDEBUG bdd_func[" + str(i) + "]")
+        # print(list(bdd.pick_iter(bdd_func[1][i])))
+    # ret_qc   = convert_rtof(qc)
     ret_qc   = gen_phase_qc(ret_qc,bdd_func,bdd,regs)
-    qc_p = []
+    # qc_p = []
 
     return ret_qc
+
 def gen_phase_qc(qc,bdd_func,bdd,regs):
     ret_qc = qc.copy()
-    pi_num = 0
-    for phase_func in bdd_func[1]:
-        if(func_exists_in_logic(phase_func,bdd_func[0])):
-            raise Exception("not implemented!")
-        else:
-            if((pi_num == 2) and pi_num > 0):
-                phase_qc = bdd_to_qc(bdd,phase_func,pi_num,qc)
-                # print("DCDEBUG phase_qc")
-                # print(phase_qc.draw()) #DCDEBUG
-                # print("DCDEBUG ret_qc")
-                # print(ret_qc.draw()) #DCDEBUG
-                ret_qc   = phase_qc.compose(ret_qc,qubits=qc.qubits)
-        pi_num+=1
-    return ret_qc
+    phase_func = bdd_func[1][2]
+    if(func_exists_in_logic(phase_func,bdd_func[3]) or phase_func == bdd.add_expr('False')):
+        # raise Exception("not implemented!")
+        return False
+    else:
+        phase_qc = bdd_to_qc(bdd,phase_func,2,qc)
+        # print("DCDEBUG phase_qc")
+        # print(phase_qc.draw()) #DCDEBUG
+        # print("DCDEBUG ret_qc")
+        # print(ret_qc.draw()) #DCDEBUG
+        # ret_qc   = phase_qc.compose(ret_qc,qubits=qc.qubits)
+        # print(ret_qc)
+    # return ret_qc
+    return phase_qc
 
-def func_exists_in_logic(phase_func,logic_func):
-    #for node in logic_func:
-    #    if(phase_func == node):
-    #        return True
+def func_exists_in_logic(phase_func, bdd_pool):
+    for logic_func in bdd_pool:
+        # print(phase_func == logic_func)
+        if(phase_func == logic_func):
+           return True
     return False
 
 def bdd_to_qc(bdd,node,phase_num,qc):
@@ -118,10 +129,12 @@ def bdd_to_qc(bdd,node,phase_num,qc):
 
     if(len(node.support) == 0):
         return ret_qc
-    
+
     cf = ClassicalFunction(dedent(iter_to_bool(bdd,node)))
     phase_qc  = cf.synth(registerless=False)
-
+    # print(phase_qc)
+    return phase_qc
+    # --------------------------------------
     phase_qubits = []
 
     target_bit = 0
@@ -148,16 +161,23 @@ def bdd_to_qc(bdd,node,phase_num,qc):
 
     phase_qc = phase_qc.compose(phase_qc_inv)
 
-        
+
     ret_qc                      = ret_qc.compose(phase_qc,qubits=phase_qubits)
     return ret_qc
+
+def and_node(qubit_list, qubit_states, bdd):
+    assert(len(qubit_list) > 0)
+    ret = bdd.add_expr('True')
+    for qubit_num in qubit_list:
+        ret = ret & qubit_states[qubit_num]
+    return ret
 
 def xor_node(node0,node1,bdd):
 
     return ~node0 & node1 | node0 & ~node1
 
 #def bdd_to_bool(node,bdd):
-    
+
 def iter_to_bool(bdd,node):
     func_str = "def bool_exp("
     var_ct   = 0
@@ -171,6 +191,7 @@ def iter_to_bool(bdd,node):
     func_str = func_str + "\treturn ("
     statement_ct = 0
     iter_list    = list(bdd.pick_iter(node))
+    # print(iter_list)
     iter_len     = len(iter_list)
 
     #print(iter_arr)
@@ -192,5 +213,20 @@ def iter_to_bool(bdd,node):
         statement_ct+=1
     if(len(iter_list) == 0):
         func_str = func_str + "False"
-    return func_str + ")\r"                        
+    return func_str + ")\r"
 
+def get_output(qc, garbage):
+    output = []
+    for i in range(len(qc.qubits)):
+        if garbage[i] == '-':
+            output.append(qc.qubits[i].register.name + str(qc.qubits[i].index))
+
+    return output
+
+def get_constants(qc, constants_string):
+    constants = {}
+    for i in range(len(qc.qubits)):
+        if constants_string[i] != '-':
+            constants[qc.qubits[i].register.name + str(qc.qubits[i].index)] = constants_string[i]
+
+    return constants
