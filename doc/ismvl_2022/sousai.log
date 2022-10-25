@@ -1,0 +1,388 @@
+This is e-pTeX, Version 3.141592653-p3.9.0-210218-2.6 (utf8.sjis) (TeX Live 2021/W32TeX) (preloaded format=platex 2022.3.16)  10 MAY 2022 20:26
+entering extended mode
+ restricted \write18 enabled.
+ %&-line parsing enabled.
+**sousai.tex
+(./sousai.tex
+pLaTeX2e <2021-11-15> (based on LaTeX2e <2021-11-15> patch level 1)
+L3 programming layer <2022-02-24> (./llncs.cls
+Document Class: llncs 2022/01/12 v2.21 
+ LaTeX document class for Lecture Notes in Computer Science
+(c:/texlive/2021/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2021/10/04 v1.4n Standard LaTeX document class
+(c:/texlive/2021/texmf-dist/tex/latex/base/size10.clo
+File: size10.clo 2021/10/04 v1.4n Standard LaTeX file (size option)
+)
+\c@part=\count184
+\c@section=\count185
+\c@subsection=\count186
+\c@subsubsection=\count187
+\c@paragraph=\count188
+\c@subparagraph=\count189
+\c@figure=\count190
+\c@table=\count191
+\abovecaptionskip=\skip47
+\belowcaptionskip=\skip48
+\bibindent=\dimen154
+)
+(c:/texlive/2021/texmf-dist/tex/latex/tools/multicol.sty
+Package: multicol 2021/10/28 v1.9b multicolumn formatting (FMi)
+\c@tracingmulticols=\count192
+\mult@box=\box67
+\multicol@leftmargin=\dimen155
+\c@unbalance=\count193
+\c@collectmore=\count194
+\doublecol@number=\count195
+\multicoltolerance=\count196
+\multicolpretolerance=\count197
+\full@width=\dimen156
+\page@free=\dimen157
+\premulticols=\dimen158
+\postmulticols=\dimen159
+\multicolsep=\skip49
+\multicolbaselineskip=\skip50
+\partial@page=\box68
+\last@line=\box69
+\maxbalancingoverflow=\dimen160
+\mult@rightbox=\box70
+\mult@grightbox=\box71
+\mult@firstbox=\box72
+\mult@gfirstbox=\box73
+\@tempa=\box74
+\@tempa=\box75
+\@tempa=\box76
+\@tempa=\box77
+\@tempa=\box78
+\@tempa=\box79
+\@tempa=\box80
+\@tempa=\box81
+\@tempa=\box82
+\@tempa=\box83
+\@tempa=\box84
+\@tempa=\box85
+\@tempa=\box86
+\@tempa=\box87
+\@tempa=\box88
+\@tempa=\box89
+\@tempa=\box90
+\@tempa=\box91
+\@tempa=\box92
+\@tempa=\box93
+\@tempa=\box94
+\@tempa=\box95
+\@tempa=\box96
+\@tempa=\box97
+\@tempa=\box98
+\@tempa=\box99
+\@tempa=\box100
+\@tempa=\box101
+\@tempa=\box102
+\@tempa=\box103
+\@tempa=\box104
+\@tempa=\box105
+\@tempa=\box106
+\@tempa=\box107
+\@tempa=\box108
+\@tempa=\box109
+\c@minrows=\count198
+\c@columnbadness=\count199
+\c@finalcolumnbadness=\count266
+\last@try=\dimen161
+\multicolovershoot=\dimen162
+\multicolundershoot=\dimen163
+\mult@nat@firstbox=\box110
+\colbreak@box=\box111
+\mc@col@check@num=\count267
+)
+(c:/texlive/2021/texmf-dist/tex/latex/oberdiek/aliascnt.sty
+Package: aliascnt 2018/09/07 v1.5 Alias counters (HO)
+)
+\c@chapter=\count268
+LaTeX Font Info:    Redeclaring math symbol \Gamma on input line 362.
+LaTeX Font Info:    Redeclaring math symbol \Delta on input line 363.
+LaTeX Font Info:    Redeclaring math symbol \Theta on input line 364.
+LaTeX Font Info:    Redeclaring math symbol \Lambda on input line 365.
+LaTeX Font Info:    Redeclaring math symbol \Xi on input line 366.
+LaTeX Font Info:    Redeclaring math symbol \Pi on input line 367.
+LaTeX Font Info:    Redeclaring math symbol \Sigma on input line 368.
+LaTeX Font Info:    Redeclaring math symbol \Upsilon on input line 369.
+LaTeX Font Info:    Redeclaring math symbol \Phi on input line 370.
+LaTeX Font Info:    Redeclaring math symbol \Psi on input line 371.
+LaTeX Font Info:    Redeclaring math symbol \Omega on input line 372.
+\tocchpnum=\dimen164
+\tocsecnum=\dimen165
+\tocsectotal=\dimen166
+\tocsubsecnum=\dimen167
+\tocsubsectotal=\dimen168
+\tocsubsubsecnum=\dimen169
+\tocsubsubsectotal=\dimen170
+\tocparanum=\dimen171
+\tocparatotal=\dimen172
+\tocsubparanum=\dimen173
+\@tempcntc=\count269
+\fnindent=\dimen174
+\c@@inst=\count270
+\c@@auth=\count271
+\c@auco=\count272
+\instindent=\dimen175
+\authrun=\box112
+\authorrunning=\toks17
+\tocauthor=\toks18
+\titrun=\box113
+\titlerunning=\toks19
+\toctitle=\toks20
+\c@theorem=\count273
+\c@case=\count274
+\c@conjecture=\count275
+\c@corollary=\count276
+\c@definition=\count277
+\c@example=\count278
+\c@exercise=\count279
+\c@lemma=\count280
+\c@note=\count281
+\c@problem=\count282
+\c@property=\count283
+\c@proposition=\count284
+\c@question=\count285
+\c@solution=\count286
+\c@remark=\count287
+\headlineindent=\dimen176
+)
+(c:/texlive/2021/texmf-dist/tex/latex/base/fontenc.sty
+Package: fontenc 2021/04/29 v2.0v Standard LaTeX package
+)
+(c:/texlive/2021/texmf-dist/tex/latex/graphics/graphicx.sty
+Package: graphicx 2021/09/16 v1.2d Enhanced LaTeX Graphics (DPC,SPQR)
+
+(c:/texlive/2021/texmf-dist/tex/latex/graphics/keyval.sty
+Package: keyval 2014/10/28 v1.15 key=value parser (DPC)
+\KV@toks@=\toks21
+)
+(c:/texlive/2021/texmf-dist/tex/latex/graphics/graphics.sty
+Package: graphics 2021/03/04 v1.4d Standard LaTeX Graphics (DPC,SPQR)
+
+(c:/texlive/2021/texmf-dist/tex/latex/graphics/trig.sty
+Package: trig 2021/08/11 v1.11 sin cos tan (DPC)
+)
+(c:/texlive/2021/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: dvips.def on input line 107.
+
+(c:/texlive/2021/texmf-dist/tex/latex/graphics-def/dvips.def
+File: dvips.def 2017/06/20 v3.1d Graphics/color driver for dvips
+))
+\Gin@req@height=\dimen177
+\Gin@req@width=\dimen178
+)
+(c:/texlive/2021/texmf-dist/tex/latex/braket/braket.sty)
+(c:/texlive/2021/texmf-dist/tex/latex/algorithms/algorithm.sty
+Package: algorithm 2009/08/24 v0.1 Document Style `algorithm' - floating enviro
+nment
+
+(c:/texlive/2021/texmf-dist/tex/latex/float/float.sty
+Package: float 2001/11/08 v1.3d Float enhancements (AL)
+\c@float@type=\count288
+\float@exts=\toks22
+\float@box=\box114
+\@float@everytoks=\toks23
+\@floatcapt=\box115
+)
+(c:/texlive/2021/texmf-dist/tex/latex/base/ifthen.sty
+Package: ifthen 2020/11/24 v1.1c Standard LaTeX ifthen package (DPC)
+)
+\@float@every@algorithm=\toks24
+\c@algorithm=\count289
+)
+(c:/texlive/2021/texmf-dist/tex/latex/algorithmicx/algpseudocode.sty
+Package: algpseudocode 
+
+(c:/texlive/2021/texmf-dist/tex/latex/algorithmicx/algorithmicx.sty
+Package: algorithmicx 2005/04/27 v1.2 Algorithmicx
+
+Document Style algorithmicx 1.2 - a greatly improved `algorithmic' style
+\c@ALG@line=\count290
+\c@ALG@rem=\count291
+\c@ALG@nested=\count292
+\ALG@tlm=\skip51
+\ALG@thistlm=\skip52
+\c@ALG@Lnr=\count293
+\c@ALG@blocknr=\count294
+\c@ALG@storecount=\count295
+\c@ALG@tmpcounter=\count296
+\ALG@tmplength=\skip53
+)
+Document Style - pseudocode environments for use with the `algorithmicx' style
+) (c:/texlive/2021/texmf-dist/tex/latex/l3backend/l3backend-dvips.def
+File: l3backend-dvips.def 2022-02-07 L3 backend support: dvips
+\l__pdf_internal_box=\box116
+\g__pdf_backend_object_int=\count297
+\l__pdf_backend_content_box=\box117
+\l__pdf_backend_model_box=\box118
+\g__pdf_backend_annotation_int=\count298
+\g__pdf_backend_link_int=\count299
+\g__pdf_backend_link_sf_int=\count300
+)
+(./sousai.aux)
+\openout1 = `sousai.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 30.
+LaTeX Font Info:    ... okay on input line 30.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 30.
+LaTeX Font Info:    ... okay on input line 30.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 30.
+LaTeX Font Info:    ... okay on input line 30.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 30.
+LaTeX Font Info:    ... okay on input line 30.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 30.
+LaTeX Font Info:    ... okay on input line 30.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 30.
+LaTeX Font Info:    ... okay on input line 30.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 30.
+LaTeX Font Info:    ... okay on input line 30.
+LaTeX Font Info:    Checking defaults for JY1/mc/m/n on input line 30.
+LaTeX Font Info:    ... okay on input line 30.
+LaTeX Font Info:    Checking defaults for JT1/mc/m/n on input line 30.
+LaTeX Font Info:    ... okay on input line 30.
+LaTeX Font Info:    Font shape `JT1/mc/bx/n' in size <14.4> not available
+(Font)              Font shape `JT1/gt/m/n' tried instead on input line 66.
+LaTeX Font Info:    Font shape `JY1/mc/bx/n' in size <14.4> not available
+(Font)              Font shape `JY1/gt/m/n' tried instead on input line 66.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <7> on input line 66.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <5> on input line 66.
+LaTeX Font Info:    Trying to load font information for T1+cmtt on input line 6
+6.
+ (c:/texlive/2021/texmf-dist/tex/latex/base/t1cmtt.fd
+File: t1cmtt.fd 2019/12/16 v2.5j Standard LaTeX font definitions
+)
+LaTeX Font Info:    Font shape `JT1/mc/bx/n' in size <9> not available
+(Font)              Font shape `JT1/gt/m/n' tried instead on input line 68.
+LaTeX Font Info:    Font shape `JY1/mc/bx/n' in size <9> not available
+(Font)              Font shape `JY1/gt/m/n' tried instead on input line 68.
+LaTeX Font Info:    Font shape `JT1/mc/bx/n' in size <12> not available
+(Font)              Font shape `JT1/gt/m/n' tried instead on input line 91.
+LaTeX Font Info:    Font shape `JY1/mc/bx/n' in size <12> not available
+(Font)              Font shape `JY1/gt/m/n' tried instead on input line 91.
+LaTeX Font Info:    Kanji font shape `JY1/mc/m/it' undefined
+(Font)              No change on input line 93.
+LaTeX Font Info:    Font shape `JT1/mc/bx/n' in size <10> not available
+(Font)              Font shape `JT1/gt/m/n' tried instead on input line 94.
+LaTeX Font Info:    Font shape `JY1/mc/bx/n' in size <10> not available
+(Font)              Font shape `JY1/gt/m/n' tried instead on input line 94.
+
+
+LaTeX Warning: Citation `bib-circuit' on page 1 undefined on input line 94.
+
+LaTeX Font Info:    Kanji font shape `JY1/mc/m/it' undefined
+(Font)              No change on input line 104.
+LaTeX Font Info:    Kanji font shape `JY1/mc/m/it' undefined
+(Font)              No change on input line 107.
+
+LaTeX Warning: Citation `bib-rtof' on page 1 undefined on input line 108.
+
+LaTeX Font Info:    Kanji font shape `JY1/mc/m/it' undefined
+(Font)              No change on input line 112.
+LaTeX Font Info:    Kanji font shape `JY1/mc/m/it' undefined
+(Font)              No change on input line 120.
+[1
+
+]
+
+LaTeX Warning: Citation `bib-rtof' on page 2 undefined on input line 154.
+
+File: img/toffoli-f.eps Graphic file (type eps)
+<img/toffoli-f.eps> [2]
+
+LaTeX Warning: Citation `bib-rtof' on page 3 undefined on input line 250.
+
+File: img/toffoli.eps Graphic file (type eps)
+<img/toffoli.eps>
+Overfull \hbox (4.09871pt too wide) in paragraph at lines 272--273
+ [] 
+ []
+
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <9> on input line 276.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <6> on input line 276.
+File: img/rtof.eps Graphic file (type eps)
+<img/rtof.eps>
+Overfull \hbox (4.09871pt too wide) in paragraph at lines 280--281
+ [] 
+ []
+
+
+Overfull \hbox (4.44856pt too wide) in paragraph at lines 270--285
+[][]$[]$[] |  []$[]$[] 
+ []
+
+
+Overfull \hbox (2.05504pt too wide) in paragraph at lines 302--344
+[][]  [] 
+ []
+
+LaTeX Font Info:    Kanji font shape `JY1/mc/m/it' undefined
+(Font)              No change on input line 363.
+[3]
+LaTeX Font Info:    Kanji font shape `JY1/mc/m/it' undefined
+(Font)              No change on input line 382.
+LaTeX Font Info:    Kanji font shape `JY1/mc/m/it' undefined
+(Font)              No change on input line 414.
+ [4] [5]
+File: img/sample.eps Graphic file (type eps)
+ <img/sample.eps>
+File: img/sample-S.eps Graphic file (type eps)
+ <img/sample-S.eps>
+Overfull \hbox (57.09114pt too wide) in paragraph at lines 630--649
+ |  [][][] 
+ []
+
+[6] [7] (./sousai.bbl
+Underfull \hbox (badness 8000) in paragraph at lines 12--18
+[]\T1/cmr/m/n/9 YAMASHITA, S., MI-NATO, S.i., MILLER, D.M.: Ddmf: An ef-fi-cien
+t
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 12--18
+\T1/cmr/m/n/9 de-ci-sion di-a-gram struc-ture for de-sign ver-i-fi-ca-tion of q
+uan-tum cir-cuits
+ []
+
+
+Underfull \hbox (badness 7907) in paragraph at lines 12--18
+\T1/cmr/m/n/9 un-der a prac-ti-cal re-stric-tion. IE-ICE Trans-ac-tions on Fun-
+da-men-tals of
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 12--18
+\T1/cmr/m/n/9 Elec-tron-ics, Com-mu-ni-ca-tions and Com-puter Sci-ences \T1/cmr
+/bx/n/9 E91-A\T1/cmr/m/n/9 (12), 3793--
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 12--18
+\T1/cmr/m/n/9 3802 (dec 2008). https://doi.org/info:doi/10.1093/ietfec/e91-a.12
+.3793,
+ []
+
+) [8
+
+] (./sousai.aux)
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+ ) 
+Here is how much of TeX's memory you used:
+ 2391 strings out of 478739
+ 36761 string characters out of 5862055
+ 360013 words of memory out of 5000000
+ 20816 multiletter control sequences out of 15000+600000
+ 484304 words of font info for 70 fonts, out of 8000000 for 9000
+ 929 hyphenation exceptions out of 8191
+ 55i,13n,62p,373b,405s stack positions out of 5000i,500n,10000p,200000b,80000s
+
+Output written on sousai.dvi (8 pages, 33268 bytes).
