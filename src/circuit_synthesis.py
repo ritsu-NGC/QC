@@ -43,7 +43,7 @@ def calculate(qc,bdd,output,constants):
                 add_phase = [bdd.add_expr('True'), bdd.add_expr('False'), bdd.add_expr('False'), bdd.add_expr('False')]             # initializing add_phase
                                                                        # applying and gates to check which add_phase becomes true
                 #DCTODO add_phase[1] = qubit_states[gate[1][0]] &   qubit_states[gate[1][1]] & ~ qubit_states[gate[1][2]]
-                add_phase[2] = virtual_state & ~ qubit_states[gate[1][1]] &   qubit_states[gate[1][2]]
+                add_phase[2] = virtual_state & ~ qubit_states[gate[1][-2]] &   qubit_states[gate[1][-1]]
                 #add_phase[3] = qubit_states[gate[1][0]] &   qubit_states[gate[1][1]] &   qubit_states[gate[1][2]]
 
                 add_phase[0] = ~add_phase[2]
@@ -68,7 +68,7 @@ def calculate(qc,bdd,output,constants):
                 # total_phase[2] = xor_node(total_phase[2],(total_phase[2] & add_phase[3]),bdd) | (add_phase[3] & total_phase[(3)])
                 # total_phase[3] = xor_node(total_phase[3],(total_phase[3] & add_phase[3]),bdd) | (add_phase[3] & tmp)
 
-            qubit_states[gate[1][2]] = xor_node(qubit_states[gate[1][2]], virtual_state & qubit_states[gate[1][1]],bdd)
+            qubit_states[gate[1][-1]] = xor_node(qubit_states[gate[1][-1]], virtual_state & qubit_states[gate[1][-2]],bdd)
 
         target_func = bdd.add_expr('True') & qubit_states[gate[1][-1]]
         bdd_pool.append(target_func)    # pool bdd of each gate

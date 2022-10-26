@@ -58,6 +58,79 @@ class SynthesisTests(object):
         assert exp_phase_func[2] == act_func[1][2]
         assert exp_phase_func[3] == act_func[1][3]
 
+    def test_calc_mcx(self):
+        bdd = cudd.BDD()
+        bdd.declare('x0','x1','x2','f0')
+
+        qr = QuantumRegister(3,'x')
+        qf = QuantumRegister(1,'f')
+        qc = QuantumCircuit(qr,qf)
+
+        qc.mcx([qr[0],qr[1],qr[2]],[qf[0]])
+
+        print(qc)
+
+        exp_logic_func = [bdd.add_expr('x0'),
+                          bdd.add_expr('x1'),
+                          bdd.add_expr('x2'),
+                          bdd.add_expr('f0 ^ (x0 & x1 & x2)')]
+
+        exp_phase_func = [bdd.add_expr('False'),
+                          bdd.add_expr('False'),
+                          bdd.add_expr('f0 & (x0 & x1 & ~x2)'),
+                          bdd.add_expr('False')]
+        exp_phase_func[0] = ~exp_phase_func[2]
+        outputs = get_output(qc, '111-')
+        constants = get_constants(qc, '----')
+        act_func       = calculate(qc,bdd,outputs, constants)
+
+        assert exp_logic_func[0] == act_func[0]['x0']
+        assert exp_logic_func[1] == act_func[0]['x1']
+        assert exp_logic_func[2] == act_func[0]['x2']
+        assert exp_logic_func[3] == act_func[0]['f0']
+
+        assert exp_phase_func[0] == act_func[1][0]
+        assert exp_phase_func[1] == act_func[1][1]
+        assert exp_phase_func[2] == act_func[1][2]
+        assert exp_phase_func[3] == act_func[1][3]
+
+    def test_calc_mcx_decompose(self):
+        bdd = cudd.BDD()
+        bdd.declare('x0','x1','x2','f0', 'z0')
+
+        qr = QuantumRegister(3,'x')
+        qf = QuantumRegister(1,'f')
+        ancilla = QuantumRegister(1,'z')
+        qc = QuantumCircuit(qr,qf,ancilla)
+
+        qc.mcx([qr[0],qr[1],qr[2]],[qf[0]])
+
+        print(qc)
+
+        outputs = get_output(qc, '111-1')
+        constants = get_constants(qc, '----0')
+        act_func       = calculate(qc,bdd,outputs, constants)
+
+        qr2 = QuantumRegister(3,'x')
+        qf2 = QuantumRegister(1,'f')
+        ancilla2 = QuantumRegister(1,'z')
+        qc2 = QuantumCircuit(qr2,qf2,ancilla2)
+        qc2.ccx(qr[0], qr[1], ancilla[0])
+        qc2.ccx(ancilla[0], qr[2], qf[0])
+        qc2.ccx(qr[0], qr[1], ancilla[0])
+        print(qc2)
+        cmp_func       = calculate(qc2,bdd,outputs, constants)
+
+        assert cmp_func[0]['x0'] == act_func[0]['x0']
+        assert cmp_func[0]['x1']  == act_func[0]['x1']
+        assert cmp_func[0]['x2']  == act_func[0]['x2']
+        assert cmp_func[0]['f0']  == act_func[0]['f0']
+
+        assert cmp_func[1][0] == act_func[1][0]
+        assert cmp_func[1][1] == act_func[1][1]
+        assert cmp_func[1][2] == act_func[1][2]
+        assert cmp_func[1][3] == act_func[1][3]
+
     def test_calc_simple(self):
         bdd = cudd.BDD()
         bdd.declare('x0','x1','x2','f0', 'scratch0','scratch1')
