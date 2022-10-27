@@ -84,6 +84,8 @@ class SynthesisTests(object):
         constants = get_constants(qc, '----')
         act_func       = calculate(qc,bdd,outputs, constants)
 
+#        act_func       = calculate(qc,bdd,["f0"],{"f0":0})
+
         assert exp_logic_func[0] == act_func[0]['x0']
         assert exp_logic_func[1] == act_func[0]['x1']
         assert exp_logic_func[2] == act_func[0]['x2']
@@ -152,9 +154,14 @@ class SynthesisTests(object):
                           bdd.add_expr('False'),
                           bdd.add_expr('(~x0 & x1 & ~x2) | (x0 & ~x1 & x2)'),
                           bdd.add_expr('False')]
+<<<<<<< Updated upstream
         outputs = get_output(qc, '111-')
         constants = get_constants(qc, '---1')
         act_func       = calculate(qc,bdd, outputs, constants)
+=======
+        
+        act_func       = calculate(qc,bdd,{'f0':0})
+>>>>>>> Stashed changes
         assert exp_logic_func[0] == act_func[0]['x0']
         assert exp_logic_func[1] == act_func[0]['x1']
         assert exp_logic_func[2] == act_func[0]['x2']
@@ -246,7 +253,6 @@ class SynthesisTests(object):
 
         assert result.equivalence != Equivalence.equivalent
     '''
-    '''
     def test_gen_paper_example(self):   ### future work ###
         qr = QuantumRegister(3, 'x')
         qf = QuantumRegister(1, 'f')
@@ -268,6 +274,8 @@ class SynthesisTests(object):
         outputs = get_output(qc_exp, '111-1111')
         constants = get_constants(qc_exp, '---00000')
         qc_act          = synthesize(qc_exp,outputs,[qr,qf],constants)
+#        qc_act          = synthesize(qc_exp,["f0"],[qr,qf],{"f0":0})
+
         config          = Configuration()
         config.strategy = Strategy.compilationflow
 
@@ -279,7 +287,7 @@ class SynthesisTests(object):
         print('qc_exp')
         print(qc_exp.draw())
         assert str(result.equivalence) == "Equivalence.equivalent", (result)
-    '''
+
     def test_gen_two_bit_add(self): ### future work ###
         x  = QuantumRegister(2, 'x')
         y  = QuantumRegister(2, 'y')

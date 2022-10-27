@@ -93,7 +93,7 @@ def synthesize(qc,outputs,regs,constants):
     # for i in range(len(bdd_func[1])):
         # print("DCDEBUG bdd_func[" + str(i) + "]")
         # print(list(bdd.pick_iter(bdd_func[1][i])))
-    # ret_qc   = convert_rtof(qc)
+    ret_qc   = convert_rtof(qc)
     ret_qc   = gen_phase_qc(ret_qc,bdd_func,bdd,regs)
     # qc_p = []
 
@@ -107,11 +107,11 @@ def gen_phase_qc(qc,bdd_func,bdd,regs):
         return False
     else:
         phase_qc = bdd_to_qc(bdd,phase_func,2,qc)
-        # print("DCDEBUG phase_qc")
-        # print(phase_qc.draw()) #DCDEBUG
-        # print("DCDEBUG ret_qc")
-        # print(ret_qc.draw()) #DCDEBUG
-        # ret_qc   = phase_qc.compose(ret_qc,qubits=qc.qubits)
+        print("DCDEBUG phase_qc")
+        print(phase_qc.draw()) #DCDEBUG
+        print("DCDEBUG ret_qc")
+        print(ret_qc.draw()) #DCDEBUG
+        ret_qc   = phase_qc.compose(ret_qc,qubits=qc.qubits)
         # print(ret_qc)
     # return ret_qc
     return phase_qc
@@ -133,10 +133,10 @@ def bdd_to_qc(bdd,node,phase_num,qc):
     cf = ClassicalFunction(dedent(iter_to_bool(bdd,node)))
     phase_qc  = cf.synth(registerless=False)
     # print(phase_qc)
-    return phase_qc
+    #return phase_qc
     # --------------------------------------
     phase_qubits = []
-
+    #dizzynote:phase_qcともとqcの台数を合わすためのコード
     target_bit = 0
     for phase_qubit in phase_qc.qubits:
         found = 0
@@ -153,8 +153,8 @@ def bdd_to_qc(bdd,node,phase_num,qc):
                 found = 1
         if(found == 0):
             raise Exception("Did Not Find variable " + phase_qubit.register.name)
-    #print(phase_qc.draw())
-    #print(ret_qc.draw())
+    print(phase_qc.draw())
+    print(ret_qc.draw())
     phase_qc_inv = phase_qc.inverse()
     for i in range(phase_num):
         phase_qc.s(target_bit)
