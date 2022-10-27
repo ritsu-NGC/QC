@@ -107,11 +107,12 @@ def gen_phase_qc(qc,bdd_func,bdd,regs):
         return False
     else:
         phase_qc = bdd_to_qc(bdd,phase_func,2,qc)
-        print("DCDEBUG phase_qc")
-        print(phase_qc.draw()) #DCDEBUG
-        print("DCDEBUG ret_qc")
-        print(ret_qc.draw()) #DCDEBUG
+        #print("DCDEBUG phase_qc")
+        #print(phase_qc.draw()) #DCDEBUG
+        #print("DCDEBUG ret_qc")
+        #print(ret_qc.draw()) #DCDEBUG
         ret_qc   = phase_qc.compose(ret_qc,qubits=qc.qubits)
+        #print(ret_qc.draw()) #DCDEBUG
         # print(ret_qc)
     # return ret_qc
     return phase_qc

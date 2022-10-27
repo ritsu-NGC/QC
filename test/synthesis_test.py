@@ -154,14 +154,11 @@ class SynthesisTests(object):
                           bdd.add_expr('False'),
                           bdd.add_expr('(~x0 & x1 & ~x2) | (x0 & ~x1 & x2)'),
                           bdd.add_expr('False')]
-<<<<<<< Updated upstream
         outputs = get_output(qc, '111-')
         constants = get_constants(qc, '---1')
         act_func       = calculate(qc,bdd, outputs, constants)
-=======
-        
-        act_func       = calculate(qc,bdd,{'f0':0})
->>>>>>> Stashed changes
+        #act_func       = calculate(qc,bdd,{'f0':0})
+
         assert exp_logic_func[0] == act_func[0]['x0']
         assert exp_logic_func[1] == act_func[0]['x1']
         assert exp_logic_func[2] == act_func[0]['x2']
