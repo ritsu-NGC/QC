@@ -109,9 +109,12 @@ def convert_rtof(qc):
         if((gate[0].name == "ccx")):
             print(flip)
             if(flip==0):
-                rtof = get_rtof(qc,gate[1][0],gate[1][1],gate[1][2])
+                rtof = get_rtof(qc,gate[1][0],gate[1][1],gate[1][2]).to_instruction(label="rtof")
             else:
-                rtof = get_rtof_inv(qc,gate[1][0],gate[1][1],gate[1][2])
+                #print("DCDEBUG rtofdg")
+                #print(get_rtof(qc,gate[1][0],gate[1][1],gate[1][2]).inverse().draw())
+                rtof = get_rtof(qc,gate[1][0],gate[1][1],gate[1][2]).inverse().to_instruction(label="rtofdg") 
+                #rtof = get_rtof_inv(qc,gate[1][0],gate[1][1],gate[1][2]).to_instruction(label="rtofdg")
             ret_qc.append(rtof,qc.qubits)
         elif(gate[0].name == "barrier"):
             flip = 1 #barrierを含まない
@@ -135,7 +138,9 @@ def get_rtof(qc,x0,x1,f):
     ret_qc.tdg(f)
     ret_qc.h(f)
     ret_qc.sdg(f)
-    return ret_qc.to_instruction(label="rtof")
+    #print("DCDEBUG get_rtof")
+    #print(ret_qc.draw())
+    return ret_qc
 
 def get_rtof_inv(qc,x0,x1,f):
 #    ret_qc = QuantumCircuit(qc.qubits)

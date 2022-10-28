@@ -277,12 +277,22 @@ class SynthesisTests(object):
         config.strategy = Strategy.compilationflow
 
         result          = verify(qc_exp,qc_act,config)
-        print(result)
-        print(str(result.equivalence))
-        print('qc_act')
-        print(qc_act.draw())
-        print('qc_exp')
-        print(qc_exp.draw())
+
+        ggp             = qc_act.compose(qc_exp.inverse())
+        matid           = qc_exp.copy().clear()
+        result_ggp      = verify(ggp,matid,config)
+        
+        # print(result)
+        # print(str(result.equivalence))
+        # print('qc_act')
+        # print(qc_act.draw())
+        # print('qc_exp')
+        # print(qc_exp.draw())
+
+        # print("DCDEBUG ggp")
+        # print(ggp.draw())
+
+        # assert str(result_ggp.equivalence) == "Equivalence.equivalent", (result_ggp)
         assert str(result.equivalence) == "Equivalence.equivalent", (result)
 
     def test_gen_two_bit_add(self): ### future work ###
@@ -299,14 +309,20 @@ class SynthesisTests(object):
         config.strategy = Strategy.compilationflow
 
         result          = verify(qc_exp,qc_act,config)
-        print(result)
-        print(str(result.equivalence))
+        ggp             = qc_act.compose(qc_exp.inverse())
+        # print("DCDEBUG ggp")
+        # print(ggp.draw())
+        # matid           = qc_exp.copy().clear()
+        # result_ggp      = verify(ggp,matid,config)
+        # print(result)
+        # print(str(result.equivalence))
         # print('qc_act')
         # print(qc_act.draw())
-        assert(qc_act == False)
-        print('qc_exp')
-        print(qc_exp.draw())
-        # assert str(result.equivalence) == "Equivalence.equivalent", (result)
+        # #assert(qc_act == False)
+        # print('qc_exp')
+        # print(qc_exp.draw())
+        # assert str(result_ggp.equivalence) == "Equivalence.equivalent", (result_ggp)
+        assert str(result.equivalence) == "Equivalence.equivalent", (result)
 
 
     def test_two_bit_add_calc(self):

@@ -104,18 +104,18 @@ def gen_phase_qc(qc,bdd_func,bdd,regs):
     phase_func = bdd_func[1][2]
     if(func_exists_in_logic(phase_func,bdd_func[3]) or phase_func == bdd.add_expr('False')):
         # raise Exception("not implemented!")
-        return False
+        return ret_qc
     else:
         phase_qc = bdd_to_qc(bdd,phase_func,2,qc)
-        #print("DCDEBUG phase_qc")
-        #print(phase_qc.draw()) #DCDEBUG
-        #print("DCDEBUG ret_qc")
-        #print(ret_qc.draw()) #DCDEBUG
+        print("DCDEBUG phase_qc")
+        print(phase_qc.draw()) #DCDEBUG
+        print("DCDEBUG ret_qc")
+        print(ret_qc.draw()) #DCDEBUG
         ret_qc   = phase_qc.compose(ret_qc,qubits=qc.qubits)
         #print(ret_qc.draw()) #DCDEBUG
         # print(ret_qc)
-    # return ret_qc
-    return phase_qc
+    return ret_qc
+    #return phase_qc
 
 def func_exists_in_logic(phase_func, bdd_pool):
     for logic_func in bdd_pool:
@@ -206,7 +206,6 @@ def iter_to_bool(bdd,node):
                 func_str = func_str + "not " + var
             if(var_ct < len(statement) - 1):
                 func_str = func_str + " and "
-
             var_ct+=1
         func_str = func_str + ")"
         if(statement_ct < iter_len - 1):
