@@ -10,7 +10,7 @@
 .inputs  0 x8 x7 x6 x5 x4 x3 x2 x1 x0
 .outputs  f0 x8 x7 x6 x5 x4 x3 x2 x1 x0
 .constants 0---------
-.garbage 111111111-
+.garbage -111111111
 .begin
 t1 x2
 t1 x5

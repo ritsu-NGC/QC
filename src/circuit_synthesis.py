@@ -3,6 +3,7 @@ from qiskit.circuit.classicalfunction import classical_function,ClassicalFunctio
 from qiskit.circuit.classicalfunction.types import Int1
 from dd import cudd
 from textwrap import dedent
+import calc_cost
 
 #from src.circuit_to_logic import *
 import logging
@@ -93,9 +94,8 @@ def synthesize(qc,outputs,regs,constants):
     # for i in range(len(bdd_func[1])):
         # print("DCDEBUG bdd_func[" + str(i) + "]")
         # print(list(bdd.pick_iter(bdd_func[1][i])))
-    ret_qc   = convert_rtof(qc)
+    # ret_qc   = convert_rtof(qc)
     ret_qc   = gen_phase_qc(ret_qc,bdd_func,bdd,regs)
-    # qc_p = []
 
     return ret_qc
 
@@ -133,6 +133,15 @@ def bdd_to_qc(bdd,node,phase_num,qc):
 
     cf = ClassicalFunction(dedent(iter_to_bool(bdd,node)))
     phase_qc  = cf.synth(registerless=False)
+    # cost = calc_cost.all_rtof(phase_qc)
+    # for i in range(10):
+    #     cf = ClassicalFunction(dedent(iter_to_bool(bdd,node)))
+    #     phase_qc_tmp = cf.synth(registerless=False)
+    #     cost_tmp = calc_cost.all_rtof(phase_qc_tmp)
+    #     if cost_tmp < cost:
+    #         phase_qc = phase_qc_tmp
+    #         cost = cost_tmp
+    #     print(cost)
     # print(phase_qc)
     #return phase_qc
     # --------------------------------------

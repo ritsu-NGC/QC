@@ -20,6 +20,7 @@ from circuit_to_logic  import convert_rtof
 from circuit_synthesis import synthesize,calculate, get_output, get_constants
 from read_real         import readRealFile
 from gen_qc            import build_qc
+from circuit_to_logic  import retrieve_gates
 
 
 class SynthesisTests(object):
@@ -95,6 +96,7 @@ class SynthesisTests(object):
         assert exp_phase_func[1] == act_func[1][1]
         assert exp_phase_func[2] == act_func[1][2]
         assert exp_phase_func[3] == act_func[1][3]
+
 
     def test_calc_mcx_decompose(self):
         bdd = cudd.BDD()
@@ -281,7 +283,7 @@ class SynthesisTests(object):
         ggp             = qc_act.compose(qc_exp.inverse())
         matid           = qc_exp.copy().clear()
         result_ggp      = verify(ggp,matid,config)
-        
+
         # print(result)
         # print(str(result.equivalence))
         # print('qc_act')
@@ -355,6 +357,8 @@ class SynthesisTests(object):
         assert exp_logic_func['f0'] == act_func[0]['f0']
         assert exp_logic_func['f1'] == act_func[0]['f1']
         assert exp_logic_func['f2'] == act_func[0]['f2']
+
+
 
 
 
