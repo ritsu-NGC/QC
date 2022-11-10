@@ -1,0 +1,19 @@
+\begin{thebibliography}{1}
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\urlprefix}{URL }
+\providecommand{\doi}[1]{https://doi.org/#1}
+
+\bibitem{bib-rtof}
+Maslov, D.: Advantages of using relative-phase toffoli gates with an
+  application to multiple control toffoli optimization. Physical Review A
+  \textbf{93}(2),  022311 (2016)
+
+\bibitem{bib-circuit}
+YAMASHITA, S., MINATO, S.i., MILLER, D.M.: Ddmf: An efficient decision diagram
+  structure for design verification of quantum circuits under a practical
+  restriction. IEICE Transactions on Fundamentals of Electronics,
+  Communications and Computer Sciences  \textbf{E91-A}(12),  3793--3802 (dec
+  2008). \doi{info:doi/10.1093/ietfec/e91-a.12.3793},
+  \url{http://hdl.handle.net/2115/47392}
+
+\end{thebibliography}
