@@ -89,12 +89,6 @@ def synthesize(qc,outputs,regs,constants):
     ret_qc = qc.copy()
 
     bdd_func = calculate(qc,bdd,outputs,constants)
-    # print("DCDEBUG")
-    # i = 0
-    # for i in range(len(bdd_func[1])):
-        # print("DCDEBUG bdd_func[" + str(i) + "]")
-        # print(list(bdd.pick_iter(bdd_func[1][i])))
-    # ret_qc   = convert_rtof(qc)
     ret_qc   = gen_phase_qc(ret_qc,bdd_func,bdd,regs)
 
     return ret_qc
@@ -107,10 +101,10 @@ def gen_phase_qc(qc,bdd_func,bdd,regs):
         return ret_qc
     else:
         phase_qc = bdd_to_qc(bdd,phase_func,2,qc)
-        print("DCDEBUG phase_qc")
-        print(phase_qc.draw()) #DCDEBUG
-        print("DCDEBUG ret_qc")
-        print(ret_qc.draw()) #DCDEBUG
+        # print("DCDEBUG phase_qc")
+        # print(phase_qc.draw()) #DCDEBUG
+        # print("DCDEBUG ret_qc")
+        # print(ret_qc.draw()) #DCDEBUG
         ret_qc   = phase_qc.compose(ret_qc,qubits=qc.qubits)
         #print(ret_qc.draw()) #DCDEBUG
         # print(ret_qc)
@@ -146,7 +140,7 @@ def bdd_to_qc(bdd,node,phase_num,qc):
     #return phase_qc
     # --------------------------------------
     phase_qubits = []
-    #dizzynote:phase_qcともとqcの台数を合わすためのコード
+    #dizzynote:phase_qcともとqcの変数を合わすためのコード
     target_bit = 0
     for phase_qubit in phase_qc.qubits:
         found = 0
@@ -226,7 +220,7 @@ def iter_to_bool(bdd,node):
 
 def get_output(qc, garbage):
     output = []
-    for i in range(len(qc.qubits)):
+    for i in range(len(garbage)):
         if garbage[i] == '-':
             output.append(qc.qubits[i].register.name + str(qc.qubits[i].index))
 
@@ -234,7 +228,7 @@ def get_output(qc, garbage):
 
 def get_constants(qc, constants_string):
     constants = {}
-    for i in range(len(qc.qubits)):
+    for i in range(len(constants_string)):
         if constants_string[i] != '-':
             constants[qc.qubits[i].register.name + str(qc.qubits[i].index)] = constants_string[i]
 

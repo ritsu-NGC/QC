@@ -21,7 +21,8 @@ from circuit_synthesis import synthesize,calculate, get_output, get_constants
 from read_real         import readRealFile
 from gen_qc            import build_qc
 from circuit_to_logic  import retrieve_gates
-
+import calc_cost
+import time
 
 class SynthesisTests(object):
     def test_calc_ccx(self):
@@ -358,7 +359,29 @@ class SynthesisTests(object):
         assert exp_logic_func['f1'] == act_func[0]['f1']
         assert exp_logic_func['f2'] == act_func[0]['f2']
 
+    def test_alu3_200(self):
+        filename         = "../real/alu3_200.real"
+        qc_args          = readRealFile(filename)
+        constants_string = qc_args['constants']
+        garbage_string   = qc_args['garbage']
+        qc               = build_qc(qc_args)
+        outputs          = get_output(qc, garbage_string)
+        constants        = get_constants(qc, constants_string)
 
+        t = calc_cost.all_toffoli(qc)
+
+        c = calc_cost.Conventional_Method(qc, outputs)
+
+        r = calc_cost.all_rtof(qc)
+        start = time.time()
+        phase_qc = synthesize(qc, outputs, [], constants)
+        end = time.time()
+        added = float('inf')
+        if phase_qc != False:
+            added = min(added, calc_cost.all_rtof(phase_qc) *2)
+        else:
+            added = 0
+        
 
 
 

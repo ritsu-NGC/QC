@@ -2,7 +2,8 @@ from qiskit import *
 
 def build_qc(qc_args):
     qr_out = QuantumRegister(len(qc_args["variables"].keys()))
-    qc_out = QuantumCircuit(qr_out)
+    p_out  = QuantumRegister(4,'p')
+    qc_out = QuantumCircuit(qr_out,p_out)
     for gate in qc_args["gates"]:
         if("CNOT" in gate["type"]):
             qc_out.x(qr_out[gate["i_vars_int"][0]])
