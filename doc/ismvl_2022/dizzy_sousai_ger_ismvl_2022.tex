@@ -3,10 +3,18 @@
 % The preceding line is only needed to identify funding in the first footnote. If that is unneeded, please comment it out.
 \usepackage{cite}
 \usepackage{amsmath,amssymb,amsfonts}
-\usepackage{algorithmic}
+% \usepackage{algorithmic}
 \usepackage{graphicx}
 \usepackage{textcomp}
 \usepackage{xcolor}
+\usepackage{braket}
+\usepackage[T1]{fontenc}
+\usepackage{mdframed}
+\usepackage{algorithm, algpseudocode} % texlive-science
+%DCDEBUG \algnewcommand\algorithmicforeach{\textbf{for each}}
+%DCDEBUG \algdef{S}[FOR]{ForEach}[1]{\algorithmicforeach\ #1\ \algorithmicdo}
+%DCDEBUG \renewcommand{\algorithmicrequire}{\textbf{Input:}}
+%\renewcommand{\algorithmicensure}{\textbf{Output:}}
 \def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
     T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
 \begin{document}
@@ -21,17 +29,19 @@
 Kyoto, Japan \\
 dizzy@ngc.is.ritsumei.ac.jp}
 \and
-\author{\IEEEauthorblockN{1\textsuperscript{st} Shohei Kuroda}
+\IEEEauthorblockN{2\textsuperscript{nd} Shohei Kuroda}
 \IEEEauthorblockA{\textit{Graduate School of Information Science and Engineering} \\
 \textit{Ritsumeikan University}\\
 Kyoto, Japan \\
 sousai@ngc.is.ritsumei.ac.jp}
 \and
-\IEEEauthorblockN{2\textsuperscript{nd} Shigeru Yamashita}
+\IEEEauthorblockN{3\textsuperscript{rd} Shigeru Yamashita}
 \IEEEauthorblockA{\textit{Graduate School of Information Science and Engineering} \\
 \textit{Ritsumeikan University}\\
 Kyoto, Japan \\
 ger@ngc.is.ritsumei.ac.jp}
+}
+
 \maketitle
 
 \begin{abstract}
@@ -104,218 +114,610 @@ relative phase errors added by RTOFs by using our method.
 In the following, we present our idea how to erase relative phase
 errors efficiently; our method does not use T gates, but uses S gates
 whose implementation cost is much less than T gates.
+\section{Preliminary}
 
-\section{Ease of Use}
+\subsection{Quantum Boolean Circuits}
+% To utilize quantum computation for solving a specific computational
+% problem, we usually need to have a quantum circuit to calculate
+% a Boolean function related to the target problem. Such quantum
+% circuits are called quantum Boolean circuits~\cite{bib-circuit} which are
+% usually designed by using Toffoli gates at first.
 
-\subsection{Maintaining the Integrity of the Specifications}
+In this paper, we consider quantum Boolean circuits consisting of
+Toffoli gates, T gates, S gates and relative-phase Toffoli
+gates (RTOFs)~\cite{bib-rtof}. Then, as we will explain
+later, it is enough to consider the functionality of such quantum
+circuits by using classical Boolean function with phase information
+independently.
 
-The IEEEtran class file is used to format your paper and style the text. All margins, 
-column widths, line spaces, and text fonts are prescribed; please do not 
-alter them. You may note peculiarities. For example, the head margin
-measures proportionately more than is customary. This measurement 
-and others are deliberate, using specifications that anticipate your paper 
-as one part of the entire proceedings, and not as an independent document. 
-Please do not revise any of the current designations.
+First let us explain our notations how to represent functions in
+quantum Boolean circuits.
+We denote the primary inputs of a circuit by $x_1, x_2, \cdots,
+x_{n}$  when we have $n$ primary inputs.
+Each qubit state in a circuit consisting Toffoli and RTOF gates can be
+represented by a Boolean function with respect to $x_1, x_2, \cdots,
+x_{n}$.
 
-\section{Prepare Your Paper Before Styling}
-Before you begin to format your paper, first write and save the content as a 
-separate text file. Complete all content and organizational editing before 
-formatting. Please note sections \ref{AA}--\ref{SCM} below for more information on 
-proofreading, spelling and grammar.
+% \begin{definition}
+%   ゲートgの出力論理を表す関数を$f_g$とする．
+%   Toffoliゲートの出力論理は図\ref{toffoli}のようになる．
+% \end{definition}
 
-Keep your text and graphic files separate until after the text has been 
-formatted and styled. Do not number text heads---{\LaTeX} will do that 
-for you.
+ \begin{figure}[tbp]
+   \begin{center}
+    \includegraphics[width=5cm]{img/toffoli-f.eps}
+     \caption{Functional representations for the output of a Toffoli gate.}
+    \label{toffoli-f}
+  \end{center}
+  \vspace*{-1cm}
+   \end{figure}
 
-\subsection{Abbreviations and Acronyms}\label{AA}
-Define abbreviations and acronyms the first time they are used in the text, 
-even after they have been defined in the abstract. Abbreviations such as 
-IEEE, SI, MKS, CGS, ac, dc, and rms do not have to be defined. Do not use 
-abbreviations in the title or heads unless they are unavoidable.
+For example, Fig.~\ref{toffoli-f} shows a circuit consisting of
+a Toffoli gate. The primary inputs are $x_1, x_2$ and $x_3$, and the
+functions to represent the qubit states after the gate are
+ $f_{1}=x_1, f_{2}=x_2, f_{3}=(x_1 \cdot x_2) \oplus x_3$ as shown in
+ Fig.~\ref{toffoli-f}.
+    % 量子ゲートを作用させた量子ビットの論理を関数$f$として表す．
+    % 例えば，図\ref{toffoli-f}
+    % に示すように，$x_0, x_1, x_2$にゲート$g$とするToffoliゲートを適用すると，
+    % ゲート$g$の出力となる関数$f_g$は，
+    % $f_{g0}=x_0, f_{g1}=x_1, f_{g2}=(x_0 \cdot x_1) \oplus x_2$となる．
 
-\subsection{Units}
-\begin{itemize}
-\item Use either SI (MKS) or CGS as primary units. (SI units are encouraged.) English units may be used as secondary units (in parentheses). An exception would be the use of English units as identifiers in trade, such as ``3.5-inch disk drive''.
-\item Avoid combining SI and CGS units, such as current in amperes and magnetic field in oersteds. This often leads to confusion because equations do not balance dimensionally. If you must use mixed units, clearly state the units for each quantity that you use in an equation.
-\item Do not mix complete spellings and abbreviations of units: ``Wb/m\textsuperscript{2}'' or ``webers per square meter'', not ``webers/m\textsuperscript{2}''. Spell out units when they appear in text: ``. . . a few henries'', not ``. . . a few H''.
-\item Use a zero before decimal points: ``0.25'', not ``.25''. Use ``cm\textsuperscript{3}'', not ``cc''.)
-\end{itemize}
+    % また，量子ブール回路では，複数の量子ゲートが連続して適用される．
+    % そのため，入力側から$i$番目のゲート$g_i$の出力$f_{g_i}$が$i+1$番目のゲート$g_{i+1}$の入力となる．
+    % 量子ブール回路の最終的な出力として，所望の関数が出力されない量子ビットについては，
+    % 量子状態が回路の入力と一致させる必要はないものとして扱う．
 
-\subsection{Equations}
-Number equations consecutively. To make your 
-equations more compact, you may use the solidus (~/~), the exp function, or 
-appropriate exponents. Italicize Roman symbols for quantities and variables, 
-but not Greek symbols. Use a long dash rather than a hyphen for a minus 
-sign. Punctuate equations with commas or periods when they are part of a 
-sentence, as in:
-\begin{equation}
-a+b=\gamma\label{eq}
-\end{equation}
+A quantum Boolean circuit calculates a Boolean function on
+a target qubit, and usually the other qubits should be restored to the
+input states if the circuit is used in a quantum algorithm.
+% However, in this paper, we do not consider such restoration of qubit states for
+% simplicity. Note that if we want to restore qubit states to the input
+% states for a quantum Boolean circuit $G$,
+We can do so very easily by
+just attaching the reversed circuit of $G$ without the gates which
+change the state of the target qubit on which  $G$ calculates the
+function.
+% add begin
+In addition, we do not have to consider the phase information of the gates of $G$
+because the relative phase errors are canceled between $G$ and reversed circuit of $G$.
+% add end
 
-Be sure that the 
-symbols in your equation have been defined before or immediately following 
-the equation. Use ``\eqref{eq}'', not ``Eq.~\eqref{eq}'' or ``equation \eqref{eq}'', except at 
-the beginning of a sentence: ``Equation \eqref{eq} is . . .''
 
-\subsection{\LaTeX-Specific Advice}
+\subsection{T Gates and S Gates}
+After designing a quantum Boolean circuits consisting of Toffoli
+gates, we need to decompose each Toffoli gate into physically
+realizable primitive gates. For fault-tolerant quantum computation,
+such primitive gates are often considered to be CNOT, T and H gates.
+A T gate is a quantum-specific gate which acts on one
+qubit, and it adds $+\frac{\pi}{4}$ phase to the quantum state if the
+qubit is in $\ket{1}$. A T$^{\dagger}$ gate adds $-\frac{\pi}{4}$
+phase.
 
-Please use ``soft'' (e.g., \verb|\eqref{Eq}|) cross references instead
-of ``hard'' references (e.g., \verb|(1)|). That will make it possible
-to combine sections, add equations, or change the order of figures or
-citations without having to go through the file line by line.
+In this paper, we also use S and S$^{\dagger}$ gates which add
+$+\frac{\pi}{2}$ and $-\frac{\pi}{2}$ phases, respectively similar to
+ T gates.  In other words, an S gate corresponds to two T
+ gates. However, note that the realization cost of an S gate is much
+ smaller than a T gate. Thus, in this paper, we utilize S or
+S$^{\dagger}$ gates when we need to add  $+\frac{\pi}{2}$ and
+$-\frac{\pi}{2}$ phases.
 
-Please don't use the \verb|{eqnarray}| equation environment. Use
-\verb|{align}| or \verb|{IEEEeqnarray}| instead. The \verb|{eqnarray}|
-environment leaves unsightly spaces around relation symbols.
+% \subsection{Tゲート，Sゲート}
+%  TゲートとSゲートは位相を変化させる単一量子ビットゲートである．
+%  TゲートはToffoliゲートや後述のRTOFゲートを構成する量子ゲートである．
+%  TゲートとSゲートはゲートの入力となる関数を$f_{in}$として，
+%  $f_{in}=1$である場合に位相が変化する．
+%   位相の変化量は，Tゲートが$+\frac{\pi}{4}$，Sゲートが$+\frac{\pi}{2}$である．
+%   また，TゲートとSゲートは論理に影響を与えないゲートである．
+%   そのため，TゲートとSゲートの出力となる関数$f_{out}$は
+%   $f_{out}=f_{in}$である．
+%    また，TゲートとSゲートのコストを比較すると，Tゲートのほうがコストが
+%    大幅に大きい．
+%  つまり，位相を$\frac{\pi}{2}$変化させたい場合は，
+%  Tゲートを2回適用するのではなく，Sゲートを1回適用したほうが大幅にコス
+%  トが小さくなる．
 
-Please note that the \verb|{subequations}| environment in {\LaTeX}
-will increment the main equation counter even when there are no
-equation numbers displayed. If you forget that, you might write an
-article in which the equation numbers skip from (17) to (20), causing
-the copy editors to wonder if you've discovered a new method of
-counting.
 
-{\BibTeX} does not work by magic. It doesn't get the bibliographic
-data from thin air but from .bib files. If you use {\BibTeX} to produce a
-bibliography you must send the .bib files. 
+\subsection{Relative-Phase Toffoli Gates (RTOFs)}
+ % \label{sec-rtof}
+ % RTOFの論理，位相，コスト
 
-{\LaTeX} can't read your mind. If you assign the same label to a
-subsubsection and a table, you might find that Table I has been cross
-referenced as Table IV-B3. 
+An RTOF (Relative-Phase Toffoli) gate~\cite{bib-rtof} has two control
+bits and one target bit. It inverts the state of the target bit
+(i.e., $\ket{1}$ to $\ket{0}$ and $\ket{0}$ to $\ket{1}$) when
+the states of the both control bits are $\ket{11}$.
+A Toffoli gate consists of 7 T gates as shown in Fig.~\ref{toffoli}
+whereas an RTOF consists of 4 T gates as shown in Fig.~\ref{rtof}.
 
-{\LaTeX} does not have precognitive abilities. If you put a
-\verb|\label| command before the command that updates the counter it's
-supposed to be using, the label will pick up the last counter to be
-cross referenced instead. In particular, a \verb|\label| command
-should not go before the caption of a figure or a table.
+%
+%図\ref{toffoli}に示すとおり，Toffoliゲートは７つのTゲートで構成されており
+%     図\ref{rtof}に示すとおり，RTOFゲートは４つのTゲートで構成されている．
+% RTOFゲート（Relative-Phase Toffoli gate）はToffoliゲートと同様の作用を持つゲートである．
+% つまり，RTOFゲートは２つのコントロールビットと１つのターゲットビットを
+% 持つ量子ゲートであり， 両方のコントロールビットが１のとき，ターゲット
+% ビットの論理を反転する．
+%     図\ref{toffoli}に示すとおり，Toffoliゲートは７つのTゲートで構成されており，
+%     図\ref{rtof}に示すとおり，RTOFゲートは４つのTゲートで構成されている．
+%     つまり，RTOFゲートのコストはToffoliゲートのコストの4/7倍であると考
+%     えられる．
 
-Do not use \verb|\nonumber| inside the \verb|{array}| environment. It
-will not stop equation numbers inside \verb|{array}| (there won't be
-any anyway) and it might stop a wanted equation number in the
-surrounding equation.
+      \begin{figure}[htbp]
+        \begin{minipage}{0.48\linewidth}
+        \begin{center}
+          % \includegraphics[width=6cm]{img/toffoli.eps}
+          \includegraphics[width=\linewidth]{img/toffoli.eps}
+          \caption{A Toffoli gate by primitive gates.}
+          \label{toffoli}
+        \end{center}
+        \end{minipage}
+       \hspace*{5mm}
+      \begin{minipage}{0.48\linewidth}
+        \begin{center}
+          % \includegraphics[width=6cm]{img/rtof.eps}
+          \includegraphics[width=\linewidth]{img/rtof.eps}
+          \caption{An RTOF gate by primitive gates.}
+          \label{rtof}
+        \end{center}
+        \end{minipage}
+      \end{figure}
 
-\subsection{Some Common Mistakes}\label{SCM}
-\begin{itemize}
-\item The word ``data'' is plural, not singular.
-\item The subscript for the permeability of vacuum $\mu_{0}$, and other common scientific constants, is zero with subscript formatting, not a lowercase letter ``o''.
-\item In American English, commas, semicolons, periods, question and exclamation marks are located within quotation marks only when a complete thought or name is cited, such as a title or full quotation. When quotation marks are used, instead of a bold or italic typeface, to highlight a word or phrase, punctuation should appear outside of the quotation marks. A parenthetical phrase or statement at the end of a sentence is punctuated outside of the closing parenthesis (like this). (A parenthetical sentence is punctuated within the parentheses.)
-\item A graph within a graph is an ``inset'', not an ``insert''. The word alternatively is preferred to the word ``alternately'' (unless you really mean something that alternates).
-\item Do not use the word ``essentially'' to mean ``approximately'' or ``effectively''.
-\item In your paper title, if the words ``that uses'' can accurately replace the word ``using'', capitalize the ``u''; if not, keep using lower-cased.
-\item Be aware of the different meanings of the homophones ``affect'' and ``effect'', ``complement'' and ``compliment'', ``discreet'' and ``discrete'', ``principal'' and ``principle''.
-\item Do not confuse ``imply'' and ``infer''.
-\item The prefix ``non'' is not a word; it should be joined to the word it modifies, usually without a hyphen.
-\item There is no period after the ``et'' in the Latin abbreviation ``et al.''.
-\item The abbreviation ``i.e.'' means ``that is'', and the abbreviation ``e.g.'' means ``for example''.
-\end{itemize}
-An excellent style manual for science writers is \cite{b7}.
+ As Fig.~\ref{rtof}, an RTOF has three inputs; the input
+ quantum basis states are $\ket{000}$ to $\ket{111}$. Similar to
+ Toffoli gates, an RTOF swaps  $\ket{110}$ and $\ket{111}$. In
+ addition to this logic operation, an RTOF adds some phases to some
+ quantum states unlike Toffoli gates.
+ The added phase are as shown in Table~\ref{table-rtof}. For example,
+ when the input state is $\ket{110}$, a phase $+\pi/2$ is added.
 
-\subsection{Authors and Affiliations}
-\textbf{The class file is designed for, but not limited to, six authors.} A 
-minimum of one author is required for all conference articles. Author names 
-should be listed starting from left to right and then moving down to the 
-next line. This is the author sequence that will be used in future citations 
-and by indexing services. Names should not be listed in columns nor group by 
-affiliation. Please keep your affiliations as succinct as possible (for 
-example, do not differentiate among departments of the same organization).
+    % ToffoliゲートとRTOFゲートの違いは，
+    % RTOFゲートは入力によって回路の位相を変化させる場合があることにある．
+    % 図\ref{rtof}に示すRTOFの全ての入力に対する位相は，表\ref{table-rtof}に示す通りである．
+    % RTOFゲートの入力（$x_1, x_2, x_3$）が
+    % $(1, 1, 0),(1, 0, 1), (1, 1, 1)$のとき，位相はそれぞれ，
+    % $+\frac{\pi}{2}, +\pi, -\frac{\pi}{2}$だけ変化する．
+    \begin{table}[tbp]
+      \begin{minipage}[t]{.45\textwidth}
+        \center
+        \caption{Added phases by an RTOF.}
+        \label{table-rtof}
+       \scalebox{0.7}[1]{
+        \begin{tabular}{c|c}
+          \hline
+          input & added phase angle  \\\hline
+          000   & 0      \\
+          001   & 0      \\
+          010   & 0      \\
+          011   & 0      \\
+          100   & 0      \\
+          101   & $+\pi$          \\
+          110   & $+\pi/2$   \\
+          111   & $-\pi/2$ \\ \hline
+        \end{tabular}
+        }
+      \end{minipage}
+      %
+      \hfill
+      %
+      \begin{minipage}[t]{.55\textwidth}
+        \center
+        \caption{An example of phase functions.}
+        \label{table-F}
+       \scalebox{0.7}[1]{
+        \begin{tabular}{c|c|c|c}
+          \hline
+          input & $F_{\pi/2}$ & $F_{\pi}$ & $F_{3\pi/2}$ \\ \hline
+          000   & 0           & 0         & 0            \\
+          001   & 0           & 0         & 0            \\
+          010   & 0           & 0         & 0            \\
+          011   & 0           & 0         & 0            \\
+          100   & 0           & 0         & 0            \\
+          101   & 0           & 1         & 0            \\
+          110   & 1           & 0         & 0            \\
+          111   & 0           & 0         & 1           \\ \hline
+        \end{tabular}
+       }
+     \end{minipage}
+%     \vspace*{-1cm}
+    \end{table}
 
-\subsection{Identify the Headings}
-Headings, or heads, are organizational devices that guide the reader through 
-your paper. There are two types: component heads and text heads.
 
-Component heads identify the different components of your paper and are not 
-topically subordinate to each other. Examples include Acknowledgments and 
-References and, for these, the correct style to use is ``Heading 5''. Use 
-``figure caption'' for your Figure captions, and ``table head'' for your 
-table title. Run-in heads, such as ``Abstract'', will require you to apply a 
-style (in this case, italic) in addition to the style provided by the drop 
-down menu to differentiate the head from the text.
+\section{Optimization By Using RTOFs}
 
-Text heads organize the topics on a relational, hierarchical basis. For 
-example, the paper title is the primary text head because all subsequent 
-material relates and elaborates on this one topic. If there are two or more 
-sub-topics, the next level head (uppercase Roman numerals) should be used 
-and, conversely, if there are not at least two sub-topics, then no subheads 
-should be introduced.
+To explain our method, first we need to introduce some terminologies
+to analyze the added phases by T (T$^{\dagger}$) and S (S$^{\dagger}$)
+gates in the following.
 
-\subsection{Figures and Tables}
-\paragraph{Positioning Figures and Tables} Place figures and tables at the top and 
-bottom of columns. Avoid placing them in the middle of columns. Large 
-figures and tables may span across both columns. Figure captions should be 
-below the figures; table heads should appear above the tables. Insert 
-figures and tables after they are cited in the text. Use the abbreviation 
-``Fig.~\ref{fig}'', even at the beginning of a sentence.
+\subsection{Phase Functions}
 
-\begin{table}[htbp]
-\caption{Table Type Styles}
-\begin{center}
-\begin{tabular}{|c|c|c|c|}
-\hline
-\textbf{Table}&\multicolumn{3}{|c|}{\textbf{Table Column Head}} \\
-\cline{2-4} 
-\textbf{Head} & \textbf{\textit{Table column subhead}}& \textbf{\textit{Subhead}}& \textbf{\textit{Subhead}} \\
-\hline
-copy& More table copy$^{\mathrm{a}}$& &  \\
-\hline
-\multicolumn{4}{l}{$^{\mathrm{a}}$Sample of a Table footnote.}
-\end{tabular}
-\label{tab1}
-\end{center}
-\end{table}
+% \begin{definition}
+% 回路の入力とする$x\in\{0,...,2^n-1\}$．入力に対応する位相を出力する関数を$P(x)$とする．
+%   \begin{equation}
+%     P(x) = \theta (0 \le \theta < 2\pi)
+%   \end{equation}
+% \end{definition}
 
+\textbf{Definition 1} For an $n$-input quantum circuit consisting of RTOF and Toffoli gates,
+% let the input basis be denoted as $x\in\{0,...,2^n-1\}$.
+an {\bf added phase function} is defined as a mapping
+from one specific pattern of $n$ inputs, $X$, to the added phase to
+the input state corresponding to $X$ by the circuit.
+In the following, we use the following notation $P(X)$ to denote an
+added phase function: $P(X) = \theta \ (0 \le \theta < 2\pi)$.
+% \begin{equation}
+%\begin{displaymath}
+%    P(X) = \theta \ (0 \le \theta < 2\pi)
+%\end{displaymath}
+%\end{equation}
+
+For example, we can consider that Table~\ref{table-rtof} shows the
+truth table for the added phase function of the circuit as shown in
+Fig.~\ref{rtof}.
+
+We also need the following definition to explain our method.
+\textbf{Definition 2} 
+  For an added  phase function $P(X)$ of a quantum circuit, we
+  define a {\bf phase function} which is the following
+   Boolean function with respect to the input variables $X$ of the
+   circuit:
+  % 位相$\theta, p$を$0 \le \theta, p < 2\pi$として，
+  % 位相pが$\theta$のときに1になる関数を$F_\theta$とする．
+\begin{displaymath}
+%   F_\theta(X)= 1 \text{ if } (p = \theta), \  0 \text{ otherwise.}
+    F_\theta(X)= 1 \mbox{ if }  (P(X) = \theta), \  0 \mbox{ otherwise.}
+\end{displaymath}
+
+
+
+For example,
+for the added phase function as shown in Table~\ref{table-rtof},
+three phase functions,
+$F_{\frac{\pi}{2}}, F_\pi, F_{\frac{3\pi}{2}}$ can be shown in
+ Table.~\ref{table-F}.  Note that  a phase $2\pi$ is equivalent to a
+ phase $0$. Thus a phase $-\frac{\pi}{2}$ is equivalent to a phase
+ $\frac{3\pi}{2}$.
+
+% また，位相が$\frac{\pi}{4}$のときに1になる位相関数を$F_\frac{\pi}{4}$とする．
+% 同様に位相が$\pi, \frac{3\pi}{2}$のときに1になる位相関数を
+%  $F_\pi, F_{\frac{3\pi}{2}}$とする．
+
+% つまり，位相が0のとき，図\ref{rtof}に示すRTOFを適用するとすべての入力に対して，
+% 位相関数$F$は表\ref{table-F}のようになる．
+% こで，位相は$2\pi=0$であるため，位相$-\frac{\pi}{2}$は位相$\frac{3\pi}{2}$と同じである．
+
+
+We also use the following notation.
+% \begin{definition}
+\textbf{Definition 3}
+    $ON(F)$ is defined as the number of input patterns such that
+    $F$ becomes 1.
+% \end{definition}
+%  For an added  phase function $P(X)$ of a quantum circuit,
+%  $ON(F_\theta)$ is defined as the number of input patterns such that
+%  $F_\theta(X)= 1$.
+%  位相が$\theta$となる入力パターンの個数を出力する関数を$ON(F_\theta)$とする．
+
+% For example, for a phase function $F_\theta(X)$, we will use the
+% following notation to represent the number of 1's in the truth table
+% of $F_\theta(X)$.
+
+% %\begin{displaymath}
+% $ON(F_\theta)=\sum_{X=0,\cdots,0}^{X=1,\cdots,1} F_\theta(X),$
+% %\end{displaymath}
+% where the summation goes over $2^n$ input patterns.
+% %  \begin{equation}
+% %    ON(F_\theta)=\sum_{k=0}^{2^n} F_\theta(P(k))
+% %  \end{equation}
+
+
+\subsection{Erasing Relative Phases}
+% 古典的な回路を複数の関数に細分化し，それぞれを量子ブール回路に対応付け
+% て変換する手法~\cite{bib-lut} が提案されている.
+
+Now we are ready to explain our method to optimize a quantum Boolean
+circuit consisting of Toffoli gates.
+%We assume that we have a quantum Boolean circuit consisting of Toffoli
+%gates.
+First we replace each Toffoli gate with an RTOF.
+% functionを含むゲート.
+Then T-count becomes $4/7$ times
+because T-count of a Toffoli gate is 7 and T-count of an RTOF is 4.
+However, the circuit should have undesired added relative phases by
+RTOFs.
+%which attribute of the gates which change the state of the function of the circuit.
+
+Thus our main problem considered in this paper is to erase such
+relative phases efficiently.
+% \noindent {\bf Input.} A quantum Boolean circuit consisting of RTOFs.
+% \noindent {\bf Output.} A modified quantum Boolean circuit to
+% calculate the same Boolean function as the input circuit without
+% relative phase errors.
+For the problem, our first observation is as follows. An RTOF
+adds only relative phases of
+$\frac{\pi}{2}, \pi$ or $\frac{3\pi}{2}$.
+These phases corresponds to 2, 4, 6 times of applications of T gates.
+Because $T^2 = S$, we can cancel the above relative phases by S and S$^{\dagger}$ gates. Therefore our idea is to use S and
+S$^{\dagger}$ gates, and do not use T or T$^{\dagger}$ gates whose
+implementation cost would be much higher than those of
+S and S$^{\dagger}$ gates for the future fault-tolerant realization.
+
+% RTOFで構成された量子ブール回路は位相がずれているため，
+% 特定の論理にSゲートまたは$S^\dag$ゲートを作用させて位相を修正する．
+% RTOFによって出現する位相は$\frac{\pi}{2}, \pi, \frac{3\pi}{2}$だけである．
+
+The outline of our method is as follows:
+we apply an S$^{\dagger}$ gate to all the input states, $X$, such that
+$P(X)=\frac{\pi}{2}$. Then we can make $ON(F_\frac{\pi}{2})$ to be
+$0$. Our basic strategy to do so is to put the following sub-circuit
+at the beginning. The added circuit works as follows: (1) it first
+calculates $P(X)$ at one qubit, then (2) it applies S$^{\dagger}$ gate
+on the qubit, and (3) it calculates $P(X)$ again to reverse all the
+operations to calculate $P(X)$.
+For the states, X, such that
+$P(X)=\pi$ or  $P(X)=\frac{3\pi}{2}$, we can modify the relative
+phases in similar ways where the number of S or S$^{\dagger}$ gates
+may be different. For example, we need to apply S$^{\dagger}$ twice to
+erase phase $\pi$.
+
+% となる全ての入力$X$に対してだけ$S^\dag$ゲートを適用すると，
+% $P(X)=\frac{\pi}{2}$となる全ての入力$X$に対してだけ$S^\dag$ゲートを適用すると，
+% $ON(F_\frac{\pi}{2})=0$にすることができる．
+
+
+% つまり，$P(X)=\frac{\pi}{2}$となる全ての入力$X$が$1$である関数$f$を回路の先頭に作成し，
+% $S^\dag$ゲートを適用することで，位相を修正することができる．
+% 位相が$\pi, \frac{3\pi}{2}$においても同様に位相を修正できる．
+% また，元の回路の入力論理を変更してはならないため，作成した関数にSゲートを適用した後，
+% 関数の逆計算をするゲートを追加する必要がある．
+% さらに，逆計算が行われるため，目的の関数を作成するために，RTOFを使用しても位相は変化しない．
+
+As explained, our basic strategy is to make sub-circuits to calculate
+functions which are used to erase the relative phases. If useful
+functions to erase relative phases already exist, we can utilize them
+instead of making new sub-circuits. Thus, we try to find a useful
+function $f$ such that the ON-set of $f$ is included in the ON-set of
+$F_\theta$ for some $\theta$; we apply
+S or S$^{\dagger}$ gates appropriate times on a qubit where $f$ is
+calculated in order to erase the relative phase of
+$\theta$. By this operation, we can decrease $ON(F_\theta)$ with only
+adding S or S$^{\dagger}$ gates. So we try to find such useful
+functions and apply S or S$^{\dagger}$ gates as much as possible
+before we make the above-mentioned additional sub-circuits.
+The above procedure can be summarized  in Algorithm~\ref{algo}.
+% ここで，目的の関数を作成するにはコストがかかるため，できるだけ作成する関数は少ないほうがよい．
+% よって，$ON(F_\theta)\ne0$である$\theta$において，
+% Sゲートの適用によって$ON(F_\theta)=0$にできる論理が回路内に存在すれば，
+% コストをかけずに作成する関数を少なくできる．
+% 以上をまとめると，アルゴリズム\ref{algo}のようになる．
+\begin{algorithm}
+\caption{Erasing Relative Phases.}
+\label{algo}
+\begin{algorithmic}
+\Require A quantum Boolean circuit consisting of RTOFs.
+\Ensure  A modified quantum Boolean circuit without relative phase errors.
+\State Calculate each function after each gate, and the final relative
+phases for all the quantum states for the given circuit.
+\While{a useful function $f$ exists to decrease
+  $ON(F_\theta)$ for each $\theta$ such that $ON(F_\theta)\ne0$}
+\State Apply S or S$^{\dagger}$ gates appropriate times on a qubit where $f$ is
+calculated.
+ \EndWhile
+
+% \While{$ON(F_\theta)\ne0$である$\theta$において，Sゲートの適用によって$ON(F_\theta)=0$にできる論理が存在}
+% \State $ON(F_\theta)=0$にできる論理にSゲートを挿入
+% \EndWhile
+
+\For{$\theta=\frac{\pi}{2}, \pi, \frac{3\pi}{2}$}
+\If {$ON(F_\theta) \ne 0$}
+\State Add a sub-circuit to calculate a Boolean
+function $F_\theta(X)$ at the beginning.
+\State Apply S or S$^{\dagger}$ gates appropriate times on a qubit
+where $F_\theta(X)$ is calculated.
+\State Add a sub-circuit to calculate a Boolean
+function $F_\theta(X)$ again after the above S or S$^{\dagger}$
+gates.
+% $P(X)=\theta$となる全ての入力$X$が$1$である関数$f$を作成
+% \State $ON(F_\theta)=0$となるように，作成した関数$f$に$S$または$S^\dag$ゲートを適用
+%\State 作成した関数$f$の逆計算を行う回路を挿入
+\EndIf
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+
+Let us show an example how our method can erase the relative phases.
+Suppose we are given a circuit consisting of Toffoli gates as shown in
+Fig.~\ref{sample}, and we want to optimize the circuit.
+The circuit has three inputs, and one ancilla qubit where we calculate
+a function. The function realized after each gate can be represented
+in Table~\ref{table-sample}. Because we have three variables, the
+truth table for each function has eight 0/1 entries, which can be
+represented by an 8-bit 0/1 string. Thus, in the table, each
+function is represented by an 8-bit 0/1 string.
+For example, the second row of column ``$g_1$'' (00111100) corresponds
+to $x_1 \oplus x_2$. The left-most bit of the bit string corresponds to
+the input pattern: $(x_1, x_2, x_3)=(0,0,0)$, and the right-most bit
+corresponds to the input pattern: $(x_1, x_2, x_3)=(1,1,1)$.
+
+
+First we replace  all the Toffoli gates in the circuit with
+RTOFs. Then T-count becomes $4/7$ times, but some undesired relative
+phases are added.
+Note that when we design a quantum Boolean circuit we need to restore
+the input states (i.e., $\ket{x_1}$ to $\ket{x_3}$ in the above
+example). To do so, we  have  pairs of identical Toffoli gates
+whose target bits are on  the first three bits in this example.
+When we replace such a pair of two identical Toffoli gates with two
+RTOFs, we can cancel the added phases; we make the phases by the two
+RTOFs opposite. Therefore, we only consider the added phases by RTOFs
+whose target bits are the forth bit where we calculate the target
+function $f$ in the following.
+ % In the input circuit
+ % in the above example, we do not have such a pair of Toffoli gates on
+ % purpose. Even so, our method can decrease T-count.
+
+In Table~\ref{table-sample}, we show the added phase by each gate whose
+target bits are the forth bit in ``Added Phase.''
+``Total Phase'' in a column ``$g_i$'' is the sum of ``Added Phase'' up
+to $g_i$.
+For example, ``Total Phase'' of the column  ``$g_6$''
+($0000\frac{\pi}{2}00\frac{\pi}{2}$) means the total added phases by
+$g_4$ and $g_6$.
+The added phase function of the circuit can be
+represented by
+$P1=0\frac{3\pi}{2}\frac{3\pi}{2}0\frac{3\pi}{2}0\pi\frac{3\pi}{2}$.
+This representation is similar to the above representation for logic
+functions. For example,  the second $\frac{3\pi}{2}$ means that the
+circuit adds phase $\frac{3\pi}{2}$ to state $\ket{001}$.
+% $=00\frac{\pi}{2}\frac{3\pi}{2}\frac{3\pi}{2}0\frac{3\pi}{2}\frac{3\pi}{2}$であり，
+% $ON(F_{\frac{\pi}{2}})=1, ON(F_{\frac{3\pi}{2}})=4$である．
+
+
+
+%\subsection{An Example}
 \begin{figure}[htbp]
-\centerline{\includegraphics{fig1.png}}
-\caption{Example of a figure caption.}
-\label{fig}
+  \begin{center}
+%  \begin{minipage}[b]{0.8\linewidth}
+      \includegraphics[width=10cm]{img/sample.eps}
+      \caption{Input: a circuit consisting of Toffoli gates.}
+      \label{sample}
+%    \end{minipage}
+    \end{center}
+   \vspace*{-0.5cm}
 \end{figure}
 
-Figure Labels: Use 8 point Times New Roman for Figure labels. Use words 
-rather than symbols or abbreviations when writing Figure axis labels to 
-avoid confusing the reader. As an example, write the quantity 
-``Magnetization'', or ``Magnetization, M'', not just ``M''. If including 
-units in the label, present them within parentheses. Do not label axes only 
-with units. In the example, write ``Magnetization (A/m)'' or ``Magnetization 
-\{A[m(1)]\}'', not just ``A/m''. Do not label axes with a ratio of 
-quantities and units. For example, write ``Temperature (K)'', not 
-``Temperature/K''.
+\begin{figure}[tbp]
+  \begin{center}
+%  \begin{minipage}[b]{0.8\linewidth}
+    \centering
+    \includegraphics[width=12cm]{img/sample-S.eps}
+    \caption{Output: a circuit after erasing the relative phase errors.}
+    \label{sample-s}
+%  \end{minipage}
+  \end{center}
+   \vspace*{-0.5cm}
+\end{figure}
 
-\section*{Acknowledgment}
 
-The preferred spelling of the word ``acknowledgment'' in America is without 
-an ``e'' after the ``g''. Avoid the stilted expression ``one of us (R. B. 
-G.) thanks $\ldots$''. Instead, try ``R. B. G. thanks$\ldots$''. Put sponsor 
-acknowledgments in the unnumbered footnote on the first page.
 
-\section*{References}
+\renewcommand{\arraystretch}{1.3}
+\begin{table}[tbp]
+  \begin{center}
+\caption{The Function and Phase information after each gate in Fig.~\ref{sample}.}
+\label{table-sample}
+\hspace*{-0.5cm}
+\begin{tabular}{c|c|c|c|c|c|c|c}
+ \hline
+ input                                                 &                                                             & $g_1$    & $g_2$    & $g_3$    & $g_4$                                                            & $g_5$                                                            & $g_6$                                                            \\ \hline
+ $x_1$                                                 & 00001111                                                    & 00001111 & 00001111 & 00001111 & 00001111                                                         & 00010111                                                         & 00010111                                                         \\
+ $x_2$                                                 & 00110011                                                    & 00111100 & 00111100 & 00111010 & 00111010                                                         & 00111010                                                         & 00111010                                                         \\
+ $x_3$                                                 & 01010101                                                    & 01010101 & 01011001 & 01011001 & 01011001                                                         & 01011001                                                         & 01011001                                                         \\
+ $\ket{0}$                                             & 00000000                                                    & 00000000 & 00000000 & 00000000 & 00011000                                                         & 00011000                                                         & 00001001                                                         \\ \hline
+Added Phase   &                                                             &          &          &          & $000\frac{\pi}{2}\frac{\pi}{2}000$                               &                                                                  & $000\frac{3\pi}{2}000\frac{\pi}{2}$                              \\
+ Total Phase&                                                             &          &          &          & $000\frac{\pi}{2}\frac{\pi}{2}000$                               &                                                                  & $0000\frac{\pi}{2}00\frac{\pi}{2}$                               \\ \hline \hline
+ input                                                 & $g_7$                                                       & $g_8$    & $g_9$    & $g_{10}$ & $g_{11}$                                                         & $g_{12}$                                                         & $g_{13}$                                                         \\ \hline
+ $x_1$                                                 & 00010111                                                    & 00010111 & 01110100 & 01110100 & 01110100                                                         & 01110100                                                         & 01110100                                                         \\
+ $x_2$                                                 & 00111010                                                    & 00111010 & 00111010 & 01011010 & 01011010                                                         & 01011010                                                         & 01011010                                                         \\
+ $x_3$                                                 & 01011001                                                    & 01100011 & 01100011 & 01100011 & 01100011                                                         & 01100011                                                         & 01100011                                                         \\
+ $\ket{0}$                                             & 00011011                                                    & 00011011 & 00011011 & 00011011 & 01011001                                                         & 00111001                                                         & 01101001                                                         \\ \hline
+Added Phase  & $000\frac{\pi}{2}00\frac{\pi}{2}\frac{2\pi}{2}$             &          &          &          & $0\frac{3\pi}{2}0\pi\pi0\frac{\pi}{2}0$                          & $0\frac{3\pi}{2}\frac{\pi}{2}\pi0000$                            & $0\frac{\pi}{2}\pi\frac{3\pi}{2}0000$                            \\
+Total Phase & $000\frac{\pi}{2}\frac{\pi}{2}0\frac{\pi}{2}\frac{3\pi}{2}$ &          &          &          & $0\frac{3\pi}{2}0\frac{3\pi}{2}\frac{3\pi}{2}0\pi\frac{3\pi}{2}$ & $0\pi\frac{\pi}{2}\frac{\pi}{2}\frac{3\pi}{2}0\pi\frac{3\pi}{2}$ & $0\frac{3\pi}{2}\frac{3\pi}{2}0\frac{3\pi}{2}0\pi\frac{3\pi}{2}$
+   \\ \hline
+\end{tabular}
+  \end{center}
+\end{table}
+\renewcommand{\arraystretch}{1}
 
-Please number citations consecutively within brackets \cite{b1}. The 
-sentence punctuation follows the bracket \cite{b2}. Refer simply to the reference 
-number, as in \cite{b3}---do not use ``Ref. \cite{b3}'' or ``reference \cite{b3}'' except at 
-the beginning of a sentence: ``Reference \cite{b3} was the first $\ldots$''
 
-Number footnotes separately in superscripts. Place the actual footnote at 
-the bottom of the column in which it was cited. Do not put footnotes in the 
-abstract or reference list. Use letters for table footnotes.
+% 図\ref{sample}に示すRTOFで構成された回路を入力とする．
+% 入力は3つの変数と0を初期値とする1つの補助ビットで構成される．
+% この回路の出力論理と位相を計算すると，表\ref{table-sample}になる．
+% 入力変数が３つであるので，入力が8種類あり，それに対応する論理をベクトルで表現した真理値表である．
+% さらに，回路の位相も入力に対応したベクトルで表現している．
 
-Unless there are six authors or more give all authors' names; do not use 
-``et al.''. Papers that have not been published, even if they have been 
-submitted for publication, should be cited as ``unpublished'' \cite{b4}. Papers 
-that have been accepted for publication should be cited as ``in press'' \cite{b5}. 
-Capitalize only the first word in a paper title, except for proper nouns and 
-element symbols.
+% % 回路の最終的な位相は
+% $F=00\frac{\pi}{2}\frac{3\pi}{2}\frac{3\pi}{2}0\frac{3\pi}{2}\frac{3\pi}{2}$であり，
+% $ON(F_{\frac{\pi}{2}})=1, ON(F_{\frac{3\pi}{2}})=4$である．
 
-For papers published in translation journals, please give the English 
-citation first, followed by the original foreign-language citation \cite{b6}.
+Then, we will erase the added relative phases by
+ Algorithm~\ref{algo}. In the algorithm, we first try to
+ find an existing function by which we can
+make $ON(F_{\pi})=0$ or  $ON(F_{\frac{3\pi}{2}})=0$.
+The function on the forth bit after $g_{13}$ is such a function. Thus, we
+put an S gate on the forth bit after $g_{13}$ by which the
+added phase function of the circuit is changed to
+$P2=000000\pi0$; $ON(F_{\pi})$ becomes $1$.
 
-\begin{thebibliography}{00}
-\bibitem{b1} G. Eason, B. Noble, and I. N. Sneddon, ``On certain integrals of Lipschitz-Hankel type involving products of Bessel functions,'' Phil. Trans. Roy. Soc. London, vol. A247, pp. 529--551, April 1955.
-\bibitem{b2} J. Clerk Maxwell, A Treatise on Electricity and Magnetism, 3rd ed., vol. 2. Oxford: Clarendon, 1892, pp.68--73.
-\bibitem{b3} I. S. Jacobs and C. P. Bean, ``Fine particles, thin films and exchange anisotropy,'' in Magnetism, vol. III, G. T. Rado and H. Suhl, Eds. New York: Academic, 1963, pp. 271--350.
-\bibitem{b4} K. Elissa, ``Title of paper if known,'' unpublished.
-\bibitem{b5} R. Nicole, ``Title of paper with only first word capitalized,'' J. Name Stand. Abbrev., in press.
-\bibitem{b6} Y. Yorozu, M. Hirano, K. Oka, and Y. Tagawa, ``Electron spectroscopy studies on magneto-optical media and plastic substrate interface,'' IEEE Transl. J. Magn. Japan, vol. 2, pp. 740--741, August 1987 [Digests 9th Annual Conf. Magnetics Japan, p. 301, 1982].
-\bibitem{b7} M. Young, The Technical Writer's Handbook. Mill Valley, CA: University Science, 1989.
-\end{thebibliography}
+
+% これにより，位相は$F=00\frac{\pi}{2}00000$となり，
+% $ON(F_{\frac{\pi}{2}})=1$となる．
+
+% 最初に，Sゲートを適用することで$ON(F_{\frac{\pi}{2}})=0, ON(F_{\frac{3\pi}{2}})=0$
+% のいずれかが成立するような論理を探索する．
+% $g_5$の出力論理が条件に合致し，Sゲートを挿入する．
+% これにより，位相は$F=00\frac{\pi}{2}00000$となり，
+% $ON(F_{\frac{\pi}{2}})=1$となる．
+
+
+% さらに，Sゲートによって$ON(F_{\frac{\pi}{2}})=0$とできる論理を探索する．
+% しかし，条件を満たす論理が存在しないので，次のステップへ進む．
+
+There is no more function to erase more phases from $P2$, thus we go
+to the next step; we make a function $f=00000010$ (which is
+$x_1 \cdot x_2 \cdot \overline{x_3}$) at the beginning of
+the circuit, and then we put two S gates after that in order to cancel the phase $\pi$.
+The transformed circuit is as shown in Fig.~\ref{sample-s}.
+%To make this new function we need to add one ancilla qubit.
+
+% $P(X)=\frac{\pi}{2}$となる入力$X$に対してSゲートを作用させる．
+% つまり，関数$f=00100000$にSゲートを作用させるので，
+%$\overline{x_1} \cdot x_2 \cdot \overline{x_3}$となる関数を作成すればよい．
+%これにより，全ての入力における回路の位相が修正された．
+%以上を入力された回路に適用すると，図\ref{sample-s}に示す回路になる．
+
+In this example, we can reduce
+T-count by $3 \times 6=18$ when we replace the Toffoli gates
+whose target bits are on the forth bit (where we calculate the target
+function $f$) with RTOFs at first.
+Then we need to add four RTOFs gates to erase the relative
+phase errors; T-count is increased by $4 \times 4=16$.
+Therefore, in total, our method can decrease T-count by 2.
+
+Note that in the above example
+we do not use Toffoli gates, but we use RTOFs
+to make an additional function.  The reason is as follows.
+We can always pair two identical RTOFs in the added circuit in our
+algorithm. For example, in the left-hand sub-circuit before the dotted
+line in Fig.~\ref{sample-s}, we have two pairs of identical RTOFs. If
+ there are two identical RTOFs, we can cancel the relative phases by
+ swapping T and T$^{\dagger}$ in one RTOF so that the relative phases
+ added by one RTOF becomes totally opposite to those by the other
+ RTOF.
+
+
+
+%Note that in many cases
+
+\vspace*{-0.3cm}
+\section{Conclusion}
+\vspace*{-0.3cm}
+This paper proposed an optimization of quantum circuits consisting of
+Toffoli gates by utilizing RTOFs. Our key idea is to use
+S/S$^{\dagger}$ gates to erase undesired relative phases.
+Obviously our work is not completed; we need to apply our optimization
+methods to benchmark circuits to analyze how our method can optimize
+circuits.
+
+\bibliographystyle{plain}
+\bibliography{ref.bib}
+%% \begin{thebibliography}{00}
+%% \bibitem{b1} G. Eason, B. Noble, and I. N. Sneddon, ``On certain integrals of Lipschitz-Hankel type involving products of Bessel functions,'' Phil. Trans. Roy. Soc. London, vol. A247, pp. 529--551, April 1955.
+%% \bibitem{b2} J. Clerk Maxwell, A Treatise on Electricity and Magnetism, 3rd ed., vol. 2. Oxford: Clarendon, 1892, pp.68--73.
+%% \bibitem{b3} I. S. Jacobs and C. P. Bean, ``Fine particles, thin films and exchange anisotropy,'' in Magnetism, vol. III, G. T. Rado and H. Suhl, Eds. New York: Academic, 1963, pp. 271--350.
+%% \bibitem{b4} K. Elissa, ``Title of paper if known,'' unpublished.
+%% \bibitem{b5} R. Nicole, ``Title of paper with only first word capitalized,'' J. Name Stand. Abbrev., in press.
+%% \bibitem{b6} Y. Yorozu, M. Hirano, K. Oka, and Y. Tagawa, ``Electron spectroscopy studies on magneto-optical media and plastic substrate interface,'' IEEE Transl. J. Magn. Japan, vol. 2, pp. 740--741, August 1987 [Digests 9th Annual Conf. Magnetics Japan, p. 301, 1982].
+%% \bibitem{b7} M. Young, The Technical Writer's Handbook. Mill Valley, CA: University Science, 1989.
+%% \end{thebibliography}
 \vspace{12pt}
 \color{red}
 IEEE conference templates contain guidance text for composing and formatting conference papers. Please ensure that all template text is removed from your conference paper prior to submission to the conference. Failure to remove the template text from your paper may result in your paper not being published.
