@@ -12,7 +12,7 @@ def all_toffoli(qc):
     return Tcount
 
 
-def Conventional_Method(qc, output):
+def conventional_cost(qc, output):
     Tcount = 0
     qc_gates = retrieve_gates(qc)
     for type, qubit_list in qc_gates:
@@ -30,7 +30,7 @@ def Conventional_Method(qc, output):
     return Tcount
 
 
-def all_rtof(qc):
+def toffoli_to_rtof(qc):
     Tcount = 0
     qc_gates = retrieve_gates(qc)
     for type, qubit_list in qc_gates:

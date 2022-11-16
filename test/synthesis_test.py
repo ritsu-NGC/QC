@@ -370,18 +370,18 @@ class SynthesisTests(object):
 
         t = calc_cost.all_toffoli(qc)
 
-        c = calc_cost.Conventional_Method(qc, outputs)
+        c = calc_cost.conventional_cost(qc, outputs)
 
-        r = calc_cost.all_rtof(qc)
+        r = calc_cost.toffoli_to_rtof(qc)
         start = time.time()
         phase_qc = synthesize(qc, outputs, [], constants)
         end = time.time()
         added = float('inf')
         if phase_qc != False:
-            added = min(added, calc_cost.all_rtof(phase_qc) *2)
+            added = min(added, calc_cost.toffoli_to_rtof(phase_qc) *2)
         else:
             added = 0
-        
+
 
 
 

@@ -100,7 +100,8 @@ def gen_phase_qc(qc,bdd_func,bdd,regs):
         # raise Exception("not implemented!")
         return ret_qc
     else:
-        phase_qc = bdd_to_qc(bdd,phase_func,2,qc)
+        bdd_pool = bdd_func[3]
+        phase_qc = bdd_to_qc(bdd,phase_func,2,qc, bdd_pool)
         # print("DCDEBUG phase_qc")
         # print(phase_qc.draw()) #DCDEBUG
         # print("DCDEBUG ret_qc")
@@ -118,7 +119,7 @@ def func_exists_in_logic(phase_func, bdd_pool):
            return True
     return False
 
-def bdd_to_qc(bdd,node,phase_num,qc):
+def bdd_to_qc(bdd,node,phase_num,qc, bdd_pool):
     ret_qc    = qc.copy()
     ret_qc.clear()
 
@@ -127,17 +128,21 @@ def bdd_to_qc(bdd,node,phase_num,qc):
 
     cf = ClassicalFunction(dedent(iter_to_bool(bdd,node)))
     phase_qc  = cf.synth(registerless=False)
-    # cost = calc_cost.all_rtof(phase_qc)
-    # for i in range(10):
-    #     cf = ClassicalFunction(dedent(iter_to_bool(bdd,node)))
-    #     phase_qc_tmp = cf.synth(registerless=False)
-    #     cost_tmp = calc_cost.all_rtof(phase_qc_tmp)
-    #     if cost_tmp < cost:
-    #         phase_qc = phase_qc_tmp
-    #         cost = cost_tmp
-    #     print(cost)
-    # print(phase_qc)
-    #return phase_qc
+    min_qc = phase_qc
+    cost = calc_cost.toffoli_to_rtof(phase_qc)
+    # 各ループで論理一致するか探索したい
+    for func in bdd_pool:
+        phase_func = xor_node(func, node, bdd)
+        cf = ClassicalFunction(dedent(iter_to_bool(bdd,phase_func)))
+        phase_qc  = cf.synth(registerless=False)
+        cost_tmp = calc_cost.toffoli_to_rtof(phase_qc)
+        if cost > cost_tmp:
+            # print("Cost Reduced:\t", cost, cost_tmp)
+            cost = cost_tmp
+            min_qc = phase_qc
+    # return min_qc
+    phase_qc = min_qc
+
     # --------------------------------------
     phase_qubits = []
     #dizzynote:phase_qcともとqcの変数を合わすためのコード
@@ -157,8 +162,8 @@ def bdd_to_qc(bdd,node,phase_num,qc):
                 found = 1
         if(found == 0):
             raise Exception("Did Not Find variable " + phase_qubit.register.name)
-    print(phase_qc.draw())
-    print(ret_qc.draw())
+    # print(phase_qc.draw())
+    # print(ret_qc.draw())
     phase_qc_inv = phase_qc.inverse()
     for i in range(phase_num):
         phase_qc.s(target_bit)
