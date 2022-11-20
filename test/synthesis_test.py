@@ -6,7 +6,9 @@ from dd import cudd
 import graphviz
 
 import pytest
-from mqt.qcec import Configuration, Strategy, verify,Equivalence
+# from mqt.qcec import Configuration, Strategy, verify,Equivalence
+from mqt.qcec import Configuration, verify
+
 
 from qiskit import *
 from qiskit.circuit import classical_function, Int1
@@ -200,7 +202,7 @@ class SynthesisTests(object):
 
         result = compare_qc(qc,act_qc)
         print(act_qc.draw())
-        assert result.equivalence != Equivalence.equivalent
+        assert str(result.equivalence) != "equivalent"
 
     def test_paper_example(self):
         bdd = cudd.BDD()
@@ -277,13 +279,15 @@ class SynthesisTests(object):
 #        qc_act          = synthesize(qc_exp,["f0"],[qr,qf],{"f0":0})
 
         config          = Configuration()
-        config.strategy = Strategy.compilationflow
+        # config.strategy = Strategy.compilationflow
 
         result          = verify(qc_exp,qc_act,config)
 
-        ggp             = qc_act.compose(qc_exp.inverse())
-        matid           = qc_exp.copy().clear()
-        result_ggp      = verify(ggp,matid,config)
+        # ggp             = qc_act.compose(qc_exp.inverse())
+        # matid           = qc_exp.copy().clear()
+        # print(matid)
+        # result_ggp      = verify(ggp,matid,config)
+        #result_ggp      = verify(ggp,matid)
 
         # print(result)
         # print(str(result.equivalence))
@@ -296,7 +300,7 @@ class SynthesisTests(object):
         # print(ggp.draw())
 
         # assert str(result_ggp.equivalence) == "Equivalence.equivalent", (result_ggp)
-        assert str(result.equivalence) == "Equivalence.equivalent", (result)
+        assert str(result.equivalence) == "equivalent", (result)
 
     def test_gen_two_bit_add(self): ### future work ###
         x  = QuantumRegister(2, 'x')
@@ -309,9 +313,10 @@ class SynthesisTests(object):
         qc_act          = synthesize(qc_exp,outputs,[], constants)
 
         config          = Configuration()
-        config.strategy = Strategy.compilationflow
+        # config.strategy = Strategy.compilationflow
 
         result          = verify(qc_exp,qc_act,config)
+        #result          = verify(qc_exp,qc_act)
         ggp             = qc_act.compose(qc_exp.inverse())
         # print("DCDEBUG ggp")
         # print(ggp.draw())
@@ -325,7 +330,7 @@ class SynthesisTests(object):
         # print('qc_exp')
         # print(qc_exp.draw())
         # assert str(result_ggp.equivalence) == "Equivalence.equivalent", (result_ggp)
-        assert str(result.equivalence) == "Equivalence.equivalent", (result)
+        assert str(result.equivalence) == "equivalent", (result)
 
 
     def test_two_bit_add_calc(self):
@@ -416,10 +421,11 @@ def paper_example_qc(qc,qr,fr):
     return qc
 
 def compare_qc(qc2,qc):
-    config          = Configuration()
-    config.strategy = Strategy.compilationflow
+    # config          = Configuration()
+    # config.strategy = Strategy.compilationflow
 
-    result          = verify(qc2,qc,config)
+    # result          = verify(qc2,qc,config)
+    result          = verify(qc2,qc)
     return result
 
 def two_bit_add_qc(x,y,fr):
