@@ -33,7 +33,7 @@
 \begin{document}
 
 \title{
-  Using S Gates and Relative Phase Toffoli Gates to Improve T-Count depth in Quantum Boolean Circuit
+  Using S Gates and Relative Phase Toffoli Gates to Improve T-Count depth in Quantum Boolean Circuits
 }
 \author{
   David Clarino\makebox[0pt][l]{\addressmark{1}} \\
@@ -51,29 +51,19 @@
 \seteaddress{
 \makebox[0pt][r]{\addressmark{1}\addressmark{2}\addressmark{3}}%
 Ritsumeikan University\\
-Kyoto, Japan\\
+Kusatsu, Japan\\
 }
 \abstract{ 
 % The abstract should briefly summarize the contents of the paper in
 % 150--250 words.
-  In quantum computation, these Toffoli gates are composed using other elementary gates, most notably the Clifford+T basis. However, in fault-tolerant implementations of quantum circuits, a non-transversal gate like the T gate incurs extra cost relative to transversal gates like the S and CNOT gates. Relative-phase Toffoli Gates (RTOF) have been proposed as a way to minimize this “T-depth” at the cost of incurring a relative phase that could skew the final quantum states. While previous research has proposed a way to use transversal S gates to eliminate this relative phase, this paper proposes a novel form of the RTOF that incorporates S gates in order to simplify generation of the logic to return the phase.
+  Toffoli gates are an important primitive in reversible Boolean logic. In quantum computation, these Toffoli gates are composed using other elementary gates, most notably the Clifford+T basis. However, in fault-tolerant implementations of quantum circuits, a non-transversal gate like the T gate incurs extra cost relative to transversal gates like the S and CNOT gates. Relative-phase Toffoli Gates (RTOF) have been proposed as a way to minimize this “T-depth” at the cost of incurring a relative phase that could skew the final quantum states. While previous research has proposed a way to use transversal S gates to eliminate this relative phase, this paper proposes a novel form of the RTOF that incorporates S gates in order to simplify generation of the logic to return the phase.
 }
 
-\keywords{Relative Phase Toffoli Gate,T Gate, Optimization.}
+\keywords{Relative Phase Toffoli Gate, T Gate, Optimization.}
 
 
 \maketitle
 \section{Introduction}
-%%   Boolean functions are often an essential component of quantum algorithms,
-%% such as oracles and cost functions, and these are often calculated using
-%% the model of a {\it quantum Boolean circuit}~\cite{bib-circuit}. which
-%% necessitates the Toffoli gate as a primitive. The minimal known
-%% (ancilla-free) implementations of the Toffoli gate incorporate T gates
-%% to facilitate the 3-qubit entanglement that the operation requires.
-%% However, in a fault-tolerant implementation of quantum computation,
-%% T-gates incur a much higher cost to implement than so-called transversal
-%% gates like the S and CNOT. Therefore it is desirable to reduce this
-%% “T-depth” as much as possible. 
   Boolean functions are often an essential component of quantum algorithms, such as oracles and cost functions, and these are often calculated using the model of a {\it quantum Boolean circuit}~\cite{bib-circuit}. which necessitates the Toffoli gate as a primitive. The minimal known (ancilla-free) implementations of the Toffoli gate incorporate T gates to facilitate the 3-qubit entanglement that the operation requires. However, in a fault-tolerant implementation of quantum computation, T-gates incur a much higher cost to implement than so-called transversal gates like the S and CNOT. Therefore it is desirable to reduce this “T-depth” as much as possible. 
 
 {\it Relative-phase Toffoli gates (RTOF)}\cite{bib-rtof} have been proposed as an alternative implementation of the Toffoli gate that reduces the T-gate count by 3, while introducing a relative phase among its output states. While the relative phase would be no issue if the states were measured right after execution, oftentimes Boolean logic in quantum computing is used as a subroutine (e.g. oracles or cost functions), and therefore a relative phase could completely change the quantum state that subsequent functionality will act on.
@@ -112,28 +102,6 @@ We denote the primary inputs of a circuit by $x_1, x_2, \cdots,x_{n}$  when we h
    \end{figure}
 
 For example, Fig.~\ref{toffoli-f} shows a circuit consisting of a Toffoli gate. The primary inputs are $x_1, x_2$ and $x_3$, and the functions to represent the qubit states after the gate are  $f_{1}=x_1, f_{2}=x_2, f_{3}=(x_1 \cdot x_2) \oplus x_3$ as shown in  Fig.~\ref{toffoli-f}.
-    % 量子ゲートを作用させた量子ビットの論理を関数$f$として表す．
-    % 例えば，図\ref{toffoli-f}
-    % に示すように，$x_0, x_1, x_2$にゲート$g$とするToffoliゲートを適用すると，
-    % ゲート$g$の出力となる関数$f_g$は，
-    % $f_{g0}=x_0, f_{g1}=x_1, f_{g2}=(x_0 \cdot x_1) \oplus x_2$となる．
-
-    % また，量子ブール回路では，複数の量子ゲートが連続して適用される．
-    % そのため，入力側から$i$番目のゲート$g_i$の出力$f_{g_i}$が$i+1$番目のゲート$g_{i+1}$の入力となる．
-    % 量子ブール回路の最終的な出力として，所望の関数が出力されない量子ビットについては，
-    % 量子状態が回路の入力と一致させる必要はないものとして扱う．
-
-%% A quantum Boolean circuit calculates a Boolean function on
-%% a target qubit, and usually the other qubits should be restored to the
-%% input states if the circuit is used in a quantum algorithm.
-%% We can do so very easily by
-%% just attaching the reversed circuit of $G$ without the gates which
-%% change the state of the target qubit on which  $G$ calculates the
-%% function.
-%% % add begin
-%% In addition, we do not have to consider the phase information of the gates of $G$
-%% because the relative phase errors are canceled between $G$ and reversed circuit of $G$.
-%% % add end
 
       \begin{figure*}[hbt]
         \begin{minipage}{0.48\linewidth}
@@ -339,30 +307,29 @@ We can immediately see the advantage of the $RTOF_S$ gate here as it means the p
 
  \subsection{Methodology}
  A selection of circuits from RevLib\cite{bib-revlib} were put through the existing algorithm as well as the proposed algorithm. The T gate cost of the resulting circuits are then compared with each other and their canonical forms. The numbers are depicted in Table\ref{table-results}
-
  \subsection{Results}
  \begin{table}[hbt]
-   \begin{tabular}{llllll}
-     {Circuit} & {All Toffoli} & {Conventional} & {Proposed} & Decreased \\
-     9symml\_195   & 5236         & 3160                 & 2992             & -168\\
-     adr4\_197     & 1344         & 888                  & 3312             & 2424\\
-     alu2\_199     & 5488         & 3388                 & 6928             & 3540\\
-     alu3\_200     & 3535         & 2197                 & 3628             & 1431\\
-     apla\_203     & 4599         & 2805                 & 2700             & -105\\
-     clip\_206     & 7273         & 4453                 & 5124             & 671 \\
-     cm85a\_209    & 3479         & 2129                 & 2076             & -53\\
-     dc2\_222      & 3143         & 1955                 & 1940             & -15\\
-     decod\_217    & 3276         & 2100                 & 1872             & -228\\
-     dk17\_224     & 2093         & 1283                 & 1308             & 25\\
-     life\_238     & 4746         & 2892                 & 2816             & -76\\
-     misex1\_241   & 1862         & 1190                 & 1192             & 2\\
-     mlp4\_245     & 5831         & 3617                 & 7044             & 3427\\
-     rd73\_252     & 1729         & 1153                 & 2772             & 1619\\
-     sao2\_257     & 2051         & 1235                 & 1172             & -63 \\
-     sqn\_258      & 2709         & 1683                 & 2260             & 577 \\
-     sym10\_262    & 6587         & 3971                 & 3764             & -207\\
-     sym9\_148     & 9114         & 5838                 & 14488            & 8650\\
-     sym9\_193     & 5236         & 3160                 & 2992             & -168\\
+   \begin{tabular}{c|c|c|c|c}
+     {Circuit} & {All Toffoli} & {Conventional} & {Proposed} & Decreased \\ \hline
+     9symml\_195   & 5236         & 3160                 & 2992             & -168\\ \hline
+     adr4\_197     & 1344         & 888                  & 3312             & 2424\\ \hline
+     alu2\_199     & 5488         & 3388                 & 6928             & 3540\\ \hline
+     alu3\_200     & 3535         & 2197                 & 3628             & 1431\\ \hline
+     apla\_203     & 4599         & 2805                 & 2700             & -105\\ \hline
+     clip\_206     & 7273         & 4453                 & 5124             & 671 \\ \hline
+     cm85a\_209    & 3479         & 2129                 & 2076             & -53\\ \hline
+     dc2\_222      & 3143         & 1955                 & 1940             & -15\\ \hline
+     decod\_217    & 3276         & 2100                 & 1872             & -228\\ \hline
+     dk17\_224     & 2093         & 1283                 & 1308             & 25\\ \hline
+     life\_238     & 4746         & 2892                 & 2816             & -76\\ \hline
+     misex1\_241   & 1862         & 1190                 & 1192             & 2\\ \hline
+     mlp4\_245     & 5831         & 3617                 & 7044             & 3427\\ \hline
+     rd73\_252     & 1729         & 1153                 & 2772             & 1619\\ \hline
+     sao2\_257     & 2051         & 1235                 & 1172             & -63 \\ \hline
+     sqn\_258      & 2709         & 1683                 & 2260             & 577 \\ \hline
+     sym10\_262    & 6587         & 3971                 & 3764             & -207\\ \hline
+     sym9\_148     & 9114         & 5838                 & 14488            & 8650\\ \hline
+     sym9\_193     & 5236         & 3160                 & 2992             & -168\\ \hline
      z4\_268       & 1197         & 777                  & 1780             & 1003 
    \end{tabular}
    \label{table-results}
