@@ -8,6 +8,7 @@
 \usepackage{textcomp}
 \usepackage{xcolor}
 \usepackage{braket}
+\usepackage{colortbl}
 \usepackage[T1]{fontenc}
 \usepackage{mdframed}
 \usepackage{algorithm, algpseudocode} % texlive-science
@@ -28,19 +29,19 @@
 \author{\IEEEauthorblockN{1\textsuperscript{st} David Clarino}
 \IEEEauthorblockA{\textit{Graduate School of Information Science and Engineering} \\
 \textit{Ritsumeikan University, Japan}\\
-Kyoto, Japan \\
+Kusatsu, Japan \\
 dizzy@ngc.is.ritsumei.ac.jp}
 \and
 \IEEEauthorblockN{2\textsuperscript{nd} Shohei Kuroda}
 \IEEEauthorblockA{\textit{Graduate School of Information Science and Engineering} \\
 \textit{Ritsumeikan University}\\
-Kyoto, Japan \\
+Kusatsu, Japan \\
 sousai@ngc.is.ritsumei.ac.jp}
 \and
 \IEEEauthorblockN{3\textsuperscript{rd} Shigeru Yamashita}
 \IEEEauthorblockA{\textit{Graduate School of Information Science and Engineering} \\
 \textit{Ritsumeikan University}\\
-Kyoto, Japan \\
+Kusatsu, Japan \\
 ger@ngc.is.ritsumei.ac.jp}
 }
 
@@ -164,6 +165,17 @@ For example, Fig.~\ref{toffoli-f} shows a circuit consisting of a Toffoli gate. 
 %     \vspace*{-1cm}
     \end{table*}
 
+    \begin{figure*}[bt]
+  \begin{center}
+%  \begin{minipage}[b]{0.8\linewidth}
+      \includegraphics[width=10cm]{img/sample.eps}
+      \caption{Input: a circuit consisting of Toffoli gates.}
+      \label{sample}
+%    \end{minipage}
+      \end{center}
+   \vspace*{-0.5cm}
+\end{figure*}
+
 \subsection{T Gates and S Gates}
 After designing a quantum Boolean circuit consisting of Toffoli gates, we need to decompose each Toffoli gate into physically realizable primitive gates. For fault-tolerant quantum computation, such primitive gates are often considered to be CNOT, T and H gates. A T gate is a quantum-specific gate which acts on one
 qubit, and it adds $+\frac{\pi}{4}$ phase to the quantum state if the qubit is in $\ket{1}$. A T$^{\dagger}$ gate adds $-\frac{\pi}{4}$ phase.
@@ -189,13 +201,15 @@ An RTOF (Relative-Phase Toffoli) gate~\cite{bib-rtof} has two control bits and o
 %     えられる．
 
  As Fig.~\ref{rtof}, an RTOF has three inputs; the input quantum basis states are $\ket{000}$ to $\ket{111}$. Similar to Toffoli gates, an RTOF swaps  $\ket{110}$ and $\ket{111}$. In addition to this logic operation, an RTOF adds some phases to some quantum states unlike Toffoli gates. The added phase are as shown in Table~\ref{table-rtof}. For example, when the input state is $\ket{110}$, a phase $+\pi/2$ is added.
- \begin{example}
-   We transform the circuit in Fig.~\ref{sample} using the method provided. It is easy to calculate that the resulting phase function is \_\_\_\_ . We then search the circuit for the phase function and not find it in there. Therefore we generate a phase element, denoted by the subcircuit to left in Fig.\ref{sample-s}. We can see that the T-gate cost before is DCDEBUG and the resulting one after is DCDEBUG
- \end{example}
+
  In lieu of using these as a base element, the paper instead proposes the $RTOF_S$ gate, depicted in Figure\ref{rtofs-f}, which incorporates the $S$ and $S^{\dagger}$ gates into the gate itself to erase the relative phases on the $\ket{110}$ and $\ket{111}$ states, leaving only the $\pi$ relative phase on the $\ket{101}$. This makes calculating the phase function easier and possibly reduces the cost of the logic to return the phase.
 
  
 \renewcommand{\arraystretch}{1.3}
+% Please add the following required packages to your document preamble:
+% \usepackage[table,xcdraw]{xcolor}
+% If you use beamer only pass "xcolor=table" option, i.e. \documentclass[xcolor=table]{beamer}
+
 \begin{table*}[tbp]
   \begin{center}
 \caption{The Function and Phase information after each gate in Fig.~\ref{sample}.}
@@ -203,20 +217,20 @@ An RTOF (Relative-Phase Toffoli) gate~\cite{bib-rtof} has two control bits and o
 \hspace*{-0.5cm}
 \begin{tabular}{c|c|c|c|c|c|c|c}
  \hline
- input                                                 &                                                             & $g_1$    & $g_2$    & $g_3$    & $g_4$                                                            & $g_5$                                                            & $g_6$                                                            \\ \hline
- $x_1$                                                 & 00001111                                                    & 00001111 & 00001111 & 00001111 & 00001111                                                         & 00010111                                                         & 00010111                                                         \\
- $x_2$                                                 & 00110011                                                    & 00111100 & 00111100 & 00111010 & 00111010                                                         & 00111010                                                         & 00111010                                                         \\
- $x_3$                                                 & 01010101                                                    & 01010101 & 01011001 & 01011001 & 01011001                                                         & 01011001                                                         & 01011001                                                         \\
- $\ket{0}$                                             & 00000000                                                    & 00000000 & 00000000 & 00000000 & 00011000                                                         & 00011000                                                         & 00001001                                                         \\ \hline
-Added Phase   &                                                             &          &          &          & $000\frac{\pi}{2}\frac{\pi}{2}000$                               &                                                                  & $000\frac{3\pi}{2}000\frac{\pi}{2}$                              \\
- Total Phase&                                                             &          &          &          & $000\frac{\pi}{2}\frac{\pi}{2}000$                               &                                                                  & $0000\frac{\pi}{2}00\frac{\pi}{2}$                               \\ \hline \hline
- input                                                 & $g_7$                                                       & $g_8$    & $g_9$    & $g_{10}$ & $g_{11}$                                                         & $g_{12}$                                                         & $g_{13}$                                                         \\ \hline
- $x_1$                                                 & 00010111                                                    & 00010111 & 01110100 & 01110100 & 01110100                                                         & 01110100                                                         & 01110100                                                         \\
- $x_2$                                                 & 00111010                                                    & 00111010 & 00111010 & 01011010 & 01011010                                                         & 01011010                                                         & 01011010                                                         \\
- $x_3$                                                 & 01011001                                                    & 01100011 & 01100011 & 01100011 & 01100011                                                         & 01100011                                                         & 01100011                                                         \\
- $\ket{0}$                                             & 00011011                                                    & 00011011 & 00011011 & 00011011 & 01011001                                                         & 00111001                                                         & 01101001                                                         \\ \hline
-Added Phase  & $000\frac{\pi}{2}00\frac{\pi}{2}\frac{2\pi}{2}$             &          &          &          & $0\frac{3\pi}{2}0\pi\pi0\frac{\pi}{2}0$                          & $0\frac{3\pi}{2}\frac{\pi}{2}\pi0000$                            & $0\frac{\pi}{2}\pi\frac{3\pi}{2}0000$                            \\
-Total Phase & $000\frac{\pi}{2}\frac{\pi}{2}0\frac{\pi}{2}\frac{3\pi}{2}$ &          &          &          & $0\frac{3\pi}{2}0\frac{3\pi}{2}\frac{3\pi}{2}0\pi\frac{3\pi}{2}$ & $0\pi\frac{\pi}{2}\frac{\pi}{2}\frac{3\pi}{2}0\pi\frac{3\pi}{2}$ & $0\frac{3\pi}{2}\frac{3\pi}{2}0\frac{3\pi}{2}0\pi\frac{3\pi}{2}$
+ input       &          & $g_1$    & $g_2$    & $g_3$    & $g_4$     & $g_5$    & $g_6$     \\ \hline
+ $x_1$        & 00001111 & 00001111 & 00001111 & 00001111 & 00001111 & 00011110 & 00010111 \\
+ $x_2$        & 00110011 & 00111100 & 00111100 & 00110101 & 00111010 & 00111010 & 00111010 \\
+ $x_3$        & 01010101 & 01010101 & 01011001 & 01011001 & 01011001 & 01011001 & 01011001 \\
+ $\ket{0}$    & 00000000 & 00000000 & 00000000 & 00000000 & 00010001 & 00011000 & 00001001 \\ \hline
+ Added Phase  &          &          &          &          & $000\frac{\pi}{2}000\frac{\pi}{2}$ & & $000\frac{3\pi}{2}\frac{\pi}{2}000$\\
+ Total Phase  &          &          &          &          & $000\frac{\pi}{2}000\frac{\pi}{2}$ & & $0000\frac{\pi}{2}00\frac{\pi}{2}$ \\ \hline \hline
+ input        & $g_7$    & $g_8$    & $g_9$     & $g_{10}$ & $g_{11}$  & $g_{12}$  & $g_{13}$\\ \hline
+ $x_1$        & 00010111 & 00010111 & 01110010 & 01110100 & 01110100 & 01110100  & 01110100 \\
+ $x_2$        & 00111010 & 00111010 & 00111010 & 01010101 & 01011010 & 01011010  & 01011010  \\
+ $x_3$        & 01011001 & 01101100 & 01100011 & 01100011 & 01100011 & 01100011  & 01100011  \\
+ $\ket{0}$    & 00011101 & 00011011 & 00011011 & 00011011 & 01011001 & 00111001  & 01101001 \\ \hline
+Added Phase   & $000\frac{\pi}{2}\pi\frac{\pi}{2}00$ & & & & $0\frac{\pi}{2}0\pi0\frac{3\pi}{2}0\pi$ & $0\frac{3\pi}{2}\frac{\pi}{2}\pi0000$ & $0\frac{\pi}{2}\pi\frac{3\pi}{2}0000$ \\
+Total Phase   & $000\frac{\pi}{2}\pi\frac{\pi}{2}00$    &          &          & & $0\frac{\pi}{2}0\frac{3\pi}{2}00\frac{3\pi}{2}$                          & $00\frac{\pi}{2}\frac{\pi}{2}\frac{3\pi}{2}00\frac{3\pi}{2}$                            & $0\frac{\pi}{2}\frac{3\pi}{2}0\frac{3\pi}{2}00\frac{3\pi}{2}$                            \\
    \\ \hline
 \end{tabular}
   \end{center}
@@ -254,6 +268,7 @@ We also need the following definition to explain our method.
 For example,for the added phase function as shown in Table~\ref{table-rtof},
 three phase functions,$F_{\frac{\pi}{2}}, F_\pi, F_{\frac{3\pi}{2}}$ can be shown in Table.~\ref{table-F}.  Note that  a phase $2\pi$ is equivalent to a phase $0$. Thus a phase $-\frac{\pi}{2}$ is equivalent to a phase $\frac{3\pi}{2}$.
 
+
 \begin{figure*}[hbt]
   \begin{center}
   \begin{minipage}[b]{0.8\linewidth}
@@ -267,9 +282,6 @@ three phase functions,$F_{\frac{\pi}{2}}, F_\pi, F_{\frac{3\pi}{2}}$ can be show
 \end{figure*}
 
 \subsection{Erasing Relative Phases}
-
-
-
 
 \begin{algorithm}[hbt]
   \label{alg-toff}
@@ -313,8 +325,8 @@ three phase functions,$F_{\frac{\pi}{2}}, F_\pi, F_{\frac{3\pi}{2}}$ can be show
           \For{\texttt{i in [ 0, $\pi/2$, $\pi$, $3\pi/2$ ]}}
             \For{\texttt{j in [ 0 , $\pi/2$, $\pi$, $3\pi/2$]}}
             %\State $\text{phase[j]} = (\text{phase[j]} \text{\^} (\text{phase[i]} \text{\&} \text{addphase[j]}) ) \text{\|} (\text{phase[i]} \text{\&} \text{addphase[j-i]})$
-          \State \text{phase[j]} = (\text{phase[j]} \text{\^{}} (\text{phase[i]} \text{\&} \text{addphase[j]}) )
-                      \State \text{phase[j]} = \text{phase[j]}| \text{|} (\text{phase[i]} \text{\&} \text{addphase[j-i]})
+            \State \text{phase[j]} = (\text{phase[j]} \text{\^{}} (\text{phase[i]} \text{\&} \text{addphase[j]}) )
+            \State \text{phase[j]} = \text{phase[j]}| \text{|} (\text{phase[i]} \text{\&} \text{addphase[j-i]})
             \EndFor
           \EndFor
         \EndIf
@@ -323,9 +335,18 @@ three phase functions,$F_{\frac{\pi}{2}}, F_\pi, F_{\frac{3\pi}{2}}$ can be show
   \end{algorithmic}[1]
 \end{algorithm}
 The method first replaces each Toffoli gate according to Alg\ref{alg-toff}. To calculate the phase function, Alg\ref{alg-phase} is used. Then the QC is searched if it contains this function anywhere using Alg\ref{alg-search}. Otherwise, a Quantum Boolean Circuit is constructed to act on an ancilla Qubit, and two S gates are placed there to counteract the phase (note: this circuit is constructed to reverse the inputs as well, as depicted in figure\ref{sample-s})
+\begin{example}
+  We transform the circuit in Fig.~\ref{sample} using the method provided. Table\ref{table-sample} describes outlines the step by step process. We then search the circuit for the phase function and not find it in there. Therefore we generate a phase element, denoted by the subcircuit to left in Fig.\ref{sample-s}. We can see that the T-gate cost before is DCDEBUG and the resulting one after is DCDEBUG
+\end{example}
 
-We can immediately see the advantage of the $RTOF_S$ gate here as it means the phase function and subsequent Quantum Boolean Circuit would only need to act on the $\pi$ phase. This also means fewer ancilla bits on which to effect the phase
- % instead of replacing Toffoli gates with RTOF and $RTOF^{\dagger}$, we instead replace them with RTOF$_S$ and RTOF$_S^{\dagger}$ respectively. This means that each RTOF gate only adds a relative phase in the $|101\rangle$ case. It also means that the only phase added to the output states are multiples of $\frac{ \pi}{2}$. This greatly simplifies the logic needed to erase the relative phase. Applying this methodology to the above example results in the following simplification
+
+\section{Improved Method}
+The Improved Method replaces all Toffoli gates with $RTOF_S$ and $RTOF_S^{\dagger}$ instead of RTOF and $RTOF^{\dagger}$ respectively. We can immediately see the advantage of the $RTOF_S$ gate here as it means the phase function is only added on the $\ket{101}$ state and subsequent Quantum Boolean Circuit would only need to act on the $\pi$ phase. This also means fewer ancilla bits on which to effect the phase (although since we only focus on T-count, our cost calculation does not take this into account).
+\begin{example}
+  We again transform the circuit in Fig.~\ref{sample} but using the Improved method. It is easy to calculate that the resulting logic this time is $\bar{x_0} \cdot x_1 \cdot \bar{x_2} + \bar{x_0} \cdot x_1 \cdot x_2 + x_0 \cdot x_1 \cdot x_2$. This results in the circuit in FigDCTODO, which we can see is simpler than Fig\ref{sample-s}
+\end{example}
+
+% instead of replacing Toffoli gates with RTOF and $RTOF^{\dagger}$, we instead replace them with RTOF$_S$ and RTOF$_S^{\dagger}$ respectively. This means that each RTOF gate only adds a relative phase in the $|101\rangle$ case. It also means that the only phase added to the output states are multiples of $\frac{ \pi}{2}$. This greatly simplifies the logic needed to erase the relative phase. Applying this methodology to the above example results in the following simplification
 
  \section{Experimental Results}
 
@@ -362,7 +383,7 @@ We can immediately see the advantage of the $RTOF_S$ gate here as it means the p
  \end{table}
 
  \subsection{Analysis}
- As we can see, while the new method provides an absolute advantage in T-count depth over the previous method, there still remain cases where the older method prevails. Further research is needed into this matter
+ As we can see, while the new method provides some advantage in T-count depth over the previous method, there still remain cases where the older method prevails. Further research is needed into this matter
  
 \section{Conclusion}
 \vspace*{-0.3cm}
