@@ -7,11 +7,12 @@
 \usepackage{graphicx}
 \usepackage{textcomp}
 \usepackage{xcolor}
-\usepackage{braket}
 \usepackage{colortbl}
 \usepackage[T1]{fontenc}
 \usepackage{mdframed}
 \usepackage{algorithm, algpseudocode} % texlive-science
+\usepackage[braket, qm]{qcircuit}
+
 \newtheorem{definition}{Definition}
 \newtheorem{example}{Example}
 %DCDEBUG \algnewcommand\algorithmicforeach{\textbf{for each}}
@@ -210,6 +211,9 @@ An RTOF (Relative-Phase Toffoli) gate~\cite{bib-rtof} has two control bits and o
 % Please add the following required packages to your document preamble:
 % \usepackage[table,xcdraw]{xcolor}
 % If you use beamer only pass "xcolor=table" option, i.e. \documentclass[xcolor=table]{beamer}
+% \Qcircuit @C=1.0em @R=0.2em @!R {
+\begin{figure}
+\end{figure}
 
 \begin{table*}[tbp]
   \begin{center}
@@ -343,6 +347,20 @@ The method first replaces each Toffoli gate according to Alg\ref{alg-toff}. To c
 \begin{example}
   We transform the circuit in Fig.~\ref{sample} using the method provided. Table\ref{table-sample} describes outlines the step by step process. We then search the circuit for the phase function and not find it in there. Therefore we generate a phase element, denoted by the subcircuit to left in Fig.\ref{sample-s}. We can see that the T-gate cost before is 42 and the resulting one after 40, so it results in a net loss of 2 T gates. 
 \end{example}
+\begin{figure*}[hbt]
+  \begin{center}
+  \begin{minipage}[c]{0.8\linewidth}
+    \centering
+    \makebox[0.8\linewidth][c] {
+    \includegraphics[natwidth=1141,natheight=229,width=10cm]{img/sample_new.png}
+    }
+    \caption{Circuit after erasing relative phase errors on new Method}
+    \label{sample-new}
+  \end{minipage}
+
+  \end{center}
+   %\vspace*{-0.5cm}
+\end{figure*}
 
 \begin{table*}[htbp]
   \center
@@ -377,7 +395,7 @@ The method first replaces each Toffoli gate according to Alg\ref{alg-toff}. To c
 \section{Improved Method}
 The Improved Method replaces all Toffoli gates with $RTOF_S$ and $RTOF_S^{\dagger}$ instead of RTOF and $RTOF^{\dagger}$ respectively. We can immediately see the advantage of the $RTOF_S$ gate here as it means the phase function is only added on the $\ket{101}$ state and subsequent Quantum Boolean Circuit would only need to act on the $\pi$ phase. This also means fewer ancilla bits on which to effect the phase (although since we only focus on T-count, our cost calculation does not take this into account).
 \begin{example}
-  We again transform the circuit in Fig.~\ref{sample} but using the Improved method. It is easy to calculate that the resulting logic this time is $\bar{x_0} \cdot x_1 \cdot \bar{x_2} + \bar{x_0} \cdot x_1 \cdot x_2 + x_0 \cdot x_1 \cdot x_2$. This results in the circuit in FigDCTODO, which we can see is simpler than Fig\ref{sample-s}
+  We again transform the circuit in Fig.~\ref{sample} but using the Improved method. It is easy to calculate that the resulting logic this time is $\bar{x_0} \cdot x_1 \cdot \bar{x_2} + \bar{x_0} \cdot x_1 \cdot x_2 + x_0 \cdot x_1 \cdot x_2$. This results in the circuit in Fig\ref{sample-new}, which we can see is simpler than Fig\ref{sample-s}
 \end{example}
 
 % instead of replacing Toffoli gates with RTOF and $RTOF^{\dagger}$, we instead replace them with RTOF$_S$ and RTOF$_S^{\dagger}$ respectively. This means that each RTOF gate only adds a relative phase in the $|101\rangle$ case. It also means that the only phase added to the output states are multiples of $\frac{ \pi}{2}$. This greatly simplifies the logic needed to erase the relative phase. Applying this methodology to the above example results in the following simplification
