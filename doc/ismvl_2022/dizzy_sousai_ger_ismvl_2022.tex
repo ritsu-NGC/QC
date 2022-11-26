@@ -71,7 +71,7 @@ quantum toffoli
 
  \begin{figure}[htbp]
    \begin{center}
-    \includegraphics[natwidth=641,natheight=340,width=0.48\linewidth]{img/rtofs.png}
+    \includegraphics[natwidth=641,natheight=340,width=0.48\linewidth]{img/rtofs.pdf}
      \caption{The $RTOF_S$ gate}
     \label{rtofs-f}
   \end{center}
@@ -328,8 +328,9 @@ three phase functions,$F_{\frac{\pi}{2}}, F_\pi, F_{\frac{3\pi}{2}}$ can be show
       \State \texttt{phase[0]} $\gets$ \texttt{AllTrue}
       \State \texttt{phase[ $\pi$ ]} $\gets$ \texttt{AllFalse}
       \For{\texttt{each gate in QC}}
-      
+       \State \texttt{addphase[$\frac{\pi}{2}$]}$\gets RTOF_{c0}\ \text{\&}\ RTOF_{c1}\ \text{\&}\ \text{!}RTOF_{t}$ 
         \State \texttt{addphase[$\pi$]}$\gets RTOF_{c0}\ \text{\&}\ \text{!}RTOF_{c1}\ \text{\&}\ RTOF_{t}$ 
+        \State \texttt{addphase[$\frac{3\pi}{2}$]}$\gets RTOF_{c0}\ \text{\&}\ RTOF_{c1}\ \text{\&}\ RTOF_{t}$ 
         \If{\texttt{gate is RTOF}}
           \For{\texttt{i in [ 0, $\pi/2$, $\pi$, $3\pi/2$ ]}}
             \For{\texttt{j in [ 0 , $\pi/2$, $\pi$, $3\pi/2$]}}
@@ -341,7 +342,7 @@ three phase functions,$F_{\frac{\pi}{2}}, F_\pi, F_{\frac{3\pi}{2}}$ can be show
         \EndIf
       \EndFor
     \EndProcedure
-  \end{algorithmic}[1]
+  \end{algorithmic}
 \end{algorithm}
 The method first replaces each Toffoli gate according to Alg\ref{alg-toff}. To calculate the phase function, Alg\ref{alg-phase} is used. Then the QC is searched if it contains this function anywhere using Alg\ref{alg-search}. Otherwise, a Quantum Boolean Circuit is constructed to act on an ancilla Qubit, and two S gates are placed there to counteract the phase (note: this circuit is constructed to reverse the inputs as well, as depicted in figure\ref{sample-s})
 \begin{example}
@@ -352,7 +353,7 @@ The method first replaces each Toffoli gate according to Alg\ref{alg-toff}. To c
   \begin{minipage}[c]{0.8\linewidth}
     \centering
     \makebox[0.8\linewidth][c] {
-    \includegraphics[natwidth=1141,natheight=229,width=10cm]{img/sample_new.png}
+    \includegraphics[natwidth=1141,natheight=229,width=10cm]{img/sample_new.pdf}
     }
     \caption{Circuit after erasing relative phase errors on new Method}
     \label{sample-new}
