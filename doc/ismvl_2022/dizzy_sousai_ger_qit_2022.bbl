@@ -1,0 +1,29 @@
+\begin{thebibliography}{1}
+
+\bibitem{bib-sousai}
+Shohei Kuroda and Shigeru Yamashita.
+\newblock Optimization of quantum boolean circuits by relative-phase toffoli
+  gates.
+\newblock {\em RC}, 14(2), 2022.
+
+\bibitem{bib-rtof}
+Dmitri Maslov.
+\newblock Advantages of using relative-phase toffoli gates with an application
+  to multiple control toffoli optimization.
+\newblock {\em Physical Review A}, 93(1):022311, 2016.
+
+\bibitem{bib-revlib}
+R.~Wille, D.~Gro{\ss}e, L.~Teuber, G.~W. Dueck, and R.~Drechsler.
+\newblock {RevLib}: An online resource for reversible functions and reversible
+  circuits.
+\newblock In {\em {Int'l Symp. on Multi-Valued Logic}}, pages 220--225, 2008.
+\newblock {RevLib} is available at http://www.revlib.org.
+
+\bibitem{bib-circuit}
+Shigeru YAMASHITA, Shin-ichi MINATO, and D.~Michael MILLER.
+\newblock Ddmf: An efficient decision diagram structure for design verification
+  of quantum circuits under a practical restriction.
+\newblock {\em IEICE Transactions on Fundamentals of Electronics,
+  Communications and Computer Sciences}, E91-A(2):3793--3802, dec 2008.
+
+\end{thebibliography}

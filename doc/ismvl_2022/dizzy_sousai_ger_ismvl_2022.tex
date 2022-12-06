@@ -366,28 +366,16 @@ The method first replaces each Toffoli gate according to Alg\ref{alg-toff}. To c
 \begin{table*}[htbp]
   \center
    \caption{Experimental Results}
-   \begin{tabular}{c|c|c|c|c|c|}
-     {Circuit} & {All Toffoli} & {Conventional} & {Proposed} & Decreased \\ \hline
-     9symml\_195   & 5236         & 3160                 & 2992             & -168\\ \hline
-     adr4\_197     & 1344         & 888                  & 3312             & 2424\\ \hline
-     alu2\_199     & 5488         & 3388                 & 6928             & 3540\\ \hline
-     alu3\_200     & 3535         & 2197                 & 3628             & 1431\\ \hline
-     apla\_203     & 4599         & 2805                 & 2700             & -105\\ \hline
-     clip\_206     & 7273         & 4453                 & 5124             & 671 \\ \hline
-     cm85a\_209    & 3479         & 2129                 & 2076             & -53\\ \hline
-     dc2\_222      & 3143         & 1955                 & 1940             & -15\\ \hline
-     decod\_217    & 3276         & 2100                 & 1872             & -228\\ \hline
-     dk17\_224     & 2093         & 1283                 & 1308             & 25\\ \hline
-     life\_238     & 4746         & 2892                 & 2816             & -76\\ \hline
-     misex1\_241   & 1862         & 1190                 & 1192             & 2\\ \hline
-     mlp4\_245     & 5831         & 3617                 & 7044             & 3427\\ \hline
-     rd73\_252     & 1729         & 1153                 & 2772             & 1619\\ \hline
-     sao2\_257     & 2051         & 1235                 & 1172             & -63 \\ \hline
-     sqn\_258      & 2709         & 1683                 & 2260             & 577 \\ \hline
-     sym10\_262    & 6587         & 3971                 & 3764             & -207\\ \hline
-     sym9\_148     & 9114         & 5838                 & 14488            & 8650\\ \hline
-     sym9\_193     & 5236         & 3160                 & 2992             & -168\\ \hline
-     z4\_268       & 1197         & 777                  & 1780             & 1003 
+   \begin{tabular}{|c|c|c|c|c|c|}
+     \hline
+     Circuit\_Name & All\_Toffoli & Conventional\_Method & Proposed\_Method & Decreased & Time \\ \hline
+     0410184\_169  & 77           & 44                   & 44               & 0         & 25   \\\hline
+     add16\_174    & 224          & 224                  & 128              & -96       & 31   \\\hline
+     add32\_183    & 448          & 448                  & 256              & -192      & 38   \\\hline
+     add64\_184    & 896          & 896                  & 512              & -384      & 71   \\\hline
+     add8\_172     & 112          & 112                  & 64               & -48       & 23   \\\hline
+     c2\_181       & 441          & 252                  & 252              & 0         & 43   \\\hline
+     ham7\_106     & 42           & 42                   & 160              & 118       & 82  \hline
    \end{tabular}
    \center
    \label{table-results}

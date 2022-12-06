@@ -1,0 +1,28 @@
+\section{Introduction}
+  Boolean functions are often an essential component of quantum algorithms, such as oracles and cost functions, and these are often calculated using the model of a {\it quantum Boolean circuit}~\cite{bib-circuit}. which necessitates the Toffoli gate as a primitive. Implementations of the circuit in the Clifford-T ~\cite{bib-gates} basis use T gates to facilitate the multi-qubit entanglement that the logic requires. However, in a fault-tolerant implementation of quantum computation, T-gates incur a much higher cost to implement than so-called transversal gates like the S and CNOT ~\cite{bib-mike-and-ike}. Therefore it is desirable to reduce this “T-depth” as much as possible. 
+
+{\it Relative-phase Toffoli gates (RTOF)}\cite{bib-rtof} have been proposed as an alternative implementation of the Toffoli gate that reduces the T-gate count by 3, while introducing a relative phase among its output states. While the relative phase would be no issue if the states were measured right after execution, oftentimes Boolean logic in quantum computing is used as a subroutine (e.g. oracles or cost functions), and therefore a relative phase could completely change the quantum state that subsequent functionality will act on.
+ \begin{figure}[htbp]
+   \begin{center}
+    \includegraphics[width=5cm]{img/toffoli-f.eps}
+     \caption{Functional representations for the output of a Toffoli gate.}
+    \label{toffoli-f}
+  \end{center}
+  \vspace*{-1cm}
+   \end{figure}
+
+ \begin{figure}[htbp]
+   \begin{center}
+    \includegraphics[natwidth=641,natheight=340,width=0.48\linewidth]{img/rtofs.pdf}
+     \caption{The $RTOF_S$ gate}
+    \label{rtofs-f}
+  \end{center}
+  \vspace*{-1cm}
+   \end{figure}
+
+Previous work on the topic observed that the particular form of the RTOF in \cite{bib-sousai} that we will be operating on had relative phases in multiples of $\frac{\pi}{2}$. Therefore, it is possible to use transversal S gates, which have negligent fault-tolerant implementation cost relative to T gates, to return the operated state to its non-relative phase version. This work expands on that by using a novel variation of the RTOF which incorporates S and $S^{\dagger}$ gates to simplify the resulting logic to return the phase. 
+
+%%% Local Variables:
+%%% mode: japanese-latex
+%%% TeX-master: "main"
+%%% End:
