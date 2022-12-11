@@ -1,10 +1,33 @@
- \section{Experimental Results}
+\begin{table*}[tbp]
+  \center
+   \caption{Experimental Results}
+   \begin{tabular}{|c|c|c|c|c|c|}
+     \hline \\
+     {Circuit\_Name} & {All\_Toffoli} & {Conventional\_Method} & {Proposed\_Method} & {Decreased} & {Time} \\ \hline
+     0410184\_169  & 77           & 44                   & 44               & 0         & 25   \\\hline
+     add16\_174    & 224          & 224                  & 128              & -96       & 31   \\\hline
+     add32\_183    & 448          & 448                  & 256              & -192      & 38   \\\hline
+     add64\_184    & 896          & 896                  & 512              & -384      & 71   \\\hline
+     add8\_172     & 112          & 112                  & 64               & -48       & 23   \\\hline
+     c2\_181       & 441          & 252                  & 252              & 0         & 43   \\\hline
+     ham7\_106     & 42           & 42                   & 160              & 118       & 82  \\\hline
+   \end{tabular}
+   \center
+   \label{table-results}
+ \end{table*}
 
+ \section{Experimental Results}
+\label{Sec:exp}
  \subsection{Methodology}
- Our algorithm was implemented using Qiskit\cite{bib-qiskit} and python. Calculations for the output logic as well as the phase functions were done by operating on BDD representations of Boolean functions in the quantum circuit using the CUDD interface in the TuLiP DD tool\cite{bib-tulip-dd}. The Qiskit classicalfunction functionality was used to generate the relative-phase correction Boolean logic circuits from the calculated BDDs by converting the latter into the appropriate Boolean function in Python. A selection of circuits from RevLib\cite{bib-revlib} were then read from REAL format into Qiskit QuantumCircuit format. The RevLib Circuits, however, are not set up to reverse the input qubits as required by Quantum Computation, and so they are modified from their normal forms by adding any gates that only act on input qubits in the reverse order that they appear in the circuit. The resulting circuit is then put through an implementation of the existing algorithm as well as the proposed algorithm. For simplicity, this work only uses benchmark circuits using only the Clifford+T basis (i.e. no MPMCT etc.). The T gate cost of the resulting circuits are then compared with each other and their canonical forms. The numbers are depicted in Table\ref{table-results}
+ Our algorithm was implemented using Qiskit\cite{bib-qiskit} and python. Calculations for the output logic as well as the phase functions were done by operating on BDD representations of Boolean functions in the quantum circuit using the CUDD interface in the TuLiP DD tool\cite{bib-tulip-dd}. The Qiskit classicalfunction functionality was used to generate the relative-phase correction Boolean logic circuits from the calculated BDDs by converting the latter into the appropriate Boolean function in Python. A selection of circuits from RevLib\cite{bib-revlib} were then read from REAL format into Qiskit QuantumCircuit format. The RevLib Circuits, however, are not set up to reverse the input qubits as required by Quantum Computation, and so they are modified from their normal forms by adding any gates that only act on input qubits in the reverse order that they appear in the circuit. The resulting circuit is then put through an implementation of the existing algorithm as well as the proposed algorithm. For simplicity, this work only uses benchmark circuits using only NOT,CNOT, and Toffoli gates\footnote{descriptions of the NCT (NOT, CNOT, Toffoli) circuits used in this work can be found in http://www.revlib.org/realizations.php?lib=4} (i.e. no MPMCT etc.). The T gate cost of the resulting circuits are then compared with each other and their canonical forms. 
+
+ We compared four different sets of Numbers: All Toffoli, which describe the base T gate cost of the Clifford+T Toffoli implementation; Conventional, which describes a naive implementation where only the Toffoli gates that act on input qubits are replaced by $RTOF_S$ in the circuit (i.e., only the ones that can be canceled out by a balancing RTOF$^{\dagger}$). Existing, which describes the numbers from using the method in \cite{bib-sousai}; and Proposed, which describes the methodology in this paper using the $RTOF_S$ . The numbers are depicted in Table\ref{table-results}; One will notice that Table\ref{table-results} excludes the ``Existing'' case. The reason for this is explained in ~\ref{sec:exp_an}
 
  \subsection{Analysis}
- As we can see, while the new method provides some advantage in T-count over the previous method, there still remain cases where the older method prevails. Further research is needed into which cases these are, how we can detect them, and if there are ways to mitigate the new method's inefficiencies when faced with these problems. 
+ \label{sec:exp_an}
+ While running the ``Existing'' test cases, it was seen that even for modest circuits like an 8 bit full adder, Qiskit's classicalfunction compiler (more specifically, its underlying tweedledum quantum logic generation library) bumps up against the 4 hour timeout of our batch runs\footnote{on a Linux Mint 21 instance on Oracle VirtualBox with 8 GB allocated memory, running on a Windows 11 host machine with AMD Ryzen 7 5825U with 16GB memory}. This should be a big knock against the previous method. The proposed method by contrast is far more tractable and has negligible execution time even for the more substantial 64 bit full adder given. As we were not able to obtain numbers reliably for this method, we exclude it from comparison, but include our notes here as a reference for implementation of the Existing method. However, given the complexity of generating phase circuits for the Existing method, it can be surmised that the Proposed method will have superior numbers.
+
+ As we can see, while the new method provides advantage in T-count over the Conventional method, there still remain cases where the older method prevails. The pattern that can be observed is that the adders (add* in the table), which calculate their Boolean functions onto ancilla, see much more favorable results. This is most likely because they are able to utilize the method's way of pairing $RTOF$ and $RTOF^{\dagger}$ on the input qubits to reverse the phase, minimizing the logic needed in a quantum phase circuit to correct the relative phase on the output. In contrast, something like the Hamming code (ham7\_106), which use minimal ancilla if any at all, thus resulting in relatively more complex logic to correct the phase. 
 
 %%% Local Variables:
 %%% mode: japanese-latex
