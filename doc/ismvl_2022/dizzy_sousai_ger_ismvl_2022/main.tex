@@ -1,0 +1,69 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+% The preceding line is only needed to identify funding in the first footnote. If that is unneeded, please comment it out.
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+% \usepackage{algorithmic}
+\usepackage[dvipdfmx]{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage[T1]{fontenc}
+\usepackage{mdframed}
+\usepackage{algorithm, algpseudocode} % texlive-science
+\usepackage[braket, qm]{qcircuit}
+
+\newtheorem{definition}{Definition}
+\newtheorem{example}{Example}
+%DCDEBUG \algnewcommand\algorithmicforeach{\textbf{for each}}
+%DCDEBUG \algdef{S}[FOR]{ForEach}[1]{\algorithmicforeach\ #1\ \algorithmicdo}
+%DCDEBUG \renewcommand{\algorithmicrequire}{\textbf{Input:}}
+\algrenewcommand\algorithmicindent{0.5em}%
+%\renewcommand{\algorithmicensure}{\textbf{Output:}}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+\begin{document}
+
+\title{Using S Gates and Relative Phase Toffoli Gates to Improve T-Count in Quantum Boolean Circuits
+}
+
+\author{\IEEEauthorblockN{1\textsuperscript{st} David Clarino}
+\IEEEauthorblockA{\textit{Graduate School of Information Science and Engineering} \\
+\textit{Ritsumeikan University}\\
+Kusatsu, Japan \\
+dizzy@ngc.is.ritsumei.ac.jp}
+\and
+\IEEEauthorblockN{2\textsuperscript{nd} Shohei Kuroda}
+\IEEEauthorblockA{\textit{Graduate School of Information Science and Engineering} \\
+\textit{Ritsumeikan University}\\
+Kusatsu, Japan \\
+sousai@ngc.is.ritsumei.ac.jp}
+\and
+\IEEEauthorblockN{3\textsuperscript{rd} Shigeru Yamashita}
+\IEEEauthorblockA{\textit{Graduate School of Information Science and Engineering} \\
+\textit{Ritsumeikan University}\\
+Kusatsu, Japan\\
+ger@ngc.is.ritsumei.ac.jp}
+}
+
+\maketitle
+
+\begin{abstract}
+\input{abst.txt}
+\end{abstract}
+
+\begin{IEEEkeywords}
+relative-phase Toffoli gates (RTOF), an S gate, circuit optimization
+\end{IEEEkeywords}
+
+
+\input{Intro.tex}
+\input{Pre.tex}
+\input{Pro.tex}
+\input{Exp.tex}
+\input{Concl.tex} 
+
+\bibliographystyle{plain}
+\bibliography{ref}
+\vspace{12pt}
+\end{document}

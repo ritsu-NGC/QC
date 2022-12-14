@@ -7,11 +7,12 @@
 \usepackage{graphicx}
 \usepackage{textcomp}
 \usepackage{xcolor}
-\usepackage{braket}
 \usepackage{colortbl}
 \usepackage[T1]{fontenc}
 \usepackage{mdframed}
 \usepackage{algorithm, algpseudocode} % texlive-science
+\usepackage[braket, qm]{qcircuit}
+
 \newtheorem{definition}{Definition}
 \newtheorem{example}{Example}
 %DCDEBUG \algnewcommand\algorithmicforeach{\textbf{for each}}
@@ -41,7 +42,8 @@ sousai@ngc.is.ritsumei.ac.jp}
 \IEEEauthorblockN{3\textsuperscript{rd} Shigeru Yamashita}
 \IEEEauthorblockA{\textit{Graduate School of Information Science and Engineering} \\
 \textit{Ritsumeikan University}\\
-Kusatsu, Japan \\
+Kusatsu
+, Japan \\"
 ger@ngc.is.ritsumei.ac.jp}
 }
 
@@ -69,7 +71,7 @@ quantum toffoli
 
  \begin{figure}[htbp]
    \begin{center}
-    \includegraphics[natwidth=641,natheight=340,width=0.48\linewidth]{img/rtofs.png}
+    \includegraphics[natwidth=641,natheight=340,width=0.48\linewidth]{img/rtofs.pdf}
      \caption{The $RTOF_S$ gate}
     \label{rtofs-f}
   \end{center}
@@ -209,6 +211,9 @@ An RTOF (Relative-Phase Toffoli) gate~\cite{bib-rtof} has two control bits and o
 % Please add the following required packages to your document preamble:
 % \usepackage[table,xcdraw]{xcolor}
 % If you use beamer only pass "xcolor=table" option, i.e. \documentclass[xcolor=table]{beamer}
+% \Qcircuit @C=1.0em @R=0.2em @!R {
+\begin{figure}
+\end{figure}
 
 \begin{table*}[tbp]
   \begin{center}
@@ -285,6 +290,7 @@ three phase functions,$F_{\frac{\pi}{2}}, F_\pi, F_{\frac{3\pi}{2}}$ can be show
 
 \begin{algorithm}[hbt]
   \label{alg-toff}
+  \caption{Replace RTOFs}
   \begin{algorithmic}
     \Procedure \text{rtofReplace}
       \For{\texttt{each gate in QC}}
@@ -297,8 +303,10 @@ three phase functions,$F_{\frac{\pi}{2}}, F_\pi, F_{\frac{3\pi}{2}}$ can be show
     \EndProcedure
   \end{algorithmic}
 \end{algorithm}
+
 \begin{algorithm}[hbt]
   \label{alg-search}
+  \caption{Search QC for Logic Function}
   \begin{algorithmic}
     \Procedure \text{searchQC}
       \For{\texttt{each gate in QC}}
@@ -314,13 +322,15 @@ three phase functions,$F_{\frac{\pi}{2}}, F_\pi, F_{\frac{3\pi}{2}}$ can be show
 
 \begin{algorithm}[hbt]
   \label{alg-phase}
+  \caption{Calculate Phase}
   \begin{algorithmic}
     \Procedure \text{calcPhase}
       \State \texttt{phase[0]} $\gets$ \texttt{AllTrue}
       \State \texttt{phase[ $\pi$ ]} $\gets$ \texttt{AllFalse}
       \For{\texttt{each gate in QC}}
-      
+       \State \texttt{addphase[$\frac{\pi}{2}$]}$\gets RTOF_{c0}\ \text{\&}\ RTOF_{c1}\ \text{\&}\ \text{!}RTOF_{t}$ 
         \State \texttt{addphase[$\pi$]}$\gets RTOF_{c0}\ \text{\&}\ \text{!}RTOF_{c1}\ \text{\&}\ RTOF_{t}$ 
+        \State \texttt{addphase[$\frac{3\pi}{2}$]}$\gets RTOF_{c0}\ \text{\&}\ RTOF_{c1}\ \text{\&}\ RTOF_{t}$ 
         \If{\texttt{gate is RTOF}}
           \For{\texttt{i in [ 0, $\pi/2$, $\pi$, $3\pi/2$ ]}}
             \For{\texttt{j in [ 0 , $\pi/2$, $\pi$, $3\pi/2$]}}
@@ -332,18 +342,49 @@ three phase functions,$F_{\frac{\pi}{2}}, F_\pi, F_{\frac{3\pi}{2}}$ can be show
         \EndIf
       \EndFor
     \EndProcedure
-  \end{algorithmic}[1]
+  \end{algorithmic}
 \end{algorithm}
 The method first replaces each Toffoli gate according to Alg\ref{alg-toff}. To calculate the phase function, Alg\ref{alg-phase} is used. Then the QC is searched if it contains this function anywhere using Alg\ref{alg-search}. Otherwise, a Quantum Boolean Circuit is constructed to act on an ancilla Qubit, and two S gates are placed there to counteract the phase (note: this circuit is constructed to reverse the inputs as well, as depicted in figure\ref{sample-s})
 \begin{example}
-  We transform the circuit in Fig.~\ref{sample} using the method provided. Table\ref{table-sample} describes outlines the step by step process. We then search the circuit for the phase function and not find it in there. Therefore we generate a phase element, denoted by the subcircuit to left in Fig.\ref{sample-s}. We can see that the T-gate cost before is DCDEBUG and the resulting one after is DCDEBUG
+  We transform the circuit in Fig.~\ref{sample} using the method provided. Table\ref{table-sample} describes outlines the step by step process. We then search the circuit for the phase function and not find it in there. Therefore we generate a phase element, denoted by the subcircuit to left in Fig.\ref{sample-s}. We can see that the T-gate cost before is 42 and the resulting one after 40, so it results in a net loss of 2 T gates. 
 \end{example}
+\begin{figure*}[hbt]
+  \begin{center}
+  \begin{minipage}[c]{0.8\linewidth}
+    \centering
+    \makebox[0.8\linewidth][c] {
+    \includegraphics[natwidth=1141,natheight=229,width=10cm]{img/sample_new.pdf}
+    }
+    \caption{Circuit after erasing relative phase errors on new Method}
+    \label{sample-new}
+  \end{minipage}
 
+  \end{center}
+   %\vspace*{-0.5cm}
+\end{figure*}
+
+\begin{table*}[htbp]
+  \center
+   \caption{Experimental Results}
+   \begin{tabular}{|c|c|c|c|c|c|}
+     \hline
+     Circuit\_Name & All\_Toffoli & Conventional\_Method & Proposed\_Method & Decreased & Time \\ \hline
+     0410184\_169  & 77           & 44                   & 44               & 0         & 25   \\\hline
+     add16\_174    & 224          & 224                  & 128              & -96       & 31   \\\hline
+     add32\_183    & 448          & 448                  & 256              & -192      & 38   \\\hline
+     add64\_184    & 896          & 896                  & 512              & -384      & 71   \\\hline
+     add8\_172     & 112          & 112                  & 64               & -48       & 23   \\\hline
+     c2\_181       & 441          & 252                  & 252              & 0         & 43   \\\hline
+     ham7\_106     & 42           & 42                   & 160              & 118       & 82  \hline
+   \end{tabular}
+   \center
+   \label{table-results}
+ \end{table*}
 
 \section{Improved Method}
 The Improved Method replaces all Toffoli gates with $RTOF_S$ and $RTOF_S^{\dagger}$ instead of RTOF and $RTOF^{\dagger}$ respectively. We can immediately see the advantage of the $RTOF_S$ gate here as it means the phase function is only added on the $\ket{101}$ state and subsequent Quantum Boolean Circuit would only need to act on the $\pi$ phase. This also means fewer ancilla bits on which to effect the phase (although since we only focus on T-count, our cost calculation does not take this into account).
 \begin{example}
-  We again transform the circuit in Fig.~\ref{sample} but using the Improved method. It is easy to calculate that the resulting logic this time is $\bar{x_0} \cdot x_1 \cdot \bar{x_2} + \bar{x_0} \cdot x_1 \cdot x_2 + x_0 \cdot x_1 \cdot x_2$. This results in the circuit in FigDCTODO, which we can see is simpler than Fig\ref{sample-s}
+  We again transform the circuit in Fig.~\ref{sample} but using the Improved method. It is easy to calculate that the resulting logic this time is $\bar{x_0} \cdot x_1 \cdot \bar{x_2} + \bar{x_0} \cdot x_1 \cdot x_2 + x_0 \cdot x_1 \cdot x_2$. This results in the circuit in Fig\ref{sample-new}, which we can see is simpler than Fig\ref{sample-s}
 \end{example}
 
 % instead of replacing Toffoli gates with RTOF and $RTOF^{\dagger}$, we instead replace them with RTOF$_S$ and RTOF$_S^{\dagger}$ respectively. This means that each RTOF gate only adds a relative phase in the $|101\rangle$ case. It also means that the only phase added to the output states are multiples of $\frac{ \pi}{2}$. This greatly simplifies the logic needed to erase the relative phase. Applying this methodology to the above example results in the following simplification
@@ -353,40 +394,11 @@ The Improved Method replaces all Toffoli gates with $RTOF_S$ and $RTOF_S^{\dagge
  \subsection{Methodology}
  A selection of circuits from RevLib\cite{bib-revlib} were put through the existing algorithm as well as the proposed algorithm. The T gate cost of the resulting circuits are then compared with each other and their canonical forms. The numbers are depicted in Table\ref{table-results}
 
- \subsection{Results}
- \begin{table}[hbt]
-   \caption{Experimental Results}
-   \begin{tabular}{c|c|c|c|c|c|}
-     {Circuit} & {All Toffoli} & {Conventional} & {Proposed} & Decreased \\ \hline
-     9symml\_195   & 5236         & 3160                 & 2992             & -168\\ \hline
-     adr4\_197     & 1344         & 888                  & 3312             & 2424\\ \hline
-     alu2\_199     & 5488         & 3388                 & 6928             & 3540\\ \hline
-     alu3\_200     & 3535         & 2197                 & 3628             & 1431\\ \hline
-     apla\_203     & 4599         & 2805                 & 2700             & -105\\ \hline
-     clip\_206     & 7273         & 4453                 & 5124             & 671 \\ \hline
-     cm85a\_209    & 3479         & 2129                 & 2076             & -53\\ \hline
-     dc2\_222      & 3143         & 1955                 & 1940             & -15\\ \hline
-     decod\_217    & 3276         & 2100                 & 1872             & -228\\ \hline
-     dk17\_224     & 2093         & 1283                 & 1308             & 25\\ \hline
-     life\_238     & 4746         & 2892                 & 2816             & -76\\ \hline
-     misex1\_241   & 1862         & 1190                 & 1192             & 2\\ \hline
-     mlp4\_245     & 5831         & 3617                 & 7044             & 3427\\ \hline
-     rd73\_252     & 1729         & 1153                 & 2772             & 1619\\ \hline
-     sao2\_257     & 2051         & 1235                 & 1172             & -63 \\ \hline
-     sqn\_258      & 2709         & 1683                 & 2260             & 577 \\ \hline
-     sym10\_262    & 6587         & 3971                 & 3764             & -207\\ \hline
-     sym9\_148     & 9114         & 5838                 & 14488            & 8650\\ \hline
-     sym9\_193     & 5236         & 3160                 & 2992             & -168\\ \hline
-     z4\_268       & 1197         & 777                  & 1780             & 1003 
-   \end{tabular}
-   \label{table-results}
- \end{table}
-
  \subsection{Analysis}
- As we can see, while the new method provides some advantage in T-count depth over the previous method, there still remain cases where the older method prevails. Further research is needed into this matter
+ As we can see, while the new method provides some advantage in T-count over the previous method, there still remain cases where the older method prevails. Further research is needed into this matter
  
 \section{Conclusion}
-\vspace*{-0.3cm}
+
 This paper proposed the use of the $RTOF_S$ gate as a way of reducing the generated logic by reducing the relative phase to one state. According to experimental results, while there is some improvement over the research described in \cite{bib-sousai}, there remains many cases where the previous method outperforms it. There is need for further research.
 
 \bibliographystyle{plain}

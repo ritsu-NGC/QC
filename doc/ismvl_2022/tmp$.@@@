@@ -1,0 +1,8 @@
+-q
+-dNOPAUSE
+-sDEVICE=pbmraw
+-sOUTPUTFILE=toffoli-f.pbm
+-r600
+-g1181x457
+tmp$.ps
+quit.ps

@@ -1,0 +1,12 @@
+ \section{Experimental Results}
+
+ \subsection{Methodology}
+ Our algorithm was implemented using Qiskit\cite{bib-qiskit} and python. Calculations for the output logic as well as the phase functions were done by operating on BDD representations of Boolean functions in the quantum circuit using the CUDD interface in the TuLiP DD tool\cite{bib-tulip-dd}. The Qiskit classicalfunction functionality was used to generate the relative-phase correction Boolean logic circuits from the calculated BDDs by converting the latter into the appropriate Boolean function in Python. A selection of circuits from RevLib\cite{bib-revlib} were then read from REAL format into Qiskit QuantumCircuit format. The RevLib Circuits, however, are not set up to reverse the input qubits as required by Quantum Computation, and so they are modified from their normal forms by adding any gates that only act on input qubits in the reverse order that they appear in the circuit. The resulting circuit is then put through an implementation of the existing algorithm as well as the proposed algorithm. For simplicity, this work only uses benchmark circuits using only the Clifford+T basis (i.e. no MPMCT etc.). The T gate cost of the resulting circuits are then compared with each other and their canonical forms. The numbers are depicted in Table\ref{table-results}
+
+ \subsection{Analysis}
+ As we can see, while the new method provides some advantage in T-count over the previous method, there still remain cases where the older method prevails. Further research is needed into which cases these are, how we can detect them, and if there are ways to mitigate the new method's inefficiencies when faced with these problems. 
+
+%%% Local Variables:
+%%% mode: japanese-latex
+%%% TeX-master: "main"
+%%% End:
