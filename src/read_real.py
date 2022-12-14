@@ -7,6 +7,8 @@ def readRealFile(filename):
     keep_reading = 1
     count = 0
     qc_args = { "state" : "header" }
+    qc_args["constants"] = []
+    qc_args["garbage"] = []
     while keep_reading:
         count += 1
         # Get next line from file
@@ -16,6 +18,12 @@ def readRealFile(filename):
         if not line:
             keep_reading = 0
             break
+        elif len(line.split()) == 0:
+            break
+        # elif line.split()[0] == '.inputs':
+        #     qc_args["inputs"] = line.split()[1]
+        # elif line.split()[0] == '.outputs':
+        #     qc_args["outputs"] = line.split()[1]
         elif line.split()[0] == '.constants':
             qc_args["constants"] = line.split()[1]
         elif line.split()[0] == '.garbage':
@@ -70,6 +78,8 @@ def readBodyLine(line,qc_args):
         if not "gates" in qc_args :
             qc_args["gates"] = []
         if(num_vars == 1):
+            qc_args["gates"].append({"type":"NOT", "i_vars_int":i_vars_int, "o_vars_int":o_vars_int})
+        elif(num_vars == 1):
             qc_args["gates"].append({"type":"CNOT", "i_vars_int":i_vars_int, "o_vars_int":o_vars_int})
         else:
             qc_args["gates"].append({"type":"MCT", "i_vars_int":i_vars_int, "o_vars_int":o_vars_int})

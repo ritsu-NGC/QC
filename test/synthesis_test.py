@@ -4,6 +4,8 @@ import sys
 from dd.autoref import BDD
 from dd import cudd
 import graphviz
+import qiskit.quantum_info as qi #DCDEBUG
+import numpy
 
 import pytest
 # from mqt.qcec import Configuration, Strategy, verify,Equivalence
@@ -11,7 +13,7 @@ from mqt.qcec import Configuration, verify
 
 
 from qiskit import *
-from qiskit.circuit import classical_function, Int1
+#from qiskit.circuit.classicalfunction import classical_function, Int1
 
 
 
@@ -19,7 +21,7 @@ sys.path.append(os.path.join('../src'))
 print(sys.path)
 
 from circuit_to_logic  import convert_rtof
-from circuit_synthesis import synthesize,calculate, get_output, get_constants
+from circuit_synthesis import synthesize,calculate, get_output, get_constants,gen_rev_qc
 from read_real         import readRealFile
 from gen_qc            import build_qc
 from circuit_to_logic  import retrieve_gates
@@ -100,6 +102,16 @@ class SynthesisTests(object):
         assert exp_phase_func[2] == act_func[1][2]
         assert exp_phase_func[3] == act_func[1][3]
 
+    def test_rev_ccx(self):
+        x  = QuantumRegister(3,'x')
+        qc = QuantumCircuit(x)
+        
+        qc.cx(x[0],x[1])
+        qc.cx(x[1],x[2])
+        act_qc = gen_rev_qc(qc,["x1"])
+        print("DCDEBUG")
+        print(act_qc.draw())
+        raise Error
 
     def test_calc_mcx_decompose(self):
         bdd = cudd.BDD()
@@ -240,6 +252,42 @@ class SynthesisTests(object):
         assert exp_phase_func[2] == act_func[1][2]
         assert exp_phase_func[3] == act_func[1][3]
 
+    def test_standard_paper_example(self):
+        bdd = cudd.BDD()
+        bdd.declare('x0','x1','x2','f0','scratch0','scratch1')
+
+        qr = QuantumRegister(3,'x')
+        fr = QuantumRegister(1,'f')
+
+        qc = QuantumCircuit(qr,fr)
+
+        qc = paper_example_qc(qc,qr,fr)
+
+        exp_logic_func = [bdd.add_expr('x0'),
+                          bdd.add_expr('x1'),
+                          bdd.add_expr('x2'),
+                          bdd.add_expr('~x0 & ~x1 & x2 | ~x0 & x1 & ~x2 | x0 & ~x1 & ~x2 | x0 & x1 & x2')]
+
+        exp_phase_func = [bdd.add_expr('~((x0 & ~x1 & ~x2) | (~x0 & x1 & ~x2) | (~x0 & ~x1 & x2) | (x0 & x1 & x2))'),
+                          bdd.add_expr('~x0 & ~x1 & x2'),
+                          bdd.add_expr('False'),
+                          bdd.add_expr('(~x0 & x1 & ~x2) | (x0 & ~x1 & ~x2) | (x0 & x1 & x2)')]
+
+
+        outputs = get_output(qc, '111-')
+        constants = get_constants(qc, '---0')
+        act_func = calculate(qc,bdd,outputs, constants,standard=1)
+
+        assert exp_logic_func[0] == act_func[0]['x0']
+        assert exp_logic_func[1] == act_func[0]['x1']
+        assert exp_logic_func[2] == act_func[0]['x2']
+        assert exp_logic_func[3] == act_func[0]['f0']
+
+        assert exp_phase_func[0] == act_func[1][0]
+        assert exp_phase_func[1] == act_func[1][1]
+        assert exp_phase_func[2] == act_func[1][2]
+        assert exp_phase_func[3] == act_func[1][3]
+
     '''
     def test_read_paper_example(self): ### not exist paper example ###
         qc_args = readRealFile('paper_example.real')
@@ -280,7 +328,9 @@ class SynthesisTests(object):
 
         config          = Configuration()
         # config.strategy = Strategy.compilationflow
-
+        # print(type(qi.Operator(qc_act).data)        )
+        # numpy.set_printoptions(threshold=sys.maxsize)
+        # print(qi.Operator(qc_act).data)
         result          = verify(qc_exp,qc_act,config)
 
         # ggp             = qc_act.compose(qc_exp.inverse())
@@ -291,8 +341,8 @@ class SynthesisTests(object):
 
         # print(result)
         # print(str(result.equivalence))
-        # print('qc_act')
-        # print(qc_act.draw())
+        print('qc_act')
+        print(qc_act.draw())
         # print('qc_exp')
         # print(qc_exp.draw())
 

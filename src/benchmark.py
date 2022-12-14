@@ -6,7 +6,8 @@ import time
 
 def write_csv(CSV_FILE, data):
     with open(CSV_FILE, 'w', encoding='utf-8', newline='') as f:
-        header = ["Circuit_Name", "All_Toffoli", "Conventional_Method", "Proposed_Method", "Decreased", "Time"]
+        header = ["Circuit_Name", "All_Toffoli", "Conventional_Method", "Proposed_Method", "Decreased", "Decreased%", "Time"]
+        #header = ["Circuit_Name", "All_Toffoli", "Conventional_Method", "Proposed_Method", "Decreased%", "Time"]
         writer = csv.DictWriter(f, header)
         writer.writeheader()
         writer.writerows(data)
@@ -29,7 +30,8 @@ def benchmark(CSV_FILE):
         result_tmp = min(result_tmp, key=lambda x:x["Proposed_Method"]) # select best result
         result_tmp["Circuit_Name"] = circuit_name
         result_tmp["Time"] = int(result_tmp["Time"])     # round(time)
-        result_tmp["Decreased"] = result_tmp["Proposed_Method"] - result_tmp["Conventional_Method"]
+        result_tmp["Decreased"] = result_tmp["Conventional_Method"] - result_tmp["Proposed_Method"]
+        result_tmp["Decreased%"] = round(100 * result_tmp["Decreased"] / result_tmp["Conventional_Method"],2)
         print(result_tmp)
         results.append(result_tmp)
 
