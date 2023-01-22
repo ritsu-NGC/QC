@@ -4,6 +4,7 @@ from qiskit.circuit.classicalfunction.types import Int1
 from dd import cudd
 from textwrap import dedent
 import calc_cost
+from tweedledum.synthesis import linear_synth
 
 #from src.circuit_to_logic import *
 import logging
@@ -14,7 +15,7 @@ sys.path.append(os.path.join('../src'))
 
 from circuit_to_logic import *
 
-def calculate(qc,bdd,output,constants):
+def calculate(qc,bdd,output,constants,standard=0):
 
     qubit_states = {}
 
@@ -43,40 +44,47 @@ def calculate(qc,bdd,output,constants):
 
                 add_phase = [bdd.add_expr('True'), bdd.add_expr('False'), bdd.add_expr('False'), bdd.add_expr('False')]             # initializing add_phase
                                                                        # applying and gates to check which add_phase becomes true
-                #DCTODO add_phase[1] = qubit_states[gate[1][0]] &   qubit_states[gate[1][1]] & ~ qubit_states[gate[1][2]]
-                add_phase[2] = virtual_state & ~ qubit_states[gate[1][-2]] &   qubit_states[gate[1][-1]]
-                #add_phase[3] = qubit_states[gate[1][0]] &   qubit_states[gate[1][1]] &   qubit_states[gate[1][2]]
+                if(standard):                                                       
+                    add_phase[1] = qubit_states[gate[1][0]] &   qubit_states[gate[1][1]] & ~ qubit_states[gate[1][2]]
+                    add_phase[3] = qubit_states[gate[1][0]] &   qubit_states[gate[1][1]] &   qubit_states[gate[1][2]]
+                    add_phase[2] = qubit_states[gate[1][0]] & ~ qubit_states[gate[1][-2]] &   qubit_states[gate[1][-1]]
+                    add_phase[0] = ~(add_phase[1] | add_phase[2] | add_phase[3])
+                else:
+                    add_phase[2] = virtual_state & ~ qubit_states[gate[1][-2]] &   qubit_states[gate[1][-1]]
+                    add_phase[0] = ~add_phase[2]
 
-                add_phase[0] = ~add_phase[2]
-
-                # tmp = total_phase[3]
-                # total_phase[3] = xor_node(total_phase[3],(total_phase[3] & add_phase[1]),bdd) | (add_phase[1] & total_phase[(2)])
-                # total_phase[2] = xor_node(total_phase[2],(total_phase[2] & add_phase[1]),bdd) | (add_phase[1] & total_phase[(1)])
-                # total_phase[1] = xor_node(total_phase[1],(total_phase[1] & add_phase[1]),bdd) | (add_phase[1] & total_phase[(0)])
-                # total_phase[0] = xor_node(total_phase[0],(total_phase[0] & add_phase[1]),bdd) | (add_phase[1] & tmp)
+                if(standard):
+                    tmp = total_phase[3]
+                    total_phase[3] = xor_node(total_phase[3],(total_phase[3] & add_phase[1]),bdd) | (add_phase[1] & total_phase[(2)])
+                    total_phase[2] = xor_node(total_phase[2],(total_phase[2] & add_phase[1]),bdd) | (add_phase[1] & total_phase[(1)])
+                    total_phase[1] = xor_node(total_phase[1],(total_phase[1] & add_phase[1]),bdd) | (add_phase[1] & total_phase[(0)])
+                    total_phase[0] = xor_node(total_phase[0],(total_phase[0] & add_phase[1]),bdd) | (add_phase[1] & tmp)
 
                 tmp = total_phase[0]
                 total_phase[0] = xor_node(total_phase[0],(total_phase[0] & add_phase[2]),bdd) | (add_phase[2] & total_phase[(2)])
                 total_phase[2] = xor_node(total_phase[2],(total_phase[2] & add_phase[2]),bdd) | (add_phase[2] & tmp)
 
-                # tmp = total_phase[1]
-                # total_phase[1] = xor_node(total_phase[1],(total_phase[1] & add_phase[2]),bdd) | (add_phase[2] & total_phase[(3)])
-                # total_phase[3] = xor_node(total_phase[3],(total_phase[3] & add_phase[2]),bdd) | (add_phase[2] & tmp)
-                #
-                # tmp = total_phase[0]
-                # total_phase[0] = xor_node(total_phase[0],(total_phase[0] & add_phase[3]),bdd) | (add_phase[3] & total_phase[(1)])
-                # total_phase[1] = xor_node(total_phase[1],(total_phase[1] & add_phase[3]),bdd) | (add_phase[3] & total_phase[(2)])
-                # total_phase[2] = xor_node(total_phase[2],(total_phase[2] & add_phase[3]),bdd) | (add_phase[3] & total_phase[(3)])
-                # total_phase[3] = xor_node(total_phase[3],(total_phase[3] & add_phase[3]),bdd) | (add_phase[3] & tmp)
-
-            qubit_states[gate[1][-1]] = xor_node(qubit_states[gate[1][-1]], virtual_state & qubit_states[gate[1][-2]],bdd)
+                if(standard):
+                    tmp = total_phase[1]
+                    total_phase[1] = xor_node(total_phase[1],(total_phase[1] & add_phase[2]),bdd) | (add_phase[2] & total_phase[(3)])
+                    total_phase[3] = xor_node(total_phase[3],(total_phase[3] & add_phase[2]),bdd) | (add_phase[2] & tmp)
+                    
+                    tmp = total_phase[0]
+                    total_phase[0] = xor_node(total_phase[0],(total_phase[0] & add_phase[3]),bdd) | (add_phase[3] & total_phase[(1)])
+                    total_phase[1] = xor_node(total_phase[1],(total_phase[1] & add_phase[3]),bdd) | (add_phase[3] & total_phase[(2)])
+                    total_phase[2] = xor_node(total_phase[2],(total_phase[2] & add_phase[3]),bdd) | (add_phase[3] & total_phase[(3)])
+                    total_phase[3] = xor_node(total_phase[3],(total_phase[3] & add_phase[3]),bdd) | (add_phase[3] & tmp)
+            if(standard):
+                qubit_states[gate[1][2]]  = xor_node(qubit_states[gate[1][2]], qubit_states[gate[1][0]] & qubit_states[gate[1][1]],bdd)
+            else:
+                qubit_states[gate[1][-1]] = xor_node(qubit_states[gate[1][-1]], virtual_state & qubit_states[gate[1][-2]],bdd)
 
         target_func = bdd.add_expr('True') & qubit_states[gate[1][-1]]
         bdd_pool.append(target_func)    # pool bdd of each gate
     return [qubit_states, total_phase, bdd, bdd_pool]
 
 
-def synthesize(qc,outputs,regs,constants):
+def synthesize(qc,outputs,regs,constants,standard=0):
     bdd = cudd.BDD()
     var_arr  = []
     for qubit in qc.qubits:
@@ -88,29 +96,29 @@ def synthesize(qc,outputs,regs,constants):
     qp     = QuantumRegister(4,"pi_2_")
     ret_qc = qc.copy()
 
-    bdd_func = calculate(qc,bdd,outputs,constants)
+    bdd_func = calculate(qc,bdd,outputs,constants,standard)
     ret_qc   = gen_phase_qc(ret_qc,bdd_func,bdd,regs)
 
     return ret_qc
 
 def gen_phase_qc(qc,bdd_func,bdd,regs):
     ret_qc = qc.copy()
-    phase_func = bdd_func[1][2]
-    if(func_exists_in_logic(phase_func,bdd_func[3]) or phase_func == bdd.add_expr('False')):
-        # raise Exception("not implemented!")
-        return ret_qc
-    else:
-        bdd_pool = bdd_func[3]
-        phase_qc = bdd_to_qc(bdd,phase_func,2,qc, bdd_pool)
-        # print("DCDEBUG phase_qc")
-        # print(phase_qc.draw()) #DCDEBUG
-        # print("DCDEBUG ret_qc")
-        # print(ret_qc.draw()) #DCDEBUG
-        ret_qc   = phase_qc.compose(ret_qc,qubits=qc.qubits)
-        #print(ret_qc.draw()) #DCDEBUG
-        # print(ret_qc)
+    #phase_func = bdd_func[1][2]
+    for phase_func in bdd_func[1]:
+        if(func_exists_in_logic(phase_func,bdd_func[3]) or phase_func == bdd.add_expr('False')):
+            # raise Exception("not implemented!")
+            return ret_qc
+        else:
+            bdd_pool = bdd_func[3]
+            phase_qc = bdd_to_qc(bdd,phase_func,2,qc, bdd_pool)
+            # print("DCDEBUG phase_qc")
+            # print(phase_qc.draw()) #DCDEBUG
+            # print("DCDEBUG ret_qc")
+            # print(ret_qc.draw()) #DCDEBUG
+            ret_qc   = phase_qc.compose(ret_qc,qubits=qc.qubits)
+            #print(ret_qc.draw()) #DCDEBUG
+            # print(ret_qc)
     return ret_qc
-    #return phase_qc
 
 def func_exists_in_logic(phase_func, bdd_pool):
     for logic_func in bdd_pool:
@@ -127,6 +135,7 @@ def bdd_to_qc(bdd,node,phase_num,qc, bdd_pool):
         return ret_qc
 
     cf = ClassicalFunction(dedent(iter_to_bool(bdd,node)))
+    #phase_qc  = cf.synth(registerless=False,synthesizer=linear_synth)
     phase_qc  = cf.synth(registerless=False)
     min_qc = phase_qc
     cost = calc_cost.toffoli_to_rtof(phase_qc)

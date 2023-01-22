@@ -1,8 +1,21 @@
 from dd import cudd
+import queue
 
 from qiskit import QuantumRegister, ClassicalRegister, QuantumCircuit
 from qiskit.tools.visualization import circuit_drawer
 import math
+def gen_rev_qc(qc,output):
+    rev_gates = []
+    for gate in qc.data:
+        output_qubit = gate[1][-1].register.name + str(gate[1][-1].index)
+        if(output_qubit in output):
+            rev_gates.append(gate.copy())
+    ret_qc = qc.copy()
+    ret_qc.barrier()
+    for i in range(len(rev_gates)-1,-1,-1):
+        ret_qc.append(rev_gates[i])
+    return ret_qc 
+
 def retrieve_gates(qc):
 
     # Takes a QuantumCircuit object as input, and returns a list of gates in the circuit, in the order they act in the circuit.
