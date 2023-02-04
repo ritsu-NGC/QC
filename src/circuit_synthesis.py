@@ -137,6 +137,7 @@ def bdd_to_qc(bdd,node,phase_num,qc, bdd_pool):
     cf = ClassicalFunction(dedent(iter_to_bool(bdd,node)))
     #phase_qc  = cf.synth(registerless=False,synthesizer=linear_synth)
     phase_qc  = cf.synth(registerless=False)
+
     min_qc = phase_qc
     cost = calc_cost.toffoli_to_rtof(phase_qc)
     # 各ループで論理一致するか探索したい
@@ -151,7 +152,33 @@ def bdd_to_qc(bdd,node,phase_num,qc, bdd_pool):
             min_qc = phase_qc
     # return min_qc
     phase_qc = min_qc
-
+    '''
+    min_qc = phase_qc
+    cost = calc_cost.toffoli_to_rtof(phase_qc)
+    # 各ループで論理一致するか探索したい
+    for i in range(len(bdd_pool)):
+        func1 = bdd_pool[i]
+        phase_func = xor_node(func1, node, bdd)
+        cf = ClassicalFunction(dedent(iter_to_bool(bdd,phase_func)))
+        phase_qc  = cf.synth(registerless=False)
+        cost_tmp = calc_cost.toffoli_to_rtof(phase_qc)
+        if cost > cost_tmp:
+            # print("Cost Reduced:\t", cost, cost_tmp)
+            cost = cost_tmp
+            min_qc = phase_qc
+        for j in range(i, len(bdd_pool)):
+            func2 = bdd_pool[j]
+            phase_func = xor_node(func2, phase_func, bdd)
+            cf = ClassicalFunction(dedent(iter_to_bool(bdd,phase_func)))
+            phase_qc  = cf.synth(registerless=False)
+            cost_tmp = calc_cost.toffoli_to_rtof(phase_qc)
+            if cost > cost_tmp:
+                # print("Cost Reduced:\t", cost, cost_tmp)
+                cost = cost_tmp
+                min_qc = phase_qc
+        # return min_qc
+    phase_qc = min_qc
+    '''
     # --------------------------------------
     phase_qubits = []
     #dizzynote:phase_qcともとqcの変数を合わすためのコード

@@ -16,20 +16,25 @@ def write_csv(CSV_FILE, data):
 def benchmark(CSV_FILE):
     benchmark_circuits = glob.glob("../real/*.real")
     # benchmark_circuits = glob.glob("../real/NCT/*.real")
+    print(benchmark_circuits)
     results = []
 
     # benchmark each circuit
     for circuit in benchmark_circuits:
+        start = time.time()
         circuit_name = circuit.split('/')[-1].split('.')[0]
         print(circuit_name)
-        process_count = cpu_count()-2
+        # process_count = cpu_count()-2
+        process_count = 8
         # parallel execute
         p = Pool(process_count)
         arg = [circuit for _ in range(process_count)]    # same argument for each process
         result_tmp = p.map(Proposed_Method, arg)         # returned each process result [result, result, ...]
         result_tmp = min(result_tmp, key=lambda x:x["Proposed_Method"]) # select best result
         result_tmp["Circuit_Name"] = circuit_name
-        result_tmp["Time"] = int(result_tmp["Time"])     # round(time)
+        # result_tmp["Time"] = int(result_tmp["Time"])     # round(time)
+        end = time.time()
+        result_tmp["Time"] = int((end - start)*1000)    # round(time)
         result_tmp["Decreased"] = result_tmp["Conventional_Method"] - result_tmp["Proposed_Method"]
         result_tmp["Decreased%"] = round(100 * result_tmp["Decreased"] / result_tmp["Conventional_Method"],2)
         print(result_tmp)
