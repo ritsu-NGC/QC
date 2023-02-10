@@ -7,7 +7,7 @@ def all_toffoli(qc):
         if len(qubit_list) == 3:
             Tcount += 7
         elif len(qubit_list) > 3:
-            Tcount += (len(qubit_list)-2) * 2 * 7
+            Tcount += (len(qubit_list)-3) * 2 * 7
             Tcount += 7
     return Tcount
 
@@ -22,7 +22,7 @@ def conventional_cost(qc, output):
             else:
                 Tcount += 4
         elif len(qubit_list) > 3:
-            Tcount += (len(qubit_list)-2) * 2 * 4
+            Tcount += (len(qubit_list)-3) * 2 * 4
             if qubit_list[-1] in output:
                 Tcount += 7
             else:
@@ -38,6 +38,6 @@ def toffoli_to_rtof(qc):
         if len(qubit_list) == 3:
             Tcount += 4
         elif len(qubit_list) > 3:
-            Tcount += (len(qubit_list)-2) * 2 * 4
+            Tcount += (len(qubit_list)-3) * 2 * 4
             Tcount += 4
     return Tcount
