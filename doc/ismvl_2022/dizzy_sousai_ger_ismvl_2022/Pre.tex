@@ -4,28 +4,22 @@
 % \usepackage[table,xcdraw]{xcolor}
 % If you use beamer only pass "xcolor=table" option, i.e. \documentclass[xcolor=table]{beamer}
 % \Qcircuit @C=1.0em @R=0.2em @!R {
-\begin{figure*}[tbp]
- \begin{center}
-%  \begin{minipage}[c]{1.8\linewidth}
-%    \centering
-%   \makebox[0.8\linewidth][c] {
-% \includegraphics[natwidth=1141,natheight=229,width=10cm]{img/sample_new.pdf
-        \includegraphics[width=14cm]{img/sample_new.pdf}
-%    }
-%    }
-    \caption{Fig~\ref{sample} after erasing relative phase errors using the Proposed Method}
-    \label{sample-new}
-%  \end{minipage}
-  \end{center}
-   %\vspace*{-0.5cm}
-\end{figure*}
-\begin{figure}[tbp]
-   \begin{center}
-    \includegraphics[natwidth=641,natheight=340,width=0.48\linewidth]{img/rtofs.pdf}
-     \caption{The $RTOF_S$ gate}
-    \label{rtofs-f}
-  \end{center}
-   \end{figure}
+%% \begin{figure*}[tbp]
+%%  \begin{center}
+%% %  \begin{minipage}[c]{1.8\linewidth}
+%% %    \centering
+%% %   \makebox[0.8\linewidth][c] {
+%% % \includegraphics[natwidth=1141,natheight=229,width=10cm]{img/sample_new.pdf
+%%         \includegraphics[width=14cm]{img/sample-s.pdf}
+%% %    }
+%% %    }
+%%     \caption{Fig.~\ref{sample} after erasing relative phase errors using the Existing Method}
+%%     \label{sample-s}
+%% %  \end{minipage}
+%%   \end{center}
+%%    %\vspace*{-0.5cm}
+%% \end{figure*}
+
 
 \begin{table*}[tbp]
   \begin{center}
@@ -39,15 +33,15 @@
  $x_2$        & 00110011 & 00111100 & 00111100 & 00110101 & 00111010 & 00111010 & 00111010 \\
  $x_3$        & 01010101 & 01010101 & 01011001 & 01011001 & 01011001 & 01011001 & 01011001 \\
  $\ket{0}$    & 00000000 & 00000000 & 00000000 & 00000000 & 00010001 & 00011000 & 00001001 \\ \hline
- Added Phase  &          &          &          &          & $00000000$ & & $00000000$\\
- Total Phase  &          &          &          &          & $00000000$ & & $00000000$ \\ \hline \hline
+ Added Phase  &          &          &          &          & $000\frac{\pi}{2}000\frac{\pi}{2}$ & & $000\frac{3\pi}{2}\frac{\pi}{2}000$\\
+ Total Phase  &          &          &          &          & $000\frac{\pi}{2}000\frac{\pi}{2}$ & & $0000\frac{\pi}{2}00\frac{\pi}{2}$ \\ \hline \hline
  input        & $g_7$    & $g_8$    & $g_9$     & $g_{10}$ & $g_{11}$  & $g_{12}$  & $g_{13}$\\ \hline
  $x_1$        & 00010111 & 00010111 & 01110010 & 01110100 & 01110100 & 01110100  & 01110100 \\
  $x_2$        & 00111010 & 00111010 & 00111010 & 01010101 & 01011010 & 01011010  & 01011010  \\
  $x_3$        & 01011001 & 01101100 & 01100011 & 01100011 & 01100011 & 01100011  & 01100011  \\
  $\ket{0}$    & 00011101 & 00011011 & 00011011 & 00011011 & 01011001 & 00111001  & 01101001 \\ \hline
-Added Phase   & $0000\pi000$ & & & & $000\pi000\pi$ & $000\pi0000$ & $00\pi00000$ \\
-Total Phase   & $0000\pi000$ & & & & $000\pi\pi00\pi$ & $0000\pi00\pi$ & $00\pi0\pi00\pi$                            \\
+Added Phase   & $000\frac{\pi}{2}\pi\frac{\pi}{2}00$ & & & & $0\frac{\pi}{2}0\pi0\frac{3\pi}{2}0\pi$ & $0\frac{3\pi}{2}\frac{\pi}{2}\pi0000$ & $0\frac{\pi}{2}\pi\frac{3\pi}{2}0000$ \\
+Total Phase   & $000\frac{\pi}{2}\frac{3\pi}{2}\frac{\pi}{2}0\frac{\pi}{2}$ & & & & $0\frac{\pi}{2}0\frac{3\pi}{2}\frac{3\pi}{2}00\frac{3\pi}{2}$ & $00\frac{\pi}{2}\frac{\pi}{2}\frac{3\pi}{2}00\frac{3\pi}{2}$ & $0\frac{\pi}{2}\frac{3\pi}{2}0\frac{3\pi}{2}00\frac{3\pi}{2}$                            \\
    \\ \hline
 \end{tabular}
   \end{center}
@@ -69,12 +63,11 @@ In this paper, we consider {\it quantum Boolean circuit}~\cite{bib-circuit}. tha
 We denote the primary inputs of a circuit by $x_1, x_2, \cdots,x_{n}$  when we have $n$ primary inputs. Each qubit state in a circuit consisting Toffoli and RTOF gates can be represented by a Boolean function with respect to $x_1, x_2, \cdots,x_{n}$.
 
 
-For example, Fig.~\ref{toffoli-f} shows a circuit consisting of a Toffoli gate. The primary inputs are $x_1, x_2$ and $x_3$, and the functions to represent the qubit states after the gate are  $f_{1}=x_1, f_{2}=x_2, f_{3}=(x_1 \cdot x_2) \oplus x_3$ as shown in  Fig.~\ref{toffoli-f}.
+For example, Fig.~\ref{toffoli-f} shows a circuit consisting of a single Toffoli gate. The primary inputs are $x_1, x_2$ and $x_3$, and the functions to represent the qubit states after the gate are  $f_{1}=x_1, f_{2}=x_2, f_{3}=(x_1 \cdot x_2) \oplus x_3$ as shown in  Fig.~\ref{toffoli-f}.
 
 \subsection{T Gates and S Gates}
-After designing a quantum Boolean circuit consisting of Toffoli gates, we need to decompose each Toffoli gate into physically realizable primitive gates. For fault-tolerant quantum computation, such primitive gates are often considered to be CNOT, T and H gates. A T gate is a quantum-specific gate which acts on one
-qubit, and it adds $+\frac{\pi}{4}$ phase to the quantum state if the qubit is in $\ket{1}$. A T$^{\dagger}$ gate adds $-\frac{\pi}{4}$ phase.
-In this paper, we also use S and S$^{\dagger}$ gates which add $+\frac{\pi}{2}$ and $-\frac{\pi}{2}$ phases, respectively similar to  T gates.  In other words, an S gate corresponds to two T  gates. However, as mentioned before S gate is much less expensive than  a T gate. This means that when correcting  $+\frac{\pi}{2}$ and $-\frac{\pi}{2}$ phases, it is advantageous to use utilize S or S$^{\dagger}$ gates.
+After designing a quantum Boolean circuit consisting of Toffoli gates, we need to decompose each Toffoli gate into physically realizable primitive gates. For fault-tolerant quantum computation, CNOT, T and H gates comprise a common primitive gate set. A T gate is a quantum-specific gate which acts on one qubit, and it adds $+\frac{\pi}{4}$ phase to the quantum state if the qubit is in $\ket{1}$. A T$^{\dagger}$ gate adds $-\frac{\pi}{4}$ phase.
+In this paper, we also use S and S$^{\dagger}$ gates which add $+\frac{\pi}{2}$ and $-\frac{\pi}{2}$ phases, respectively similar to  T gates. In other words, an S gate corresponds to two T gates. However, as mentioned before an S gate is much less expensive than a T gate. This means that when correcting  $+\frac{\pi}{2}$ and $-\frac{\pi}{2}$ phases, it is advantageous to use utilize S or S$^{\dagger}$ gates.
 
 
 \subsection{Relative-Phase Toffoli Gates (RTOFs)}
@@ -95,43 +88,14 @@ An RTOF (Relative-Phase Toffoli) gate~\cite{bib-rtof} has two control bits and o
 %     つまり，RTOFゲートのコストはToffoliゲートのコストの4/7倍であると考
 %     えられる．
 
- As Fig.~\ref{rtof}, an RTOF has three inputs; the input quantum basis states are $\ket{000}$ to $\ket{111}$. Similar to Toffoli gates, an RTOF swaps  $\ket{110}$ and $\ket{111}$. In addition to this logic operation, an RTOF adds some phases to some quantum states unlike Toffoli gates. The added phase are as shown in Table~\ref{table-rtof}. For example, when the input state is $\ket{110}$, a phase $+\pi/2$ is added.
+ As depicted in Fig.~\ref{rtof}, an RTOF has three inputs; the input quantum basis states are $\ket{000}$ to $\ket{111}$. Similar to Toffoli gates, an RTOF swaps  $\ket{110}$ and $\ket{111}$. In addition to this logic operation, RTOF gates add phases to some their output states that the equivalent Toffoli gate does not. The added phases are as shown in Table~\ref{table-rtof}. For example, when the input state is $\ket{110}$, a phase $+\pi/2$ is added.
 
-
-\begin{algorithm}[htbp]
-  \caption{Erasing Relative Phases.}
-  \label{algo}
-  \begin{algorithmic}
-    \State QC $\leftarrow$ A quantum Boolean circuit consisting of RTOFs.
-    \For{every gate in QC}
-      \For{every qubit}
-        \State Update Boolean function $f$
-        \State Update additional Relative Phase
-      \EndFor
-    \EndFor
-    \For{every $f$ calculated}
-      \If{$f$ decrease $ON(F_\theta)$ for each $\theta$ such that $ON(F_\theta)\ne0$}
-        \State Apply S or S$^{\dagger}$ gates appropriate times on qubit where $f$ is calculated.
-      \EndIf
-    \EndFor
-
-    \For{$\theta=\pi$}
-      \If {$ON(F_\theta) \ne 0$}
-        \State appQC $\leftarrow$ Quantum Boolean Circuit that implements $F_\theta(X)$ using RTOF.
-        \State appQC $\leftarrow$ appQC + S or S$^{\dagger}$ on appropriate ancilla qubit where $F_\theta(X)$ is calculated.
-        \State appQC $\leftarrow$ appQC + Quantum Boolean Circuit that implements $F_\theta(X)$ using RTOF$^{\dagger}$
-        \State QC    $\leftarrow$ appQC + QC
-      \EndIf
-    \EndFor
-    \State return (QC with no relative phase errors)
-  \end{algorithmic}
-\end{algorithm}
 
 \section{Optimization By Using RTOFs}
 \label{Sec:previous}
-To explain our method, first we need to introduce some terminologies
+To explain our method, first we need to introduce some terminology
 to analyze the added phases by T (T$^{\dagger}$) and S (S$^{\dagger}$)
-gates in the following. 
+gates in the following section.
 
 %%% Local Variables:
 %%% mode: japanese-latex

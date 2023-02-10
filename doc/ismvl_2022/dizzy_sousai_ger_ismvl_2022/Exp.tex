@@ -1,33 +1,112 @@
-\begin{table*}[tbp]
-  \center
-   \caption{Experimental Results}
-   \begin{tabular}{|c|c|c|c|c|c|}
-     \hline \\
-     {Circuit\_Name} & {All\_Toffoli} & {Conventional\_Method} & {Proposed\_Method} & {Decreased} & {Time} \\ \hline
-     0410184\_169  & 77           & 44                   & 44               & 0         & 25   \\\hline
-     add16\_174    & 224          & 224                  & 128              & -96       & 31   \\\hline
-     add32\_183    & 448          & 448                  & 256              & -192      & 38   \\\hline
-     add64\_184    & 896          & 896                  & 512              & -384      & 71   \\\hline
-     add8\_172     & 112          & 112                  & 64               & -48       & 23   \\\hline
-     c2\_181       & 441          & 252                  & 252              & 0         & 43   \\\hline
-     ham7\_106     & 42           & 42                   & 160              & 118       & 82  \\\hline
-   \end{tabular}
-   \center
-   \label{table-results}
- \end{table*}
 
+%% \begin{table*}[tbp]
+%%   \center
+%%    \caption{Experimental Results}
+%%    \begin{tabular}{|c|c|c|c|c|c|}
+%%      \hline \\
+%%      {Circuit\_Name} & {All\_Toffoli} & {Conventional\_Method} & {Proposed\_Method} & {Decreased} & {Time} \\ \hline
+%%      0410184\_169  & 77           & 44                   & 44               & 0         & 25   \\\hline
+%%      add16\_174    & 224          & 224                  & 128              & -96       & 31   \\\hline
+%%      add32\_183    & 448          & 448                  & 256              & -192      & 38   \\\hline
+%%      add64\_184    & 896          & 896                  & 512              & -384      & 71   \\\hline
+%%      add8\_172     & 112          & 112                  & 64               & -48       & 23   \\\hline
+%%      c2\_181       & 441          & 252                  & 252              & 0         & 43   \\\hline
+%%      ham7\_106     & 42           & 42                   & 160              & 118       & 82  \\\hline
+%%    \end{tabular}
+%%    \center
+%%    \label{table-results}
+%%  \end{table*}
+ \begin{table*}[htbp]
+   \begin{center}
+     \caption{Experimental Results}
+     \scalebox{0.8}{
+     \begin{tabular}{c|c|c|c|c|c|c|c|c|c|c} 
+       \cline{1-1}
+       Circuit\_Name & All\_Toffoli(T) & Conventional(T) & Existing(T) & Proposed(T) & vsAllToffoli(T) & vsAllToffoli(\%) & vsExisting(T) & vsExisting(\%) & vsConventional(T) & vsConventional(\%)  \\ \hline
+       9symml\_195   & 10647        & 6420         & 6084     & 6084     & 4563           & 42.86           & 0          & 0            & 336            & 5.23                 \\ \hline
+       adr4\_197     & 2905         & 1900         & 17516    & 4044     & -1139          & -39.21          & 13472      & 76.91        & -2144          & -112.84            \\ \hline
+       alu2\_199     & 11235        & 6924         & 45316    & 9236     & 1999           & 17.79           & 36080      & 79.62        & -2312          & -33.39           \\ \hline
+       alu3\_200     & 7357         & 4558         & 34332    & 7068     & 289            & 3.93            & 27264      & 79.41        & -2510          & -55.07            \\ \hline
+       apla\_203     & 9541         & 5806         & 5468     & 5652     & 3889           & 40.76           & -184       & -3.37        & 154            & 2.65                \\ \hline
+       clip\_206     & 14777        & 9038         & 10732    & 8596     & 6181           & 41.83           & 2136       & 19.9         & 442            & 4.89               \\ \hline
+       cm85a\_209    & 7189         & 4390         & 4108     & 4268     & 2921           & 40.63           & -160       & -3.89        & 122            & 2.78                \\ \hline
+       dc2\_222      & 6531         & 4050         & 7612     & 4164     & 2367           & 36.24           & 3448       & 45.3         & -114           & -2.81              \\ \hline
+       decod\_217    & 6881         & 4388         & 4180     & 3932     & 2949           & 42.86           & 248        & 5.93         & 456            & 10.39               \\ \hline
+       dk17\_224     & 4515         & 2754         & 6668     & 2732     & 1783           & 39.49           & 3936       & 59.03        & 22             & 0.8                \\ \hline
+       life\_238     & 9667         & 5884         & 5524     & 5524     & 4143           & 42.86           & 0          & 0            & 360            & 6.12                 \\ \hline
+       misex1\_241   & 3969         & 2520         & 2684     & 2292     & 1677           & 42.25           & 392        & 14.61        & 228            & 9.05                \\ \hline
+       mlp4\_245     & 11921        & 7382         & 7092     & 7708     & 4213           & 35.34           & -616       & -8.69        & -326           & -4.42              \\ \hline
+       rd73\_252     & 3633         & 2406         & 8196     & 3476     & 157            & 4.32            & 4720       & 57.59        & -1070          & -44.47             \\ \hline
+       sao2\_257     & 4333         & 2602         & 2476     & 2476     & 1857           & 42.86           & 0          & 0            & 126            & 4.84                 \\ \hline
+       sqn\_258      & 5593         & 3466         & 4508     & 4468     & 1125           & 20.11           & 40         & 0.89         & -1002          & -28.91             \\ \hline
+       sym10\_262    & 13363        & 8050         & 7636     & 7636     & 5727           & 42.86           & 0          & 0            & 414            & 5.14                \\ \hline
+       sym9\_148     & 18403        & 11776        & 10516    & 10516    & 7887           & 42.86           & 0          & 0            & 1260           & 10.7                \\ \hline
+       sym9\_193     & 10647        & 6420         & 6084     & 6084     & 4563           & 42.86           & 0          & 0            & 336            & 5.23                \\ \hline
+       z4\_268       & 2583         & 1662         & 8788     & 2796     & -213           & -8.25           & 5992       & 68.18        & -1134          & -68.23 
+\\ \hline
+     \end{tabular}
+     }
+     \label{table-results}
+     \end{center}
+\hspace*{1cm}
+ \end{table*}
+\renewcommand{\baselinestretch}{1.15}
  \section{Experimental Results}
 \label{Sec:exp}
  \subsection{Methodology}
- Our algorithm was implemented using Qiskit\cite{bib-qiskit} and python. Calculations for the output logic as well as the phase functions were done by operating on BDD representations of Boolean functions in the quantum circuit using the CUDD interface in the TuLiP DD tool\cite{bib-tulip-dd}. The Qiskit classicalfunction functionality was used to generate the relative-phase correction Boolean logic circuits from the calculated BDDs by converting the latter into the appropriate Boolean function in Python. A selection of circuits from RevLib\cite{bib-revlib} were then read from REAL format into Qiskit QuantumCircuit format. The RevLib Circuits, however, are not set up to reverse the input qubits as required by Quantum Computation, and so they are modified from their normal forms by adding any gates that only act on input qubits in the reverse order that they appear in the circuit. The resulting circuit is then put through an implementation of the existing algorithm as well as the proposed algorithm. For simplicity, this work only uses benchmark circuits using only NOT,CNOT, and Toffoli gates\footnote{descriptions of the NCT (NOT, CNOT, Toffoli) circuits used in this work can be found in http://www.revlib.org/realizations.php?lib=4} (i.e. no MPMCT etc.). The T gate cost of the resulting circuits are then compared with each other and their canonical forms. 
+ Our algorithm was implemented using Qiskit\cite{bib-qiskit} and python. Calculations for the output logic as well as the phase functions were done by operating on BDD representations of Boolean functions in the quantum circuit using the CUDD interface in the TuLiP DD tool\cite{bib-tulip-dd}. The Qiskit classicalfunction functionality was used to generate the relative-phase correction Boolean logic circuits from the calculated BDDs by converting the latter into the appropriate Boolean function in Python. 
 
- We compared four different sets of Numbers: All Toffoli, which describe the base T gate cost of the Clifford+T Toffoli implementation; Conventional, which describes a naive implementation where only the Toffoli gates that act on input qubits are replaced by $RTOF_S$ in the circuit (i.e., only the ones that can be canceled out by a balancing RTOF$^{\dagger}$). Existing, which describes the numbers from using the method in \cite{bib-sousai}; and Proposed, which describes the methodology in this paper using the $RTOF_S$ . The numbers are depicted in Table\ref{table-results}; One will notice that Table\ref{table-results} excludes the ``Existing'' case. The reason for this is explained in ~\ref{sec:exp_an}
+ A selection of circuits from RevLib\cite{bib-revlib} were then read from REAL format into Qiskit QuantumCircuit format\footnote{Documentation for all circuits used are available at the following URL http://www.revlib.org/realizations.php}. The RevLib Circuits, however, are not set up to reverse the input qubits as required by Quantum Computation, and so they are modified from their normal forms by appending any gates that only act on input qubits in the reverse order that they appear in the circuit.
+ Additionally, while we used examples consisting only of NOT, CNOT, and Toffoli gates (NCT), there are very few practical examples that restrict themselves to this set. To be able to use circuits that, e.g. use MPMCT gates, we implemented the decomposition method for MPMCT introduced in ~\cite{bib-rtof} to decompose MCT circuits from RevLib ~\cite{bib-revlib} into a combination of multiple RTOFs.  As the original algorithm is formulated generally, we use a special instance of it here that utilizes the specific RTOF that we have defined in Fig~\ref{rtof}. Note that by construction this circuit already introduces the necessary gates to reverse any circuit effects on ancilla qubits. As noted in ~\cite{bib-rtof}, while this method does not guarantee optimal T-gate count for a given MPMCT gate, it does nonetheless offer a clear advantage. For the purposes of our comparisons, this is sufficiently effective. Additionally, as noted before, the algorithm in ~\cite{bib-rtof} does not take into consideration depth or ancilla qubits, and assumes that the fault-tolerant implementation cost of the T-gate will dominate the overall calculation. Therefore no attempt is made to minimize either the depth or the number of ancilla qubits used in decomposing MPMCT gates and their effects are not noted here. 
+
+The numbers depicted in Table~\ref{table-results} are as follows
+ 
+ For each generated circuit, we ran four different tests: All Toffoli, which describe the base T gate cost of the Clifford+T Toffoli implementation; Conventional, which describes a naive implementation where only the Toffoli gates that act on input qubits are replaced by $RTOF_S$ in the circuit (i.e., only the ones that can be canceled out by a balancing $RTOF^{\dagger}$);  Existing, which is the method described in ~\cite{bib-sousai}; and Proposed, which describes the methodology in this paper using the $RTOF_S$ .
+
+ In addition, there are three sets of comparison numbers: vsAllToffoli, vsExisting, and vsConventional. vsToffoli is the difference in T-count between the Proposed Method and a canonical Toffoli implementation i.e. this measures the effect of doing this method vs. not doing anything at all. In addition, vsExisting compares the T-count of the Proposed method vs. the Existing Method to measure the effectiveness of the $RTOF_S$ gate. Finally, vsConventional compares the above naive Conventional method to the Proposed method. One may notice that the Conventional method merely comprises the Toffoli replacement procedure in Algorithm \ref{algo}. This means that the comparison is to measure the impact of the generated phase correction elements vs. merely performing the replacement of symmetric Toffoli gates. As already established in ~\cite{bib-rtof}, replacing Toffoli gates in this manner creates an advantage in the majority of cases. Therefore, to understand the true impact of our phase correction method, we will be scrutinizing these latter numbers more closely. 
+%%  \begin{table*}[htbp]
+%%   \center
+%%    \caption{Experimental Results}
+%%    \begin{tabular}{c|c|c|c|c|c|c|c|c}
+%%      \hline {Circuit\_Name} & All\_Toffoli & Conventional\_Method & Proposed\_Method & All Toffoli vs Proposed & {All\_Toffoli\_vs\_Proposed\%} & Decreased\% & Time \\ \hline
+%%      9symml\_195                         & 10647        & 6420                 & 6084             & 4563                    & 42.86                       & 336                        & 5.23        & 66   \\ \hline
+%%      adr4\_197                           & 2905         & 1900                 & 4204             & -1299                   & -44.72                      & -2304                      & -121.26     & 951  \\ \hline
+%%      alu2\_199                           & 11235        & 6924                 & 9204             & 2031                    & 18.08                       & -2280                      & -32.93      & 8818 \\ \hline
+%%      alu3\_200                           & 7357         & 4558                 & 7364             & -7                      & -0.1                        & -2806                      & -61.56      & 5334 \\ \hline
+%%      apla\_203                           & 9541         & 5806                 & 5652             & 3889                    & 40.76                       & 154                        & 2.65        & 420  \\ \hline
+%%      clip\_206                           & 14777        & 9038                 & 8740             & 6037                    & 40.85                       & 298                        & 3.3         & 2108 \\ \hline
+%%      cm85a\_209                          & 7189         & 4390                 & 4276             & 2913                    & 40.52                       & 114                        & 2.6         & 331  \\ \hline
+%%      dc2\_222                            & 6531         & 4050                 & 4292             & 2239                    & 34.28                       & -242                       & -5.98       & 601  \\ \hline
+%%      decod\_217                          & 6881         & 4388                 & 3932             & 2949                    & 42.86                       & 456                        & 10.39       & 85   \\ \hline
+%%      dk17\_224                           & 4515         & 2754                 & 2700             & 1815                    & 40.2                        & 54                         & 1.96        & 149  \\ \hline
+%%      life\_238                           & 9667         & 5884                 & 5524             & 4143                    & 42.86                       & 360                        & 6.12        & 66   \\ \hline
+%%      misex1\_241                         & 3969         & 2520                 & 2292             & 1677                    & 42.25                       & 228                        & 9.05        & 121  \\ \hline
+%%      mlp4\_245                           & 11921        & 7382                 & 7756             & 4165                    & 34.94                       & -374                       & -5.07       & 1758 \\ \hline
+%%      rd73\_252                           & 3633         & 2406                 & 3444             & 189                     & 5.2                         & -1038                      & -43.14      & 654  \\ \hline
+%%      sao2\_257                           & 4333         & 2602                 & 2476             & 1857                    & 42.86                       & 126                        & 4.84        & 51   \\ \hline
+%%      sqn\_258                            & 5593         & 3466                 & 4388             & 1205                    & 21.54                       & -922                       & -26.6       & 621  \\ \hline
+%%      sym10\_262                          & 13363        & 8050                 & 7636             & 5727                    & 42.86                       & 414                        & 5.14        & 84   \\ \hline
+%%      sym9\_148                           & 18403        & 11776                & 10516            & 7887                    & 42.86                       & 1260                       & 10.7        & 146  \\ \hline
+%%      sym9\_193                           & 10647        & 6420                 & 6084             & 4563                    & 42.86                       & 336                        & 5.23        & 88   \\ \hline
+%%      z4\_268                             & 2583         & 1662                 & 2756             & -173                    & -6.7                        & -1094                      & -65.82      & 428 \hline
+%%    \end{tabular}
+%%    \center
+%%    \label{table-results}
+%%  \end{table*}
 
  \subsection{Analysis}
  \label{sec:exp_an}
- While running the ``Existing'' test cases, it was seen that even for modest circuits like an 8 bit full adder, Qiskit's classicalfunction compiler (more specifically, its underlying tweedledum quantum logic generation library) bumps up against the 4 hour timeout of our batch runs\footnote{on a Linux Mint 21 instance on Oracle VirtualBox with 8 GB allocated memory, running on a Windows 11 host machine with AMD Ryzen 7 5825U with 16GB memory}. This should be a big knock against the previous method. The proposed method by contrast is far more tractable and has negligible execution time even for the more substantial 64 bit full adder given. As we were not able to obtain numbers reliably for this method, we exclude it from comparison, but include our notes here as a reference for implementation of the Existing method. However, given the complexity of generating phase circuits for the Existing method, it can be surmised that the Proposed method will have superior numbers.
+ This first thing that we can see is that because of the phase correction logic, the Existing Method often performs worse than Conventional, and many times worse than leaving Toffoli gates as is. This is because phase functions get overly complicated, as indicated by the giant differences between the T-counts of the Existing Method and the Conventional Method. This method will need significant changes such as introducing the $RTOF_S$ gate in order to become implementable, and indeed vsExisting shows an overwhelming advantage in favor of the Proposed Method. 
 
- As we can see, while the new method provides advantage in T-count over the Conventional method, there still remain cases where the older method prevails. The pattern that can be observed is that the adders (add* in the table), which calculate their Boolean functions onto ancilla, see much more favorable results. This is most likely because they are able to utilize the method's way of pairing $RTOF$ and $RTOF^{\dagger}$ on the input qubits to reverse the phase, minimizing the logic needed in a quantum phase circuit to correct the relative phase on the output. In contrast, something like the Hamming code (ham7\_106), which use minimal ancilla if any at all, thus resulting in relatively more complex logic to correct the phase. 
+ These should be considered with the vsToffoli numbers, which average an improvement of T-count of 28.36\%. While the advantage of the Existing Method is unclear in many cases, the Proposed Method is much more unambiguous in its advantage over the canonical circuit. 
+ 
+ That being said, while for most cases the Proposed method provides a modest advantage in T-count over the Conventional method (on average, ~5.6\%), there still remain cases where it performs
+ much poorer than the Conventional method (45\% more gates on average in these cases). At this moment, the authors have not found an intuitive pattern in these results. One would expect that the proposed method would work better when there are fewer gates that act on the output qubits, as it can make maximal use of alternating $RTOF$ and $RTOF^{\dagger}$ gates to minimize T-count, but instances of these both perform really poorly (adr4\_197) or decently well (9symml\_195). Similarly, one would expect more qubits to increase the complexity, but this also sees bad (misex1\_241) and good (add64\_184) examples.
+
+ Taken all together, this means that most of the optimization is dominated by the $RTOF$ replacement procedure. This makes some sense: as most of the benchmarks have significant numbers of multiple control Toffoli gates, their cost will be dominated by the decomposed pairs of Toffoli. Further work needs to be done to establish more analytical or heuristic ways of detecting the cases that warrant additional optimization in order to efficiently decide when to apply the method.
+
+
+
 
 %%% Local Variables:
 %%% mode: japanese-latex
