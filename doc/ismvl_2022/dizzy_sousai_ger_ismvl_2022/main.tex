@@ -13,6 +13,18 @@
 \usepackage{algorithm, algpseudocode} % texlive-science
 \usepackage[braket, qm]{qcircuit}
 
+
+\usepackage[braket, qm]{qcircuit}
+\usepackage{tikz}
+
+\newcommand*\rtofstarg{\tikz[baseline=(char.base)]{
+            \node[shape=circle,double,draw,inner sep=1pt] (char) {S\phantom{$^{\dagger}$}};}}
+\newcommand*\rtofsdgtarg{\tikz[baseline=(char.base)]{
+            \node[shape=circle,double,draw,inner sep=1pt] (char) {S$^{\dagger}$};}}
+\newcommand*\rtoftarg{\tikz[baseline=(char.base)]{
+            \node[shape=circle,double,draw,inner sep=1pt] (char) {\phantom{S$^{\dagger}$}};}}
+
+%\usepackage{floatrow}
 \newtheorem{definition}{Definition}
 \newtheorem{example}{Example}
 %DCDEBUG \algnewcommand\algorithmicforeach{\textbf{for each}}
@@ -22,28 +34,36 @@
 %\renewcommand{\algorithmicensure}{\textbf{Output:}}
 \def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
     T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+%\renewcommand{\baselinestretch}{1.05}
+%\makeatletter
+\newcommand{\figcaption}[1]{\def\@captype{figure}\caption{#1}}
+\newcommand{\tblcaption}[1]{\def\@captype{table}\caption{#1}}
+%\makeatother
+
 \begin{document}
 
 \title{Using S Gates and Relative Phase Toffoli Gates to Improve T-Count in Quantum Boolean Circuits
 }
-
 \author{\IEEEauthorblockN{1\textsuperscript{st} David Clarino}
-\IEEEauthorblockA{\textit{Graduate School of Information Science and Engineering} \\
-\textit{Ritsumeikan University}\\
-Kusatsu, Japan \\
-dizzy@ngc.is.ritsumei.ac.jp}
-\and
-\IEEEauthorblockN{2\textsuperscript{nd} Shohei Kuroda}
-\IEEEauthorblockA{\textit{Graduate School of Information Science and Engineering} \\
-\textit{Ritsumeikan University}\\
-Kusatsu, Japan \\
-sousai@ngc.is.ritsumei.ac.jp}
-\and
-\IEEEauthorblockN{3\textsuperscript{rd} Shigeru Yamashita}
-\IEEEauthorblockA{\textit{Graduate School of Information Science and Engineering} \\
-\textit{Ritsumeikan University}\\
-Kusatsu, Japan\\
-ger@ngc.is.ritsumei.ac.jp}
+  \IEEEauthorblockA{\textit{Graduate School of} \\
+    \textit{Information Science and Engineering} \\
+    \textit{Ritsumeikan University}\\
+    Kusatsu, Japan \\
+    dizzy@ngc.is.ritsumei.ac.jp}
+  \and
+  \IEEEauthorblockN{2\textsuperscript{nd} Shohei Kuroda}
+  \IEEEauthorblockA{\textit{Graduate School of } \\
+    \textit{Information Science and Engineering} \\
+    \textit{Ritsumeikan University}\\
+    Kusatsu, Japan \\
+    sousai@ngc.is.ritsumei.ac.jp}
+  \and
+  \IEEEauthorblockN{3\textsuperscript{rd} Shigeru Yamashita}
+  \IEEEauthorblockA{\textit{Graduate School of} \\
+    \textit{ Information Science and Engineering} \\
+    \textit{Ritsumeikan University}\\
+    Kusatsu, Japan\\
+    ger@ngc.is.ritsumei.ac.jp}  
 }
 
 \maketitle

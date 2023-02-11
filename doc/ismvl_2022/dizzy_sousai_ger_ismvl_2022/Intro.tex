@@ -3,7 +3,8 @@
           \begin{center}
             % \includegraphics[width=6cm]{img/toffoli.eps}
            % \includegraphics[width=\linewidth]{img/toffoli.eps}
-           % \caption{A Toffoli gate in Clifford+T basis}
+            \input{img/toffoli}
+            \caption{A Toffoli gate in Clifford+T basis}
             \label{toffoli}
           \end{center}
         \end{minipage}
@@ -11,7 +12,8 @@
         \begin{minipage}{0.48\linewidth}
           \begin{center}
             % \includegraphics[width=6cm]{img/rtof.eps}
-            \includegraphics[width=\linewidth]{img/rtof.eps}
+            %\includegraphics[width=\linewidth]{img/rtof.eps}
+            \input{img/rtof}
             \caption{An RTOF gate in Clifford+T basis}
             \label{rtof}
           \end{center}
@@ -72,14 +74,12 @@
       \hfill
       %
   \begin{minipage}[c]{.48\textwidth}
-%    \begin{figure}[btp]
-%   \begin{center}
-      \includegraphics[width=1.0\linewidth]{img/sample.eps}
-      \caption{Input: a circuit consisting of Toffoli gates.}
-      \label{sample}
-%      \end{center}
-%   \vspace*{-0.5cm}
-%   \end{figure}
+      %\includegraphics[width=1.0\linewidth]{img/sample.eps}
+    \scalebox{1.0}{
+      \input{img/sample}
+    }
+    \caption{Input: a circuit consisting of Toffoli gates.}
+    \label{sample}
   \end{minipage}
   %
  \end{figure*}
