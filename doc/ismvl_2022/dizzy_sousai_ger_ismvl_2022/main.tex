@@ -16,9 +16,10 @@
 
 \usepackage[braket, qm]{qcircuit}
 \usepackage{tikz}
-
+%\pgfmathparse{width{S\textsuperscript{\dagger}}}
+%\edef\sdgwidth{\pgfmathresult}
 \newcommand*\rtofstarg{\tikz[baseline=(char.base)]{
-            \node[shape=circle,double,draw,inner sep=1pt] (char) {S\phantom{$^{\dagger}$}};}}
+            \node[shape=circle,double,draw,inner sep=1pt,minimum width=16pt] (char) {S};}}
 \newcommand*\rtofsdgtarg{\tikz[baseline=(char.base)]{
             \node[shape=circle,double,draw,inner sep=1pt] (char) {S$^{\dagger}$};}}
 \newcommand*\rtoftarg{\tikz[baseline=(char.base)]{
