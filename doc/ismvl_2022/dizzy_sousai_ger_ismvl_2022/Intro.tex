@@ -28,7 +28,7 @@
       % $+\frac{\pi}{2}, +\pi, -\frac{\pi}{2}$だけ変化する．
 \begin{figure*}[ht]
   \def\@captype{table}
-  \begin{minipage}[t]{.24\textwidth}
+  \begin{minipage}[ht]{.24\textwidth}
     \begin{center}
        %\scalebox{0.7}[1]{
         \begin{tabular}{c|c}      \hline
@@ -43,15 +43,15 @@
           111   & $-\pi/2$ \\ \hline
         \end{tabular}        
     \end{center}
-        \tblcaption{Added phases by an RTOF.}
+        \captionof{table}{Added phases by an RTOF.}
         \label{table-rtof}
   \end{minipage}
   %
   \hfill
   %
    \def\@captype{table}
-   \begin{minipage}[]{.26\textwidth}
-     \vspace*{0.7cm}
+   \begin{minipage}[ht]{.26\textwidth}
+    % \vspace*{0.7cm}
     \begin{center}
        %\scalebox{0.7}[1]{
         \begin{tabular}{c|c|c|c}
@@ -67,7 +67,7 @@
           111   & 0           & 0         & 1           \\ \hline
         \end{tabular}
       \end{center}        
-        \tblcaption{An example of phase functions.}
+        \captionof{table}{An example of phase functions.}
         \label{table-F}
       \end{minipage}
       %
@@ -78,7 +78,7 @@
     \scalebox{1.0}{
       \input{img/sample}
     }
-    \caption{Input: a circuit consisting of Toffoli gates.}
+    \captionof{figure}{Input: a circuit consisting of Toffoli gates.}
     \label{sample}
   \end{minipage}
   %
