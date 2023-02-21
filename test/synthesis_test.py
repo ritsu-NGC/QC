@@ -25,6 +25,7 @@ from circuit_synthesis import synthesize,calculate, get_output, get_constants,ge
 from read_real         import readRealFile
 from gen_qc            import build_qc
 from circuit_to_logic  import retrieve_gates
+from sample_qc         import *
 import calc_cost
 import time
 
@@ -246,7 +247,8 @@ class SynthesisTests(object):
         assert exp_logic_func[1] == act_func[0]['x1']
         assert exp_logic_func[2] == act_func[0]['x2']
         assert exp_logic_func[3] == act_func[0]['f0']
-
+        #print("DCDEBUG Exp")
+        #print(list(bdd.pick_iter(exp_phase_func[0])))
         assert exp_phase_func[0] == act_func[1][0]
         assert exp_phase_func[1] == act_func[1][1]
         assert exp_phase_func[2] == act_func[1][2]
@@ -323,7 +325,56 @@ class SynthesisTests(object):
 #        qc_act          = qc_act_arr[2] #DCDEBUG for now only debug the pi case
         outputs = get_output(qc_exp, '111-1111')
         constants = get_constants(qc_exp, '---00000')
-        qc_act          = synthesize(qc_exp,outputs,[qr,qf],constants)
+        qc_act          = synthesize(qc_exp,outputs,[qr,qf],constants)[0]
+#        qc_act          = synthesize(qc_exp,["f0"],[qr,qf],{"f0":0})
+
+        config          = Configuration()
+        # config.strategy = Strategy.compilationflow
+        # print(type(qi.Operator(qc_act).data)        )
+        # numpy.set_printoptions(threshold=sys.maxsize)
+        # print(qi.Operator(qc_act).data)
+        result          = verify(qc_exp,qc_act,config)
+
+        # ggp             = qc_act.compose(qc_exp.inverse())
+        # matid           = qc_exp.copy().clear()
+        # print(matid)
+        # result_ggp      = verify(ggp,matid,config)
+        #result_ggp      = verify(ggp,matid)
+
+        # print(result)
+        # print(str(result.equivalence))
+        print('qc_act')
+        print(qc_act.draw())
+        # print('qc_exp')
+        # print(qc_exp.draw())
+
+        # print("DCDEBUG ggp")
+        # print(ggp.draw())
+
+        # assert str(result_ggp.equivalence) == "Equivalence.equivalent", (result_ggp)
+        assert str(result.equivalence) == "equivalent", (result)
+
+    def test_gen_standard_paper_example(self):   ### future work ###
+        qr = QuantumRegister(3, 'x')
+        qf = QuantumRegister(1, 'f')
+        qp = QuantumRegister(4, 'p')
+        qc_exp   = QuantumCircuit(qr,qf,qp)
+        #qc_exp   = QuantumCircuit(qr,qf)
+        qc_exp   = paper_example_qc(qc_exp,qr,qf)
+        # qc_exp.x(qr[1])
+        # qc_exp.ccx(qr[0],qr[1],qr[2])
+        # qc_exp.ccx(qr[2],qr[3],qf[0])
+        # qc_inv   = qc_exp.inverse()
+        # qc_exp.s(qf[0])
+        # qc_exp.s(qf[0])
+        # qc_exp   = qc_exp.compose(qc_inv)
+
+#        qc_act_arr      = synthesize(qc_exp,["f0"],[qr,qf])
+
+#        qc_act          = qc_act_arr[2] #DCDEBUG for now only debug the pi case
+        outputs = get_output(qc_exp, '111-1111')
+        constants = get_constants(qc_exp, '---00000')
+        qc_act          = synthesize(qc_exp,outputs,[qr,qf],constants,standard=1)[0]
 #        qc_act          = synthesize(qc_exp,["f0"],[qr,qf],{"f0":0})
 
         config          = Configuration()
@@ -360,7 +411,7 @@ class SynthesisTests(object):
         qc_exp   = two_bit_add_qc(x,y,s)
         outputs = get_output(qc_exp, '1111---')
         constants = get_constants(qc_exp, '----000')
-        qc_act          = synthesize(qc_exp,outputs,[], constants)
+        qc_act          = synthesize(qc_exp,outputs,[], constants)[0]
 
         config          = Configuration()
         # config.strategy = Strategy.compilationflow
@@ -429,7 +480,7 @@ class SynthesisTests(object):
 
         r = calc_cost.toffoli_to_rtof(qc)
         start = time.time()
-        phase_qc = synthesize(qc, outputs, [], constants)
+        phase_qc = synthesize(qc, outputs, [], constants)[0]
         end = time.time()
         added = float('inf')
         if phase_qc != False:
@@ -440,103 +491,3 @@ class SynthesisTests(object):
 
 
 
-def paper_example_qc(qc,qr,fr):
-    #Sousai paper Fig 4
-    qc.cx(qr[0],qr[1])
-
-    qc.ccx(qr[0],qr[1],qr[2]) #g1
-    qc.ccx(qr[0],qr[2],qr[1]) #g2
-    qc.ccx(qr[1],qr[2],fr[0]) #g3
-    qc.ccx(qr[2],qr[1],qr[0]) #g4
-    qc.ccx(qr[0],qr[2],fr[0]) #g5
-    qc.ccx(qr[0],qr[1],fr[0]) #g6
-
-    qc.cx(qr[1],qr[2])        #g7
-    qc.cx(qr[2],qr[0])        #g8
-
-    qc.ccx(qr[0],qr[2],qr[1])
-    qc.ccx(qr[1],qr[2],fr[0])
-    qc.ccx(qr[0],qr[2],fr[0])
-    qc.ccx(qr[0],qr[1],fr[0])
-
-    #reverse input
-    qc.barrier()
-    qc.ccx(qr[0],qr[2],qr[1])
-    qc.cx(qr[2],qr[0])
-    qc.cx(qr[1],qr[2])
-    qc.ccx(qr[2],qr[1],qr[0])
-    qc.ccx(qr[0],qr[2],qr[1])
-    qc.ccx(qr[0],qr[1],qr[2])
-    qc.cx(qr[0],qr[1])
-    return qc
-
-def compare_qc(qc2,qc):
-    # config          = Configuration()
-    # config.strategy = Strategy.compilationflow
-
-    # result          = verify(qc2,qc,config)
-    result          = verify(qc2,qc)
-    return result
-
-def two_bit_add_qc(x,y,fr):
-    qc_out = QuantumCircuit(x,y,fr)
-
-    qc_out.ccx(x[0],y[0],fr[1])
-    qc_out.cx (x[0],y[0])
-    qc_out.ccx(y[0],fr[0],fr[1])
-    qc_out.cx (y[0],fr[0])
-
-    qc_out.ccx(x[1],y[1],fr[2])
-    qc_out.cx (x[1],y[1])
-    qc_out.ccx(y[1],fr[1],fr[2])
-    qc_out.cx (y[1],fr[1])
-
-    #reverse
-    qc_out.barrier()
-    qc_out.cx (x[1],y[1])
-    qc_out.cx (x[0],y[0])
-
-    return qc_out
-
-def eight_bit_add_qc(x,y,cout,fr):
-    qc_out = QuantumCircuit(x,y,cout,fr)
-
-    qc.ccx(x[0],y[0],fr[1])
-    qc.cx (x[0],y[0])
-    qc.ccx(y[0],fr[0],fr[1])
-    qc.cx (y[0],fr[0])
-
-    qc.ccx(x[1],y[1],fr[2])
-    qc.cx (x[1],y[1])
-    qc.ccx(y[1],fr[1],fr[2])
-    qc.cx (y[1],fr[1])
-
-    qc.ccx(x[2],y[2],fr[3])
-    qc.cx (x[2],y[2])
-    qc.ccx(y[2],fr[2],fr[3])
-    qc.cx (y[2],fr[2])
-
-    qc.ccx(x[3],y[3],fr[4])
-    qc.cx (x[3],y[3])
-    qc.ccx(y[3],fr[3],fr[4])
-    qc.cx (y[3],fr[3])
-
-    qc.ccx(x[4],y[4],fr[5])
-    qc.cx (x[4],y[4])
-    qc.ccx(y[4],fr[4],fr[5])
-    qc.cx (y[4],fr[4])
-
-    qc.ccx(x[5],y[5],fr[6])
-    qc.cx (x[5],y[5])
-    qc.ccx(y[5],fr[5],fr[6])
-    qc.cx (y[5],fr[5])
-
-    qc.ccx(x[6],y[6],fr[7])
-    qc.cx (x[6],y[6])
-    qc.ccx(y[6],fr[6],fr[7])
-    qc.cx (y[6],fr[6])
-
-    qc.ccx(x[7],y[7],fr[8])
-    qc.cx (x[7],y[7])
-    qc.ccx(y[7],fr[7],fr[8])
-    qc.cx (y[7],fr[7])
