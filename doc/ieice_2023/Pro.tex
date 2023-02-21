@@ -1,0 +1,270 @@
+\begin{figure*}[ht]
+  \begin{center}
+  \def\@captype{table}
+  \begin{minipage}[t]{.24\textwidth}
+    \begin{center}
+       %\scalebox{0.7}[1]{
+        \begin{tabular}{c|c}
+          \hline
+          input & added phase angle  \\\hline
+          000   & 0      \\
+          001   & 0      \\
+          010   & 0      \\
+          011   & 0      \\
+          100   & 0      \\
+          101   & $+\pi$          \\
+          110   & 0   \\
+          111   & 0 \\ \hline
+        \end{tabular}
+    \end{center}
+        \captionof{table}{Added phases by an RTOF.}
+        \label{table-rtofs}
+  \end{minipage}
+  \begin{minipage}[c]{0.75\textwidth}
+%    \begin{figure}[btp]
+    \begin{center}
+      %\includegraphics[width=0.45\linewidth]{img/rtofs_sym.pdf}
+      \scalebox{1.0} {
+        \input{img/rtofs_sym}
+      }
+      \caption{The $RTOF_S$ gate}
+      \label{rtofs_sym}
+    \end{center}
+  \end{minipage}
+  
+  \begin{minipage}[c]{0.75\textwidth}
+%    \begin{figure}[btp]
+    \begin{center}
+      %\includegraphics[width=0.45\linewidth]{img/rtofs_sym.pdf}
+      \scalebox{1.0} {
+        \input{img/alt-rtof}
+      }
+      \caption{The $RTOF$ gate with inputs swapped}
+      \label{alt-rtof}
+    \end{center}
+    
+
+    %   \vspace*{-0.5cm}
+%   \end{figure}
+  \end{minipage}
+\end{center}
+%%   \begin{minipage}[c]{.24\textwidth}
+%% %    \begin{figure}[btp]
+%% %   \begin{center}
+%%     \includegraphics[width=0.25\linewidth]{img/decomp.pdf}
+%%     \caption{Decomposition of a MPMCT gate into multiple Toffoli gates with an ancilla}
+%%       \label{sample}
+%% %      \end{center}
+%% %   \vspace*{-0.5cm}
+%% %   \end{figure}
+%%   \end{minipage}
+  %
+ \end{figure*}
+%% \begin{figure*}[t]
+%%   \def\@captype{table}
+%%   %\begin{center}
+%%     \begin{minipage}[]{0.24\linewidth}
+%%       %\scalebox{0.5}[1]{
+%%         \begin{tabular}{c|c}
+%%           \hline
+%%           input & added phase angle  \\\hline
+%%           000   & 0      \\
+%%           001   & 0      \\
+%%           010   & 0      \\
+%%           011   & 0      \\
+%%           100   & 0      \\
+%%           101   & $+\pi$          \\
+%%           110   & 0   \\
+%%           111   & 0 \\ \hline
+%%         \end{tabular}
+%%       %}
+%%       %     \vspace*{-1cm}
+%%       \tblcaption{Added phases by an $RTOF_S$.}
+%%       \label{table-rtofs}
+%%     \end{minipage}
+%%   %\end{center}
+
+
+%%     %\def\@captype{figure}  
+%%     \begin{minipage}[]{0.48\linewidth}
+%%       %\begin{center}
+%%       \includegraphics[width=0.45\linewidth]{img/rtofs_sym.pdf}
+%%       \caption{The $RTOF_S$ gate}
+%%       %\end{center}
+%%       \label{rtofs-f}
+%%     \end{minipage}
+
+
+%% \end{figure*}
+
+\subsection{Phase Functions}
+
+\begin{definition} For an $n$-input quantum circuit consisting of RTOF and Toffoli gates,an {\bf added phase function} is defined as a mapping from one specific pattern of $n$ inputs, $X$, to the added phase to the input state corresponding to $X$ by the circuit. In the following, we use the following notation $P(X)$ to denote an added phase function: $P(X) = \theta \ (0 \le \theta < 2\pi)$.
+  \end{definition}
+% \begin{equation}
+%\begin{displaymath}
+%    P(X) = \theta \ (0 \le \theta < 2\pi)
+%\end{displaymath}
+%\end{equation}
+
+For example, we can consider that Table~\ref{table-rtof} shows the truth table for the added phase function of the circuit as shown in Fig.~\ref{rtof}.
+
+We also need the following definition to explain our method.
+\begin{definition}
+  For an added  phase function $P(X)$ of a quantum circuit, we define a {\bf phase function} which is the following   Boolean function with respect to the input variables $X$ of the circuit:
+  % 位相$\theta, p$を$0 \le \theta, p < 2\pi$として，
+  % 位相pが$\theta$のときに1になる関数を$F_\theta$とする．
+\begin{displaymath}
+%   F_\theta(X)= 1 \text{ if } (p = \theta), \  0 \text{ otherwise.}
+    F_\theta(X)= 1 \mbox{ if }  (P(X) = \theta), \  0 \mbox{ otherwise.}
+\end{displaymath}
+\end{definition}
+
+
+For example,for the added phase function as shown in Table~\ref{table-rtof},
+three phase functions,$F_{\frac{\pi}{2}}, F_\pi, F_{\frac{3\pi}{2}}$ can be shown in Table.~\ref{table-F}.  Note that  a phase $2\pi$ is equivalent to a phase $0$. Thus a phase $-\frac{\pi}{2}$ is equivalent to a phase $\frac{3\pi}{2}$.
+
+
+%% \begin{figure*}[hbt]
+%%   \begin{center}
+%%   \begin{minipage}[b]{0.8\linewidth}
+%%     \centering
+%%     \includegraphics[width=12cm]{img/sample-S.eps}
+%%     \caption{Output: a circuit after erasing the relative phase errors.}
+%%     \label{sample-s}
+%%   \end{minipage}
+%%   \end{center}
+%%    %\vspace*{-0.5cm}
+%% \end{figure*}
+
+\subsection{Erasing Relative Phases}
+The existing research in \cite{bib-sousai} proposed a method to use S-gates, which are transversal, to implement structures that could restore the relative phases in the Quantum Boolean Circuit. Here we give a brief outline of its functionality
+
+\begin{itemize}
+\item Each Toffoli gate is replaced with either an $RTOF$ gate if it is ``incoming'' (i.e. calculating the function) or an $RTOF^{\dagger}$ gate if it is ``outgoing'' (i.e. reversing effects on input or ancilla bits)
+\item Calculate $F_{\frac{\pi}{2}}, F_\pi, F_{\frac{3\pi}{2}}$, the phase functions for the relative phases introduced by the previous step
+\item Search the circuit for any $f$ that is identical to $F_{\frac{\pi}{2}}, F_\pi, F_{\frac{3\pi}{2}}$
+\item For every such $f$ found, the appropriate number of S gates are then applied to the location where it is realized e.g. if $f_1$ = $F_{\frac{\pi}{2}}$, then a single S gate is applied to the point where $f_1$ is realized
+\item Should no $f$ be found, a circuit implementing whichever one of $F_{\frac{\pi}{2}}, F_\pi, F_{\frac{3\pi}{2}}$ was not found is synthesized to effect the phase correction on an ancilla qubit and appended to the circuit. This ancilla qubit is then added to the intended measured qubits in order to ``erase'' the relative phase.
+\end{itemize}
+  We illustrate the above method using an example
+\begin{example}
+  \label{ex-table}
+  We transform the circuit in Fig~\ref{sample} using the method in ~\cite{bib-sousai}. Table \ref{table-sample} shows the process of calculating the boolean and phase functions. The phase functions are denoted by a one hot string representing input states i.e. $0000\pi000$, the phase function after $g_7$ in Table~\ref{table-sample}, denotes a relative phase of $\pi$ on the \ket{100} state, and 0 phase everywhere else.
+  However, there are some simplifications used here. First, only the phase function for the target bit is calculated. This is because we assume that any phase accumulated on the input qubits can be reversed later by outgoing logic. Therefore, only columns for Toffoli gates that manipulate the target qubit, such as $g_4$, are explicitly done. Second, the table only shows calculation up to the dotted line in the circuit: i.e. the ``incoming" gates; in the interest of space, we have left out the calculation of the reversal, but it will not be difficult for the reader to do this themselves.
+  We then search the circuit for the phase function for $\frac{\pi}{2}$, comparing it to the logic function (\ket{0} row) in each column of Table~\ref{table-sample}, and fail to find it there. Therefore we generate a phase correction element. We repeat this again for $\frac{3\pi}{2}$, fail to find it again, and again append an appropriate phase correction element, this time acting on a different ancilla qubit to effect its phase correction.
+  The generated circuit is not shown here in the interest of space, but it produces a circuit with a T-gate cost of 104 compared to the 98 in thenaive case, resulting in gain of 6 T gates. We can see from Table ~\ref{table-sample} that the phase functions are complicated, and on top of that, both $F_{\frac{\pi}{2}}$ and $F_{\frac{3\pi}{2}}$,both functions depending on 3 variables, have to be implemented. As we can see in the next section, we can simplify this significantly with the introduction of different forms of the RTOF. 
+\end{example}
+
+\begin{algorithm}[t]
+  \caption{Erasing Relative Phases.}
+  \label{algo}
+  \begin{algorithmic}[1]
+    \State QC $\leftarrow$ A quantum Boolean circuit consisting of RTOFs.
+    \For{every gate in QC}
+      \For{every qubit}
+        \State Save current Boolean function $f$ in $F$
+        \State Update Boolean function $f$
+        \State Update additional Relative Phase
+      \EndFor
+    \EndFor
+    \For{every $f$ calculated saved in $F$}
+      \If{$f$ decrease $ON(F_\theta)$ for each $\theta$ such that $ON(F_\theta)\ne0$}
+        \State Apply S or S$^{\dagger}$ gates appropriate times on qubit where $f$ is calculated.
+      \EndIf
+    \EndFor
+
+    \For{$\theta=\pi$}
+      \If {$ON(F_\theta) \ne 0$}
+        \State appQC $\leftarrow$ Quantum Boolean Circuit that implements $F_\theta(X)$ using RTOF.
+        \State appQC $\leftarrow$ appQC + S or S$^{\dagger}$ on appropriate ancilla qubit where $F_\theta(X)$ is calculated.
+        \State appQC $\leftarrow$ appQC + Quantum Boolean Circuit that implements $F_\theta(X)$ using RTOF$^{\dagger}$
+        \State QC    $\leftarrow$ appQC + QC
+      \EndIf
+    \EndFor
+    \State return (QC with no relative phase errors)
+  \end{algorithmic}
+\end{algorithm}
+
+\begin{table*}[t]
+  \begin{center}
+\caption{The Function and Phase information after each gate in Fig.~\ref{sample}.}
+\label{table-sample-new}
+\hspace*{-0.5cm}
+\begin{tabular}{c|c|c|c|c|c|c|c}
+ \hline
+ input       &                       & $g_1$                 & $g_2$               & $g_3$                 & $g_4$      & $g_5$                & $g_6$     \\ \hline
+ Added Phase  & \phantom{$00000000$} & \phantom{$00000000$} & \phantom{$00000000$} & \phantom{$00000000$} & $00000000$ & \phantom{$00000000$} & $00000000$\\
+ Total Phase  &          &          &          &          & $00000000$ & & $00000000$ \\ \hline \hline
+ input        & $g_7$    & $g_8$    & $g_9$     & $g_{10}$ & $g_{11}$  & $g_{12}$  & $g_{13}$\\ \hline
+ Added Phase   & $0000\pi000$ & \phantom{$00000000$} & \phantom{$00000000$} & \phantom{$00000000$} & $000\pi000\pi$ & $000\pi0000$ & $00\pi00000$ \\ \hline
+ Total Phase   & $0000\pi000$ & \phantom{$00000000$} & \phantom{$00000000$} & \phantom{$00000000$} & $000\pi\pi00\pi$ & $0000\pi00\pi$ & $00\pi0\pi00\pi$ \\\hline
+\end{tabular}
+  \end{center}
+\end{table*}
+
+\begin{figure*}[t]
+ \begin{center}
+%  \begin{minipage}[c]{1.8\linewidth}
+%    \centering
+%   \makebox[0.8\linewidth][c] {
+   % \includegraphics[natwidth=1141,natheight=229,width=10cm]{img/sample_new.pdf
+   \scalebox{0.7} {
+     \input{img/proposed_qc}
+   }
+        %\includegraphics[width=14cm]{img/proposed_qc.pdf}
+%    }
+%    }
+    \caption{The circuit Fig.~\ref{sample} after erasing relative phase errors using the Proposed Method}
+    \label{sample-new}
+%  \end{minipage}
+  \end{center}
+   %\vspace*{-0.5cm}
+\end{figure*}
+%\vspace{0.5cm}
+%% \begin{figure*}[tbp]
+%%  \begin{center}
+%% %  \begin{minipage}[c]{1.8\linewidth}
+%% %    \centering
+%% %   \makebox[0.8\linewidth][c] {
+%% % \includegraphics[natwidth=1141,natheight=229,width=10cm]{img/sample_new.pdf
+%%         \includegraphics[width=14cm]{img/sample_new.pdf}
+%% %    }
+%% %    }
+%%     \caption{Fig.~\ref{sample} after erasing relative phase errors using the Proposed Method}
+%%     \label{sample-new}
+%% %  \end{minipage}
+%%   \end{center}
+%%    %\vspace*{-0.5cm}
+%% \end{figure*}
+
+\section{Proposed Optimization Algorithm}
+\label{Sec:proposed}
+
+\subsection{Alternate Forms of $RTOF_S$}
+\label{Subsec:alt-rtof}
+As we will see in Section \ref{Sec:exp}, juggling three different phase functions results in highly complicated phase correction logic. To remedy this shortcoming, in lieu of using the RTOF as a base element, the paper instead proposes the $RTOF_S$ gate, depicted in Fig~\ref{rtofs-sym}. This gate incorporates the $S$ and $S^{\dagger}$ gates into the gate itself to erase the relative phases on the $\ket{110}$ and $\ket{111}$ states, leaving only the $\pi$ relative phase on the $\ket{101}$ state (note that in this notation, $RTOF_S^{\dagger}$ is denoted by $S^{\dagger}$). This makes calculating the phase function easier and possibly reduces the cost of the logic to return the phase.
+
+Another observation is that swapping the CNOT connections of the $RTOF_S$ function, as depicted in ~\ref{alt-rtof},  moves the relative phase from $\ket{101}$ to $\ket{011}$ without affecting the final Boolean function. It is therefore possible to manipulate the final phase function just by an appropriate choice of $RTOF_S$ gate. With this in mind, we observe that Boolean functions over $2^n$ generally become more complex as the number of assignments that fulfill it approaches $2^n$. We therefore assign the inputs according to whichever one pushes the number of fulfilling assignments to either extreme. If both choices point in the same direction, then the input with a lower index is chosen as ``a''
+
+\subsection{Proposed Algorithm}
+
+The proposed method then replaces all Toffoli gates with $RTOF_S$ and $RTOF_S^{\dagger}$ instead of $RTOF$ and $RTOF^{\dagger}$ respectively, while assigning their inputs according to the heuristic in ~\ref{Subsec:alt-rtof}. This methodology trades overall circuit depth for simpler logic. We can immediately see the advantage of the $RTOF_S$ gate here as it means the phase function is only added on the $\ket{101}$ state and subsequent phase-correcting Quantum Boolean Circuit would only need to act on the $\pi$ phase. This also means fewer ancilla bits on which to effect the phase (although since we only focus on T-count, our cost calculation does not take this into account).
+
+A version of the Algorithm from \cite{bib-sousai} is described in Algorithm~\ref{algo}. Line 1 assumes that the input QC has already gone through the process of replacement above. The process for calculating the phase functions and logic functions is described in Lines 2-7. Then, Lines 8-12 describe the process of finding logic inside the circuit itself that can be used to drive a phase correction. If one is found, then we simply need to place the two S gates after that gate to correct the phase. Finally, if there are none found, Lines 14-20 describe the process by which phase correction logic is generated and appended to the quantum circuit. Example~\ref{ex-table} details an example using the figure in Fig~\ref{sample}
+
+\begin{example}
+  \label{ex-table}
+  We transform the circuit in Fig~\ref{sample} this time using the proposed method. Table \ref{table-sample-new} outlines the actions of Lines 2-7. We can see that the resulting logic is much simpler, and Fig~\ref{sample-new} shows the resulting circuit. This time, the T-gate cost is 72, resulting in significant savings over both the naive case and the regular RTOF case. 
+\end{example}
+
+%% \begin{figure*}[btp]
+%%   %\begin{center}
+%%   \begin{minipage}[b]{0.45\linewidth}
+%%     \centering
+%%     \includegraphics[width=6cm]{img/decomp.pdf}
+%%     \caption{Decomposition of a MPMCT gate into multiple Toffoli gates with an ancilla}
+%%     \label{decomp}
+%%   \end{minipage}
+%%   %\end{center}
+%% \end{figure*}

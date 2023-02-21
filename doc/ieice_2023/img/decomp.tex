@@ -1,0 +1,20 @@
+\documentclass[border=2px]{standalone}
+
+\usepackage[braket, qm]{qcircuit}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\newcommand*\circled[1]{\tikz[baseline=(char.base)]{
+    \node[shape=circle, draw, inner sep=1pt, 
+      minimum height={\f@size*1.6},] (char) {\vphantom{WAH1g}#1};}}
+
+\begin{document}
+\scalebox{1.0}{
+\Qcircuit @C=1.0em @R=0.8em @!R { \\
+	 	\nghost{{x}_{0} :  } & \lstick{{x}_{0} :  } & \ctrl{1} & \qw & \ctrl{1} & \qw & \qw\\
+	 	\nghost{{x}_{1} :  } & \lstick{{x}_{1} :  } & \ctrl{2} & \qw & \ctrl{2} & \qw & \qw\\
+	 	\nghost{{x}_{2} :  } & \lstick{{x}_{2} :  } & \qw & \ctrl{1} & \qw & \qw & \qw\\
+	 	\nghost{{a} :  } & \lstick{{a} :  } & \gate{\textcircled{S}} & \ctrl{1} & \gate{\textcircled{S$^{\dagger}$}} & \qw & \qw\\
+	 	\nghost{{f} :  } & \lstick{{f} :  } & \qw & \gate{\textcircled{S}} & \qw & \qw & \qw\\
+\\ }}
+\end{document}

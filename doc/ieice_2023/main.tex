@@ -1,0 +1,124 @@
+\documentclass[paper]{ieice}
+%\usepackage[pdftex]{graphicx,xcolor}
+\usepackage[pdftex]{graphicx}
+\usepackage[fleqn]{amsmath}
+\usepackage{newtxtext}
+\usepackage[varg]{newtxmath}
+\usepackage{caption}
+
+%\usepackage{CJKutf8}
+%\usepackage{amsmath,amssymb,amsfonts}
+%\usepackage{graphicx}
+\usepackage{textcomp}
+%\usepackage{xcolor}
+%\usepackage{braket}
+%\usepackage[ruled,vlined]{algorithm2e}
+%\usepackage{algorithmic}
+\usepackage{subfigure}
+\usepackage{url}
+\usepackage{subfigure}
+\usepackage{hyperref}
+%\renewcommand{\algorithmicforall}{\textbf{for each}}
+\usepackage[noadjust]{cite}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage[T1]{fontenc}
+\usepackage{mdframed}
+\usepackage{algorithm, algpseudocode} % texlive-science
+\usepackage[braket, qm]{qcircuit}
+\usepackage{tikz}
+
+\newcommand*\rtofstarg{\tikz[baseline=(char.base)]{
+            \node[shape=circle,double,draw,inner sep=1pt,minimum width=16pt] (char) {S};}}
+\newcommand*\rtofsdgtarg{\tikz[baseline=(char.base)]{
+            \node[shape=circle,double,draw,inner sep=1pt] (char) {S$^{\dagger}$};}}
+\newcommand*\rtoftarg{\tikz[baseline=(char.base)]{
+            \node[shape=circle,double,draw,inner sep=1pt] (char) {\phantom{S$^{\dagger}$}};}}
+\newcommand*\rtofsctrl{\tikz[baseline=(char.base)]{
+            \node[shape=circle,double,draw,inner sep=1pt,fill=black, minimum width=3pt] (char) {};}}
+
+\newtheorem{definition}{Definition}
+\newtheorem{example}{Example}
+
+\newcount\NGCcolor
+\NGCcolor=1
+%\NGCcolor=0
+\ifnum\NGCcolor<1
+  \newcommand{\redout}[1]{\textcolor{red}{\bf #1}}
+  \newcommand{\blueout}[1]{\textcolor{blue}{\bf #1}}
+  \newcommand{\greenout}[1]{\textcolor{green}{\bf #1}}
+  \newcommand{\cyannout}[1]{\textcolor{cyan}{\bf #1}}
+  \newcommand{\magentaout}[1]{\textcolor{magenta}{\bf #1}}
+  \newcommand{\yellowout}[1]{\textcolor{yellow}{\bf #1}}
+\else
+  \newcommand{\redout}[1]{#1}
+  \newcommand{\blueout}[1]{#1}
+  \newcommand{\greenout}[1]{#1}
+  \newcommand{\cyannout}[1]{#1}
+  \newcommand{\magentaout}[1]{#1}
+  \newcommand{\yellowout}[1]{#1}
+\fi
+
+\setcounter{page}{1}
+
+\field{A}
+\title{Optimization of T-Count in Quantum Circuits using alternate forms of the Relative Phase Toffoli Gate}
+\authorlist{%
+ \authorentry[dizzy@ngc.is.ritsumei.ac.jp]{David Clarino}{n}{rits}\MembershipNumber{}
+ \authorentry[sousai@ngc.is.ritsumei.ac.jp]{Shohei Kuroda}{n}{rits}\MembershipNumber{}
+ \authorentry[ger@cs.ritsumei.ac.jp]{Shigeru Yamashita}{e}{rits}\MembershipNumber{}
+}
+\affiliate[rits]{The author is with the Graduate School of Information Science and Engineering, Ritsumeikan University, Shiga, 525-8577 Japan.
+}
+
+
+\begin{document}
+\maketitle
+
+\begin{summary}
+Toffoli gates are an important primitive in reversible Boolean logic.  In quantum computation, these Toffoli gates are composed using other elementary gates, most notably the Clifford+T basis. However, in fault-tolerant implementations of quantum circuits, a non-transversal gate like the T gate incurs extra cost relative to transversal gates like the S and CNOT gates. Relative-phase Toffoli Gates (RTOF) have been proposed as a way to minimize this “T-depth” at the cost of incurring a relative phase that could skew the final quantum states. While previous research has proposed a way to use transversal S gates to eliminate this relative phase, this paper proposes using different forms of the RTOF including incorporating S gates into it or moving around its input bits
+\end{summary}
+\begin{keywords}
+relative-phase Toffoli gates (RTOF), an S gate, circuit optimization
+\end{keywords}
+\setlength\textfloatsep{4pt}
+\setlength\floatsep{0pt}
+\setlength\abovecaptionskip{4pt}
+
+
+\input{Intro}
+\input{Pre}
+\input{Pro}
+\input{Exp}
+\input{Concl}
+
+\bibliographystyle{ieicetr}%
+\bibliography{ref}%
+
+\vspace{-20mm}
+
+\profile[matsuo.pdf]{David Clarino}{received his BS EECS and BA Physics from UC Berkeley and MS from Santa Clara University. He is currently a student at the Graduate School of Information Science and Engineering, Ritsumeikan University, Shiga, Japan. His research interests include quantum circuit design and quantum circuit verification and has previously worked on SoC design verification}
+
+\vspace{-5mm}
+
+\profile[hattori.pdf]{Shohei Kuroda}{received his B.E. and M.E. degrees in Information Science and Engineering from Ritsumeikan University in 2018 and 2020, respectively. He is currently a graduate student of Graduate School of Information Science and Engineering, Ritsumeikan University, Shiga, Japan. His research interests include quantum circuit design, quantum cost reduction and synthesis of the nearest neighbor architecture.
+}
+
+\vspace{-5mm}
+
+\profile[Yamashita.pdf]{Shigeru Yamashita}{is a professor at the
+Department of Computer Science, College
+of Information Science and Engineering,
+Ritsumeikan University. He received
+his B.E., M.E. and Ph.D. degrees in Information
+Science from Kyoto University,
+Kyoto, Japan, in 1993, 1995 and 2001, respectively.
+His research interests include
+new types of computation and logic synthesis for them. He received
+the 2000 IEEE Circuits and Systems Society Transactions
+on Computer-Aided Design of Integrated Circuits and Systems
+Best Paper Award, SASIMI 2010 Best Paper Award, 2010 IPSJ
+Yamashita SIG Research Award, and 2010 Marubun Academic
+Achievement Award of the Marubun Research Promotion Foundation.
+He is a senior member of IEEE, and a member of IPSJ.}
+\end{document}
