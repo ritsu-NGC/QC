@@ -16,20 +16,21 @@
 
 \usepackage[braket, qm]{qcircuit}
 \usepackage{tikz}
-
 \newcommand*\rtofstarg{\tikz[baseline=(char.base)]{
             \node[shape=circle,double,draw,inner sep=1pt,minimum width=16pt] (char) {S};}}
-\newcommand*\rtofsctrl{\tikz[baseline=(char.base)]{
-            \node[shape=circle,double,draw,inner sep=1pt,fill=black, minimum width=3pt] (char) {};}}
-\newcommand*\circled[1]{\tikz[baseline=(char.base)]{
-            \node[shape=circle,double,draw,inner sep=1pt] (char) {#1};}}
+\newcommand*\rtofsdgtarg{\tikz[baseline=(char.base)]{
+            \node[shape=circle,double,draw,inner sep=1pt] (char) {S$^{\dagger}$};}}
 \newcommand*\rtoftarg{\tikz[baseline=(char.base)]{
             \node[shape=circle,double,draw,inner sep=1pt] (char) {\phantom{S$^{\dagger}$}};}}
+\newcommand*\rtofsctrl{\tikz[baseline=(char.base)]{
+            \node[shape=circle,double,draw,inner sep=1pt,fill=black, minimum width=3pt] (char) {};}}
+\newcommand*\rtofsctrlo{\tikz[baseline=(char.base)]{
+            \node[shape=circle,double,draw,inner sep=1pt,fill=white, minimum width=3pt] (char) {};}}
 \begin{document}
 \begin{figure*}[hbt]
   \begin{minipage}{1.0\linewidth}
     \begin{center}
-      \input{rtofs_sym}
+      \input{proposed_qc}
       \label{rtofs_sym}
     \end{center}
   \end{minipage}
