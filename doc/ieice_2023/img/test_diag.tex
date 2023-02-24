@@ -1,0 +1,45 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+% The preceding line is only needed to identify funding in the first footnote. If that is unneeded, please comment it out.
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+% \usepackage{algorithmic}
+\usepackage[dvipdfmx]{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage[T1]{fontenc}
+\usepackage{mdframed}
+\usepackage{algorithm, algpseudocode} % texlive-science
+\usepackage[braket, qm]{qcircuit}
+
+
+\usepackage[braket, qm]{qcircuit}
+\usepackage{tikz}
+\newcommand*\rtofstarg{\tikz[baseline=(char.base)]{
+            \node[shape=circle,double,draw,inner sep=1pt,minimum width=16pt] (char) {S};}}
+\newcommand*\rtofsdgtarg{\tikz[baseline=(char.base)]{
+            \node[shape=circle,double,draw,inner sep=1pt] (char) {S$^{\dagger}$};}}
+\newcommand*\rtoftarg{\tikz[baseline=(char.base)]{
+            \node[shape=circle,double,draw,inner sep=1pt] (char) {\phantom{S$^{\dagger}$}};}}
+\newcommand*\rtofsctrl{\tikz[baseline=(char.base)]{
+            \node[shape=circle,double,draw,inner sep=1pt,fill=black, minimum width=3pt] (char) {};}}
+\newcommand*\rtofsctrlo{\tikz[baseline=(char.base)]{
+            \node[shape=circle,double,draw,inner sep=1pt,fill=white, minimum width=3pt] (char) {};}}
+\begin{document}
+\begin{figure*}[hbt]
+  \begin{minipage}{1.0\linewidth}
+    \begin{center}
+      \input{proposed_qc}
+      \label{rtofs_sym}
+    \end{center}
+  \end{minipage}
+  \hspace*{5mm}
+  \begin{minipage}{1.0\linewidth}
+    \begin{center}
+      \input{alt-rtof}
+      \label{rtof}
+    \end{center}
+  \end{minipage}
+\end{figure*}
+\end{document}
