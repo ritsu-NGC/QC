@@ -15,7 +15,7 @@ sys.path.append(os.path.join('../src'))
 
 from circuit_to_logic import *
 
-def calculate(qc,bdd,output,constants,standard=0):
+def calculate(qc,bdd,output,constants,standard=0,alt_rtof=1):
 
     qubit_states = {}
 
@@ -52,10 +52,10 @@ def calculate(qc,bdd,output,constants,standard=0):
                 else:
                     add_phase[2] = virtual_state & ~ qubit_states[gate[1][-2]] &   qubit_states[gate[1][-1]]
                     add_phase[0] = ~add_phase[2]
-
-                    add_phase_alt    = add_phase.copy()
-                    add_phase_alt[2] = ~virtual_state & qubit_states[gate[1][-2]] &   qubit_states[gate[1][-1]]
-                    add_phase   = pick_a_b(add_phase,add_phase_alt,total_phase,bdd)
+                    if(alt_rtof == 1):
+                        add_phase_alt    = add_phase.copy()
+                        add_phase_alt[2] = ~virtual_state & qubit_states[gate[1][-2]] &   qubit_states[gate[1][-1]]
+                        add_phase   = pick_a_b(add_phase,add_phase_alt,total_phase,bdd)
 
                 total_phase = proc_total_phase(add_phase,total_phase,bdd,standard)
             if(standard):
