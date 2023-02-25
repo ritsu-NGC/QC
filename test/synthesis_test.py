@@ -288,11 +288,11 @@ class SynthesisTests(object):
         assert exp_logic_func[1] == act_func[0]['x1']
         assert exp_logic_func[2] == act_func[0]['x2']
         assert exp_logic_func[3] == act_func[0]['f0']
-        print("DCDEBUG Exp")
-        print(list(bdd.pick_iter(exp_phase_func[0])))
-        print("DCDEBUG Act")
-        print(list(bdd.pick_iter(act_func[1][0])))
-        print("DCDEBUG Act2")
+        # print("DCDEBUG Exp")
+        # print(list(bdd.pick_iter(exp_phase_func[0])))
+        # print("DCDEBUG Act")
+        # print(list(bdd.pick_iter(act_func[1][0])))
+        # print("DCDEBUG Act2")
         print(list(bdd.pick_iter(act_func[1][2])))
         assert exp_phase_func[0] == act_func[1][0]
         assert exp_phase_func[1] == act_func[1][1]
