@@ -15,7 +15,7 @@ sys.path.append(os.path.join('../src'))
 
 from circuit_to_logic import *
 
-def calculate(qc,bdd,output,constants,standard=0):
+def calculate(qc,bdd,output,constants,standard=0,alt_rtof=1):
 
     qubit_states = {}
 
@@ -52,15 +52,12 @@ def calculate(qc,bdd,output,constants,standard=0):
                 else:
                     add_phase[2] = virtual_state & ~ qubit_states[gate[1][-2]] &   qubit_states[gate[1][-1]]
                     add_phase[0] = ~add_phase[2]
+                    if(alt_rtof == 1):
+                        add_phase_alt    = add_phase.copy()
+                        add_phase_alt[2] = ~virtual_state & qubit_states[gate[1][-2]] &   qubit_states[gate[1][-1]]
+                        add_phase   = pick_a_b(add_phase,add_phase_alt,total_phase,bdd)
 
-                add_phase_alt    = add_phase.copy()
-                add_phase_alt[2] = ~virtual_state & qubit_states[gate[1][-2]] &   qubit_states[gate[1][-1]]
-                if(sizea_lt_sizeb(add_phase,add_phase_alt)):
-                    total_phase = proc_total_phase(add_phase_alt,total_phase,bdd,standard)
-                else:
-                    total_phase = proc_total_phase(add_phase,total_phase,bdd,standard)
-
-
+                total_phase = proc_total_phase(add_phase,total_phase,bdd,standard)
             if(standard):
                 qubit_states[gate[1][2]]  = xor_node(qubit_states[gate[1][2]], qubit_states[gate[1][0]] & qubit_states[gate[1][1]],bdd)
             else:
@@ -268,29 +265,44 @@ def get_constants(qc, constants_string):
     return constants
 
 def proc_total_phase(add_phase, total_phase, bdd, standard):
+    ret_total_phase = total_phase.copy()
     if(standard):
-        tmp = total_phase[3]
-        total_phase[3] = xor_node(total_phase[3],(total_phase[3] & add_phase[1]),bdd) | (add_phase[1] & total_phase[(2)])
-        total_phase[2] = xor_node(total_phase[2],(total_phase[2] & add_phase[1]),bdd) | (add_phase[1] & total_phase[(1)])
-        total_phase[1] = xor_node(total_phase[1],(total_phase[1] & add_phase[1]),bdd) | (add_phase[1] & total_phase[(0)])
-        total_phase[0] = xor_node(total_phase[0],(total_phase[0] & add_phase[1]),bdd) | (add_phase[1] & tmp)
+        tmp = ret_total_phase[3]
+        ret_total_phase[3] = xor_node(ret_total_phase[3],(ret_total_phase[3] & add_phase[1]),bdd) | (add_phase[1] & ret_total_phase[(2)])
+        ret_total_phase[2] = xor_node(ret_total_phase[2],(ret_total_phase[2] & add_phase[1]),bdd) | (add_phase[1] & ret_total_phase[(1)])
+        ret_total_phase[1] = xor_node(ret_total_phase[1],(ret_total_phase[1] & add_phase[1]),bdd) | (add_phase[1] & ret_total_phase[(0)])
+        ret_total_phase[0] = xor_node(ret_total_phase[0],(ret_total_phase[0] & add_phase[1]),bdd) | (add_phase[1] & tmp)
 
-    tmp = total_phase[0]
-    total_phase[0] = xor_node(total_phase[0],(total_phase[0] & add_phase[2]),bdd) | (add_phase[2] & total_phase[(2)])
-    total_phase[2] = xor_node(total_phase[2],(total_phase[2] & add_phase[2]),bdd) | (add_phase[2] & tmp)
+    tmp = ret_total_phase[0]
+    ret_total_phase[0] = xor_node(ret_total_phase[0],(ret_total_phase[0] & add_phase[2]),bdd) | (add_phase[2] & ret_total_phase[(2)])
+    ret_total_phase[2] = xor_node(ret_total_phase[2],(ret_total_phase[2] & add_phase[2]),bdd) | (add_phase[2] & tmp)
 
     if(standard):
-        tmp = total_phase[1]
-        total_phase[1] = xor_node(total_phase[1],(total_phase[1] & add_phase[2]),bdd) | (add_phase[2] & total_phase[(3)])
-        total_phase[3] = xor_node(total_phase[3],(total_phase[3] & add_phase[2]),bdd) | (add_phase[2] & tmp)
+        tmp = ret_total_phase[1]
+        ret_total_phase[1] = xor_node(ret_total_phase[1],(ret_total_phase[1] & add_phase[2]),bdd) | (add_phase[2] & ret_total_phase[(3)])
+        ret_total_phase[3] = xor_node(ret_total_phase[3],(ret_total_phase[3] & add_phase[2]),bdd) | (add_phase[2] & tmp)
                     
-        tmp = total_phase[0]
-        total_phase[0] = xor_node(total_phase[0],(total_phase[0] & add_phase[3]),bdd) | (add_phase[3] & total_phase[(1)])
-        total_phase[1] = xor_node(total_phase[1],(total_phase[1] & add_phase[3]),bdd) | (add_phase[3] & total_phase[(2)])
-        total_phase[2] = xor_node(total_phase[2],(total_phase[2] & add_phase[3]),bdd) | (add_phase[3] & total_phase[(3)])
-        total_phase[3] = xor_node(total_phase[3],(total_phase[3] & add_phase[3]),bdd) | (add_phase[3] & tmp)
+        tmp = ret_total_phase[0]
+        ret_total_phase[0] = xor_node(ret_total_phase[0],(ret_total_phase[0] & add_phase[3]),bdd) | (add_phase[3] & ret_total_phase[(1)])
+        ret_total_phase[1] = xor_node(ret_total_phase[1],(ret_total_phase[1] & add_phase[3]),bdd) | (add_phase[3] & ret_total_phase[(2)])
+        ret_total_phase[2] = xor_node(ret_total_phase[2],(ret_total_phase[2] & add_phase[3]),bdd) | (add_phase[3] & ret_total_phase[(3)])
+        ret_total_phase[3] = xor_node(ret_total_phase[3],(ret_total_phase[3] & add_phase[3]),bdd) | (add_phase[3] & tmp)
 
-    return total_phase
+    return ret_total_phase
 
-def sizea_lt_sizeb(a,b):
-    return False
+def pick_a_b(a,b,total_phase,bdd):
+    #ヒューリスティックは、なるべく、１の数を2^(n-1)をさける
+    a_tot   = proc_total_phase(a,total_phase,bdd,standard=0)
+    b_tot   = proc_total_phase(b,total_phase,bdd,standard=0)
+    #bdd.varsはscratch0とscratch1を含んでいる。それを無視する
+    a_count = a_tot[2].count(len(bdd.vars) - 2)
+    b_count = b_tot[2].count(len(bdd.vars) - 2)
+    max_len = max(a_count,b_count)
+    min_len = min(a_count,b_count)
+    var_len = math.pow(2,len(bdd.vars) - 1)
+    if( max_len > var_len):
+        return (a if (max_len == a_count) else b)
+    else:
+        return (a if (min_len == a_count) else b)
+    
+    return a

@@ -233,9 +233,9 @@ class SynthesisTests(object):
                           bdd.add_expr('x2'),
                           bdd.add_expr('~x0 & ~x1 & x2 | ~x0 & x1 & ~x2 | x0 & ~x1 & ~x2 | x0 & x1 & x2')]
 
-        exp_phase_func = [bdd.add_expr('~((~x0 & x1 & ~x2) | (x0 & ~x1 & ~x2) | (x0 & x1 & x2))'),
+        exp_phase_func = [bdd.add_expr('~(x1 & ~x0)'),
                           bdd.add_expr('False'),
-                          bdd.add_expr('(~x0 & x1 & ~x2) | (x0 & ~x1 & ~x2) | (x0 & x1 & x2)'),
+                          bdd.add_expr('x1 & ~x0'),
                           bdd.add_expr('False')]
 
 
@@ -247,8 +247,53 @@ class SynthesisTests(object):
         assert exp_logic_func[1] == act_func[0]['x1']
         assert exp_logic_func[2] == act_func[0]['x2']
         assert exp_logic_func[3] == act_func[0]['f0']
-        #print("DCDEBUG Exp")
-        #print(list(bdd.pick_iter(exp_phase_func[0])))
+        print("DCDEBUG Exp")
+        print(list(bdd.pick_iter(exp_phase_func[0])))
+        print("DCDEBUG Act")
+        print(list(bdd.pick_iter(act_func[1][0])))
+        print("DCDEBUG Act2")
+        print(list(bdd.pick_iter(act_func[1][2])))
+        assert exp_phase_func[0] == act_func[1][0]
+        assert exp_phase_func[1] == act_func[1][1]
+        assert exp_phase_func[2] == act_func[1][2]
+        assert exp_phase_func[3] == act_func[1][3]
+
+    def test_no_alt_paper_example(self):
+        bdd = cudd.BDD()
+        bdd.declare('x0','x1','x2','f0','scratch0','scratch1')
+
+        qr = QuantumRegister(3,'x')
+        fr = QuantumRegister(1,'f')
+
+        qc = QuantumCircuit(qr,fr)
+
+        qc = paper_example_qc(qc,qr,fr)
+
+        exp_logic_func = [bdd.add_expr('x0'),
+                          bdd.add_expr('x1'),
+                          bdd.add_expr('x2'),
+                          bdd.add_expr('~x0 & ~x1 & x2 | ~x0 & x1 & ~x2 | x0 & ~x1 & ~x2 | x0 & x1 & x2')]
+
+        exp_phase_func = [bdd.add_expr('~((~x0 & x1 & ~x2) | (x0 & ~x1 & ~x2) | (x0 & x1 & x2))'),
+                          bdd.add_expr('False'),
+                          bdd.add_expr('(~x0 & x1 & ~x2) | (x0 & ~x1 & ~x2) | (x0 & x1 & x2)'),
+                          bdd.add_expr('False')]
+
+
+        outputs = get_output(qc, '111-')
+        constants = get_constants(qc, '---0')
+        act_func = calculate(qc,bdd,outputs, constants,alt_rtof=0)
+
+        assert exp_logic_func[0] == act_func[0]['x0']
+        assert exp_logic_func[1] == act_func[0]['x1']
+        assert exp_logic_func[2] == act_func[0]['x2']
+        assert exp_logic_func[3] == act_func[0]['f0']
+        # print("DCDEBUG Exp")
+        # print(list(bdd.pick_iter(exp_phase_func[0])))
+        # print("DCDEBUG Act")
+        # print(list(bdd.pick_iter(act_func[1][0])))
+        # print("DCDEBUG Act2")
+        print(list(bdd.pick_iter(act_func[1][2])))
         assert exp_phase_func[0] == act_func[1][0]
         assert exp_phase_func[1] == act_func[1][1]
         assert exp_phase_func[2] == act_func[1][2]
