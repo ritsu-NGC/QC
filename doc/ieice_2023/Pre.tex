@@ -46,6 +46,24 @@ Total Phase   & $000\frac{\pi}{2}\frac{3\pi}{2}\frac{\pi}{2}0\frac{\pi}{2}$ & & 
 \end{tabular}
   \end{center}
 \end{table*}
+\begin{figure*}[t]
+ \begin{center}
+%  \begin{minipage}[c]{1.8\linewidth}
+%    \centering
+%   \makebox[0.8\linewidth][c] {
+   % \includegraphics[natwidth=1141,natheight=229,width=10cm]{img/sample_new.pdf
+   \scalebox{0.7} {
+     \input{img/sample_qc_corr}
+   }
+        %\includegraphics[width=14cm]{img/proposed_qc.pdf}
+%    }
+%    }
+    \caption{The circuit Fig.~\ref{sample} after erasing relative phase errors using the Existing Method}
+    \label{sample-qc-corr}
+%  \end{minipage}
+  \end{center}
+   %\vspace*{-0.5cm}
+\end{figure*}
 
 \renewcommand{\arraystretch}{1}
 
@@ -74,7 +92,7 @@ In this paper, we also use S and S$^{\dagger}$ gates which add $+\frac{\pi}{2}$ 
  % \label{sec-rtof}
  % RTOFの論理，位相，コスト
 
-An RTOF (Relative-Phase Toffoli) gate~\cite{bib-rtof} has two control bits and one target bit. It inverts the state of the target bit (i.e., $\ket{1}$ to $\ket{0}$ and $\ket{0}$ to $\ket{1}$) when the states of the both control bits are $\ket{11}$. A Toffoli gate consists of 7 T gates as shown in Fig.~\ref{toffoli} whereas an RTOF consists of 4 T gates as shown in Fig.~\ref{rtof}.
+An RTOF (Relative-Phase Toffoli) gate~\cite{bib-rtof} has two control bits and one target bit. It inverts the basis state of the target bit (i.e., $\ket{1}$ to $\ket{0}$ and $\ket{0}$ to $\ket{1}$) when the states of the both control bits are $\ket{11}$. A Toffoli gate consists of 7 T gates as shown in Fig.~\ref{toffoli} whereas an RTOF consists of 4 T gates as shown in Fig.~\ref{rtof}. One may notice that the version of the RTOF that is used here is similar to the n-controlled-iX gate from ~\cite{bib-selinger-rtof} for $n=2$, with one less CNOT gate. As noted in ~\cite{bib-rtof}, removing this gate only affects the phase, so it only transforms an RTOF gate into another RTOF gate. We will subsume this
 
 %
 %図\ref{toffoli}に示すとおり，Toffoliゲートは７つのTゲートで構成されており
