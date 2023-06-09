@@ -28,9 +28,11 @@ def retrieve_gates(qc):
         temp_list = []
         temp_list.append(gate[0].name)
         qubit_list = []
+        
         for i in range(len(gate[1])):
             qubit_list.append(gate[1][i].register.name + str(gate[1][i].index))
         temp_list.append(qubit_list)
+        #temp_list.append(gate)
         gates_list.append(temp_list)
     return gates_list
 
@@ -140,7 +142,7 @@ def get_rtof(qc,x0,x1,f):
     #ret_qc = QuantumCircuit(qc.qubits)
     ret_qc = qc.copy()
     ret_qc.clear()
-    ret_qc.s(f)
+    #DCDEBUG ret_qc.s(f)
     ret_qc.h(f)
     ret_qc.t(f)
     ret_qc.cx(x1,f)
@@ -150,7 +152,26 @@ def get_rtof(qc,x0,x1,f):
     ret_qc.cx(x1,f)
     ret_qc.tdg(f)
     ret_qc.h(f)
-    ret_qc.sdg(f)
+    #DCDEBUG ret_qc.sdg(f)
+    #print("DCDEBUG get_rtof")
+    #print(ret_qc.draw())
+    return ret_qc
+
+def get_rtof_alt(qc,x0,x1,f):
+    #ret_qc = QuantumCircuit(qc.qubits)
+    ret_qc = qc.copy()
+    ret_qc.clear()
+    #DCDEBUG ret_qc.s(f)
+    ret_qc.h(f)
+    ret_qc.tdg(f)
+    ret_qc.cx(x1,f)
+    ret_qc.t(f)
+    ret_qc.cx(x0,f)
+    ret_qc.tdg(f)
+    ret_qc.cx(x1,f)
+    ret_qc.t(f)
+    ret_qc.h(f)
+    #DCDEBUG ret_qc.sdg(f)
     #print("DCDEBUG get_rtof")
     #print(ret_qc.draw())
     return ret_qc

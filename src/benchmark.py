@@ -6,7 +6,10 @@ import time
 
 def write_csv(CSV_FILE, data):
     with open(CSV_FILE, 'w', encoding='utf-8', newline='') as f:
-        header = ["Circuit_Name", "All_Toffoli", "Conventional_Method", "Proposed_Method", "Decreased", "Decreased%", "Time"]
+        header = []
+        for key in data[0]:
+            header.append(key)
+        #header = ["Circuit_Name", "All_Toffoli", "Conventional_Method", "Proposed_Method", "Standard Method", "No_Alt_method", "Decreased", "Decreased%", "Time","Found"]
         #header = ["Circuit_Name", "All_Toffoli", "Conventional_Method", "Proposed_Method", "Decreased%", "Time"]
         writer = csv.DictWriter(f, header)
         writer.writeheader()
@@ -34,9 +37,20 @@ def benchmark(CSV_FILE):
         result_tmp["Circuit_Name"] = circuit_name
         # result_tmp["Time"] = int(result_tmp["Time"])     # round(time)
         end = time.time()
-        result_tmp["Time"] = int((end - start)*1000)    # round(time)
-        result_tmp["Decreased"] = result_tmp["Conventional_Method"] - result_tmp["Proposed_Method"]
-        result_tmp["Decreased%"] = round(100 * result_tmp["Decreased"] / result_tmp["Conventional_Method"],2)
+        result_tmp["Time"]              = int((end - start)*1000)    # round(time)
+        result_tmp["ConvlvsTOF"]    = result_tmp["All_Toffoli"] - result_tmp["Conventional_Method"]
+        result_tmp["ConvlvsTOF%"]   = round(100 * result_tmp["ConvlvsTOF"]/ result_tmp["All_Toffoli"],2)
+
+        result_tmp["vsAllToffoli"]      = result_tmp["All_Toffoli"] - result_tmp["Proposed_Method"]
+        result_tmp["vsAllToffoli%"]     = round(100 * result_tmp["vsAllToffoli"] / result_tmp["All_Toffoli"],2)
+        result_tmp["vsConventional"]    = result_tmp["Conventional_Method"] - result_tmp["Proposed_Method"]
+        result_tmp["vsConventional%"]   = round(100 * result_tmp["vsConventional"]/ result_tmp["Conventional_Method"],2)
+        result_tmp["vsExisting"]        = result_tmp["Standard_Method"] - result_tmp["Proposed_Method"]
+        result_tmp["vsExisting%"]       = round(100 * result_tmp["vsExisting"]/ result_tmp["Standard_Method"],2)
+        result_tmp["vsAllARTOF"]        = result_tmp["No_Alt_Method"] - result_tmp["Proposed_Method"]
+        result_tmp["vsAllARTOF%"]       = round(100 * result_tmp["vsExisting"]/ result_tmp["No_Alt_Method"],2)
+        result_tmp["Decreased"]         = result_tmp["Conventional_Method"] - result_tmp["Proposed_Method"]
+        result_tmp["Decreased%"]        = round(100 * result_tmp["Decreased"] / result_tmp["Conventional_Method"],2)
         print(result_tmp)
         results.append(result_tmp)
 

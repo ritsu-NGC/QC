@@ -448,6 +448,55 @@ class SynthesisTests(object):
         # assert str(result_ggp.equivalence) == "Equivalence.equivalent", (result_ggp)
         assert str(result.equivalence) == "equivalent", (result)
 
+    def test_gen_existing_paper_example(self):   ### future work ###
+        qr = QuantumRegister(3, 'x')
+        qf = QuantumRegister(1, 'f')
+        qp = QuantumRegister(4, 'p')
+        qc_exp   = QuantumCircuit(qr,qf,qp)
+        #qc_exp   = QuantumCircuit(qr,qf)
+        qc_exp   = paper_example_qc(qc_exp,qr,qf)
+        # qc_exp.x(qr[1])
+        # qc_exp.ccx(qr[0],qr[1],qr[2])
+        # qc_exp.ccx(qr[2],qr[3],qf[0])
+        # qc_inv   = qc_exp.inverse()
+        # qc_exp.s(qf[0])
+        # qc_exp.s(qf[0])
+        # qc_exp   = qc_exp.compose(qc_inv)
+
+#        qc_act_arr      = synthesize(qc_exp,["f0"],[qr,qf])
+
+#        qc_act          = qc_act_arr[2] #DCDEBUG for now only debug the pi case
+        outputs = get_output(qc_exp, '111-1111')
+        constants = get_constants(qc_exp, '---00000')
+        qc_act          = synthesize(qc_exp,outputs,[qr,qf],constants,standard=0,alt_rtof=0)[0]
+#        qc_act          = synthesize(qc_exp,["f0"],[qr,qf],{"f0":0})
+
+        config          = Configuration()
+        # config.strategy = Strategy.compilationflow
+        # print(type(qi.Operator(qc_act).data)        )
+        # numpy.set_printoptions(threshold=sys.maxsize)
+        # print(qi.Operator(qc_act).data)
+        result          = verify(qc_exp,qc_act,config)
+
+        # ggp             = qc_act.compose(qc_exp.inverse())
+        # matid           = qc_exp.copy().clear()
+        # print(matid)
+        # result_ggp      = verify(ggp,matid,config)
+        #result_ggp      = verify(ggp,matid)
+
+        # print(result)
+        # print(str(result.equivalence))
+        print('qc_act')
+        print(qc_act.draw())
+        # print('qc_exp')
+        # print(qc_exp.draw())
+
+        # print("DCDEBUG ggp")
+        # print(ggp.draw())
+
+        # assert str(result_ggp.equivalence) == "Equivalence.equivalent", (result_ggp)
+        assert str(result.equivalence) == "equivalent", (result)
+
     def test_gen_two_bit_add(self): ### future work ###
         x  = QuantumRegister(2, 'x')
         y  = QuantumRegister(2, 'y')
