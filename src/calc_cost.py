@@ -1,5 +1,13 @@
 from circuit_to_logic import retrieve_gates
 
+def count_t(qc):
+    GCount = 0
+    qc_gates = retrieve_gates(qc)
+    for type, qubit_list in qc_gates:
+        if len(qubit_list) >= 3:
+            GCount += 1
+    return GCount
+
 def all_toffoli(qc):
     Tcount = 0
     qc_gates = retrieve_gates(qc)
