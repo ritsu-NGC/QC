@@ -58,16 +58,16 @@ Total Phase   & $000\frac{\pi}{2}\frac{3\pi}{2}\frac{\pi}{2}0\frac{\pi}{2}$ & & 
 % circuits are called quantum Boolean circuits~\cite{bib-circuit} which are
 % usually designed by using Toffoli gates at first.
 
-In this paper, we consider {\it quantum Boolean circuit}~\cite{bib-circuit}. that implement Boolean functions, consisting of Toffoli gates, T gates, S gates and relative-phase Toffoli gates (RTOFs)~\cite{bib-rtof}. Then, as we will explain later, it is enough to consider the functionality of such quantum circuits by using a classical Boolean function with phase information independently.
+In this paper, we consider {\it quantum Boolean circuits}~\cite{bib-circuit} that implement Boolean functions, consisting of Toffoli gates, T gates, S gates and relative-phase Toffoli gates (RTOFs)~\cite{bib-rtof}. Then, as we will explain later, it is enough to consider the functionality of such quantum circuits by using a classical Boolean function while representing the phase information independently.
 
-We denote the primary inputs of a circuit by $x_1, x_2, \cdots,x_{n}$  when we have $n$ primary inputs. Each qubit state in a circuit consisting Toffoli and RTOF gates can be represented by a Boolean function with respect to $x_1, x_2, \cdots,x_{n}$.
+We denote the primary inputs of a circuit by $x_1, x_2, \cdots,x_{n}$  when we have $n$ primary inputs. Each qubit state in a circuit consisting of Toffoli and RTOF gates can be represented by a Boolean function with respect to $x_1, x_2, \cdots,x_{n}$.
 
 
 For example, Fig.~\ref{toffoli-f} shows a circuit consisting of a single Toffoli gate. The primary inputs are $x_1, x_2$ and $x_3$, and the functions to represent the qubit states after the gate are  $f_{1}=x_1, f_{2}=x_2, f_{3}=(x_1 \cdot x_2) \oplus x_3$ as shown in  Fig.~\ref{toffoli-f}.
 
 \subsection{T Gates and S Gates}
 After designing a quantum Boolean circuit consisting of Toffoli gates, we need to decompose each Toffoli gate into physically realizable primitive gates. For fault-tolerant quantum computation, CNOT, T and H gates comprise a common primitive gate set. A T gate is a quantum-specific gate which acts on one qubit, and it adds $+\frac{\pi}{4}$ phase to the quantum state if the qubit is in $\ket{1}$. A T$^{\dagger}$ gate adds $-\frac{\pi}{4}$ phase.
-In this paper, we also use S and S$^{\dagger}$ gates which add $+\frac{\pi}{2}$ and $-\frac{\pi}{2}$ phases, respectively similar to  T gates. In other words, an S gate corresponds to two T gates. However, as mentioned before an S gate is much less expensive than a T gate. This means that when correcting  $+\frac{\pi}{2}$ and $-\frac{\pi}{2}$ phases, it is advantageous to use utilize S or S$^{\dagger}$ gates.
+In this paper, we also use S and S$^{\dagger}$ gates which add $+\frac{\pi}{2}$ and $-\frac{\pi}{2}$ phases, respectively similar to  T gates. In other words, an S gate corresponds to two T gates. However, as mentioned before an S gate is much less expensive than a T gate. This means that when correcting  $+\frac{\pi}{2}$ and $-\frac{\pi}{2}$ phases, it is advantageous to utilize S or S$^{\dagger}$ gates.
 
 
 \subsection{Relative-Phase Toffoli Gates (RTOFs)}
@@ -88,14 +88,14 @@ An RTOF (Relative-Phase Toffoli) gate~\cite{bib-rtof} has two control bits and o
 %     つまり，RTOFゲートのコストはToffoliゲートのコストの4/7倍であると考
 %     えられる．
 
- As depicted in Fig.~\ref{rtof}, an RTOF has three inputs; the input quantum basis states are $\ket{000}$ to $\ket{111}$. Similar to Toffoli gates, an RTOF swaps  $\ket{110}$ and $\ket{111}$. In addition to this logic operation, RTOF gates add phases to some their output states that the equivalent Toffoli gate does not. The added phases are as shown in Table~\ref{table-rtof}. For example, when the input state is $\ket{110}$, a phase $+\pi/2$ is added.
+ As depicted in Fig.~\ref{rtof}, an RTOF has three inputs; the input quantum basis states are $\ket{000}$ to $\ket{111}$. Similar to Toffoli gates, an RTOF swaps  $\ket{110}$ and $\ket{111}$. In addition to this logic operation, RTOF gates add phases to some output states that the equivalent Toffoli gate does not. The added phases are as shown in Table~\ref{table-rtof}. For example, when the input state is $\ket{110}$, a phase $+\pi/2$ is added.
 
 
 \section{Optimization By Using RTOFs}
 \label{Sec:previous}
 To explain our method, first we need to introduce some terminology
 to analyze the added phases by T (T$^{\dagger}$) and S (S$^{\dagger}$)
-gates in the following section.
+gates.
 
 %%% Local Variables:
 %%% mode: japanese-latex

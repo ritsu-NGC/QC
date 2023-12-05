@@ -512,38 +512,31 @@ The above procedure can be summarized  in Algorithm~\ref{algo}.
 % コストをかけずに作成する関数を少なくできる．
 % 以上をまとめると，アルゴリズム\ref{algo}のようになる．
 \begin{algorithm}
-\caption{Erasing Relative Phases.}
-\label{algo}
-\begin{algorithmic}
-\Require A quantum Boolean circuit consisting of RTOFs.
-\Ensure  A modified quantum Boolean circuit without relative phase errors.
-\State Calculate each function after each gate, and the final relative
-phases for all the quantum states for the given circuit.
-\While{a useful function $f$ exists to decrease
-  $ON(F_\theta)$ for each $\theta$ such that $ON(F_\theta)\ne0$}
-\State Apply S or S$^{\dagger}$ gates appropriate times on a qubit where $f$ is
-calculated.
- \EndWhile
+  \caption{Erasing Relative Phases.}
+  \label{algo}
+  \begin{algorithmic}
+    \State QC \assign A quantum Boolean circuit consisting of RTOFs.
+    \For{every gate in QC}
+      \For{every qubit}
+        \State Update Boolean function $f$
+        \State Update additional Relative Phase
+      \EndFor
+    \EndFor
+    \For{every $f$ calculated}
+      \If{$f$ decrease $ON(F_\theta)$ for each $\theta$ such that $ON(F_\theta)\ne0$}
+        \State Apply S or S$^{\dagger}$ gates appropriate times on a qubit where $f$ is calculated.
+      \EndIf
+    \EndFor
 
-% \While{$ON(F_\theta)\ne0$である$\theta$において，Sゲートの適用によって$ON(F_\theta)=0$にできる論理が存在}
-% \State $ON(F_\theta)=0$にできる論理にSゲートを挿入
-% \EndWhile
-
-\For{$\theta=\frac{\pi}{2}, \pi, \frac{3\pi}{2}$}
-\If {$ON(F_\theta) \ne 0$}
-\State Add a sub-circuit to calculate a Boolean
-function $F_\theta(X)$ at the beginning.
-\State Apply S or S$^{\dagger}$ gates appropriate times on a qubit
-where $F_\theta(X)$ is calculated.
-\State Add a sub-circuit to calculate a Boolean
-function $F_\theta(X)$ again after the above S or S$^{\dagger}$
-gates.
-% $P(X)=\theta$となる全ての入力$X$が$1$である関数$f$を作成
-% \State $ON(F_\theta)=0$となるように，作成した関数$f$に$S$または$S^\dag$ゲートを適用
-%\State 作成した関数$f$の逆計算を行う回路を挿入
-\EndIf
-\EndFor
-\end{algorithmic}
+    \For{$\theta=\frac{\pi}{2}, \pi, \frac{3\pi}{2}$}
+      \If {$ON(F_\theta) \ne 0$}
+        \State Use RTOF to implement Boolean function $F_\theta(X)$ at the beginning.
+        \State Apply S or S$^{\dagger}$ gates appropriate times on a qubit where $F_\theta(X)$ is calculated.
+        \State Add a sub-circuit to calculate a Boolean function $F_\theta(X)$ again after the above S or S$^{\dagger}$ gates.
+      \EndIf
+    \EndFor
+    \State return (QC with no relative phase errors)
+  \end{algorithmic}
 \end{algorithm}
 
 
