@@ -16,52 +16,53 @@
 %%    \center
 %%    \label{table-results}
 %%  \end{table*}
- \begin{table*}[htbp]
+\begin{table*}[htbp]
    \begin{center}
      \caption{Experimental Results}
-     \scalebox{0.8}{
-     \begin{tabular}{c|c|c|c|c|c|c|c|c|c|c} 
+     \scalebox{1.0}{
+     \begin{tabular}{c|c|c|c|c|c|c|c} 
        \cline{1-1}
-       Circuit\_Name & All\_Toffoli(T) & Conventional(T) & Existing(T) & Proposed(T) & vsAllToffoli(T) & vsAllToffoli(\%) & vsExisting(T) & vsExisting(\%) & vsConventional(T) & vsConventional(\%)  \\ \hline
-       9symml\_195   & 10647        & 6420         & 6084     & 6084     & 4563           & 42.86           & 0          & 0            & 336            & 5.23                 \\ \hline
-       adr4\_197     & 2905         & 1900         & 17516    & 4044     & -1139          & -39.21          & 13472      & 76.91        & -2144          & -112.84            \\ \hline
-       alu2\_199     & 11235        & 6924         & 45316    & 9236     & 1999           & 17.79           & 36080      & 79.62        & -2312          & -33.39           \\ \hline
-       alu3\_200     & 7357         & 4558         & 34332    & 7068     & 289            & 3.93            & 27264      & 79.41        & -2510          & -55.07            \\ \hline
-       apla\_203     & 9541         & 5806         & 5468     & 5652     & 3889           & 40.76           & -184       & -3.37        & 154            & 2.65                \\ \hline
-       clip\_206     & 14777        & 9038         & 10732    & 8596     & 6181           & 41.83           & 2136       & 19.9         & 442            & 4.89               \\ \hline
-       cm85a\_209    & 7189         & 4390         & 4108     & 4268     & 2921           & 40.63           & -160       & -3.89        & 122            & 2.78                \\ \hline
-       dc2\_222      & 6531         & 4050         & 7612     & 4164     & 2367           & 36.24           & 3448       & 45.3         & -114           & -2.81              \\ \hline
-       decod\_217    & 6881         & 4388         & 4180     & 3932     & 2949           & 42.86           & 248        & 5.93         & 456            & 10.39               \\ \hline
-       dk17\_224     & 4515         & 2754         & 6668     & 2732     & 1783           & 39.49           & 3936       & 59.03        & 22             & 0.8                \\ \hline
-       life\_238     & 9667         & 5884         & 5524     & 5524     & 4143           & 42.86           & 0          & 0            & 360            & 6.12                 \\ \hline
-       misex1\_241   & 3969         & 2520         & 2684     & 2292     & 1677           & 42.25           & 392        & 14.61        & 228            & 9.05                \\ \hline
-       mlp4\_245     & 11921        & 7382         & 7092     & 7708     & 4213           & 35.34           & -616       & -8.69        & -326           & -4.42              \\ \hline
-       rd73\_252     & 3633         & 2406         & 8196     & 3476     & 157            & 4.32            & 4720       & 57.59        & -1070          & -44.47             \\ \hline
-       sao2\_257     & 4333         & 2602         & 2476     & 2476     & 1857           & 42.86           & 0          & 0            & 126            & 4.84                 \\ \hline
-       sqn\_258      & 5593         & 3466         & 4508     & 4468     & 1125           & 20.11           & 40         & 0.89         & -1002          & -28.91             \\ \hline
-       sym10\_262    & 13363        & 8050         & 7636     & 7636     & 5727           & 42.86           & 0          & 0            & 414            & 5.14                \\ \hline
-       sym9\_148     & 18403        & 11776        & 10516    & 10516    & 7887           & 42.86           & 0          & 0            & 1260           & 10.7                \\ \hline
-       sym9\_193     & 10647        & 6420         & 6084     & 6084     & 4563           & 42.86           & 0          & 0            & 336            & 5.23                \\ \hline
-       z4\_268       & 2583         & 1662         & 8788     & 2796     & -213           & -8.25           & 5992       & 68.18        & -1134          & -68.23 
+       Circuit\_Name & AllToffoli(T) & Conventional(T) & Existing(T) & Proposed(T) & vsAllToffoli(\%) & vsExisting(\%)  & vsConventional(\%)  \\ \hline
+       9symml\_195   & 10647         & 6420            & 6084        & 6084        & 0                & 0               & 5.23                \\ \hline
+       adr4\_197     & 2905          & 1900            & 17516       & 4044        & -39.21           & 76.91           & -112.84             \\ \hline
+       alu2\_199     & 11235         & 6924            & 45316       & 9236        & 17.79            & 79.62           & -33.39              \\ \hline
+       alu3\_200     & 7357          & 4558            & 34332       & 7068        & 3.93             & 79.41           & -55.07              \\ \hline
+       apla\_203     & 9541          & 5806            & 5468        & 5652        & 40.76            & -3.37           & 2.65                \\ \hline
+       clip\_206     & 14777         & 9038            & 10732       & 8596        & 41.83            & 19.9            & 4.89                \\ \hline
+       cm85a\_209    & 7189          & 4390            & 4108        & 4268        & 40.63            & -3.89           & 2.78                \\ \hline
+       dc2\_222      & 6531          & 4050            & 7612        & 4164        & 36.24            & 45.3            & -2.81               \\ \hline
+       decod\_217    & 6881          & 4388            & 4180        & 3932        & 42.86            & 5.93            & 10.39               \\ \hline
+       dk17\_224     & 4515          & 2754            & 6668        & 2732        & 39.49            & 59.03           & 0.8                 \\ \hline
+       life\_238     & 9667          & 5884            & 5524        & 5524        & 42.86            & 0               & 6.12                \\ \hline
+       misex1\_241   & 3969          & 2520            & 2684        & 2292        & 42.25            & 14.61           & 9.05                \\ \hline
+       mlp4\_245     & 11921         & 7382            & 7092        & 7708        & 35.34            & -8.69           & -4.42               \\ \hline
+       rd73\_252     & 3633          & 2406            & 8196        & 3476        & 4.32             & 57.59           & -44.47              \\ \hline
+       sao2\_257     & 4333          & 2602            & 2476        & 2476        & 42.86            & 0               & 4.84                \\ \hline
+       sqn\_258      & 5593          & 3466            & 4508        & 4468        & 20.11            & 0.89            & -28.91              \\ \hline
+       sym10\_262    & 13363         & 8050            & 7636        & 7636        & 42.86            & 0               & 5.14                \\ \hline
+       sym9\_148     & 18403         & 11776           & 10516       & 10516       & 42.86            & 0               & 10.7                \\ \hline
+       sym9\_193     & 10647         & 6420            & 6084        & 6084        & 42.86            & 0               & 5.23                \\ \hline
+       z4\_268       & 2583          & 1662            & 8788        & 2796        & -8.25            & 68.18           & -68.23 
 \\ \hline
      \end{tabular}
      }
      \label{table-results}
      \end{center}
-\vspace*{0.5cm}
- \end{table*}
-\renewcommand{\baselinestretch}{1.15}
+%\vspace*{0.5cm}
+\end{table*}
+
+%\renewcommand{\baselinestretch}{1.15}
  \section{Experimental Results}
 \label{Sec:exp}
  \subsection{Methodology}
- Our algorithm was implemented using Qiskit\cite{bib-qiskit} and python. Calculations for the output logic as well as the phase functions were done by operating on BDD representations of Boolean functions in the quantum circuit using the CUDD interface in the TuLiP DD tool\cite{bib-tulip-dd}. The Qiskit classicalfunction functionality was used to generate the relative-phase correction Boolean logic circuits from the calculated BDDs by converting the latter into the appropriate Boolean function in Python. 
+ Our algorithm was implemented using Qiskit\cite{bib-qiskit} and Python. Calculations for the output logic as well as the phase functions were done by operating on BDD representations of Boolean functions in the quantum circuit using the CUDD interface in the TuLiP DD tool\cite{bib-tulip-dd}. The Qiskit classicalfunction functionality was used to generate the relative-phase correction Boolean logic circuits from the calculated BDDs by converting the latter into the appropriate Boolean function in Python. 
 
  A selection of circuits from RevLib\cite{bib-revlib} were then read from REAL format into Qiskit QuantumCircuit format\footnote{Documentation for all circuits used are available at the following URL http://www.revlib.org/realizations.php}. The RevLib Circuits, however, are not set up to reverse the input qubits as required by Quantum Computation, and so they are modified from their normal forms by appending any gates that only act on input qubits in the reverse order that they appear in the circuit.
  Additionally, while we used examples consisting only of NOT, CNOT, and Toffoli gates (NCT), there are very few practical examples that restrict themselves to this set. To be able to use circuits that, e.g. use MPMCT gates, we implemented the decomposition method for MPMCT introduced in ~\cite{bib-rtof} to decompose MCT circuits from RevLib ~\cite{bib-revlib} into a combination of multiple RTOFs.  As the original algorithm is formulated generally, we use a special instance of it here that utilizes the specific RTOF that we have defined in Fig~\ref{rtof}. Note that by construction this circuit already introduces the necessary gates to reverse any circuit effects on ancilla qubits. As noted in ~\cite{bib-rtof}, while this method does not guarantee optimal T-gate count for a given MPMCT gate, it does nonetheless offer a clear advantage. For the purposes of our comparisons, this is sufficiently effective. Additionally, as noted before, the algorithm in ~\cite{bib-rtof} does not take into consideration depth or ancilla qubits, and assumes that the fault-tolerant implementation cost of the T-gate will dominate the overall calculation. Therefore no attempt is made to minimize either the depth or the number of ancilla qubits used in decomposing MPMCT gates and their effects are not noted here. 
 
 The numbers depicted in Table~\ref{table-results} are as follows
  
- For each generated circuit, we ran four different tests: All Toffoli, which describe the base T gate cost of the Clifford+T Toffoli implementation; Conventional, which describes a naive implementation where only the Toffoli gates that act on input qubits are replaced by $RTOF_S$ in the circuit (i.e., only the ones that can be canceled out by a balancing $RTOF^{\dagger}$);  Existing, which is the method described in ~\cite{bib-sousai}; and Proposed, which describes the methodology in this paper using the $RTOF_S$ .
+ For each generated circuit, we processed benchmarks using four different methods: All Toffoli, which describe the base T gate cost of the Clifford+T Toffoli implementation; Conventional, which describes a naive implementation where only the Toffoli gates that act on input qubits are replaced by $RTOF_S$ in the circuit (i.e., only the ones that can be canceled out by a balancing $RTOF^{\dagger}$);  Existing, which is the method described in ~\cite{bib-sousai}; and Proposed, which describes the methodology in this paper using the $RTOF_S$ .
 
  In addition, there are three sets of comparison numbers: vsAllToffoli, vsExisting, and vsConventional. vsToffoli is the difference in T-count between the Proposed Method and a canonical Toffoli implementation i.e. this measures the effect of doing this method vs. not doing anything at all. In addition, vsExisting compares the T-count of the Proposed method vs. the Existing Method to measure the effectiveness of the $RTOF_S$ gate. Finally, vsConventional compares the above naive Conventional method to the Proposed method. One may notice that the Conventional method merely comprises the Toffoli replacement procedure in Algorithm \ref{algo}. This means that the comparison is to measure the impact of the generated phase correction elements vs. merely performing the replacement of symmetric Toffoli gates. As already established in ~\cite{bib-rtof}, replacing Toffoli gates in this manner creates an advantage in the majority of cases. Therefore, to understand the true impact of our phase correction method, we will be scrutinizing these latter numbers more closely. 
 %%  \begin{table*}[htbp]
@@ -96,7 +97,7 @@ The numbers depicted in Table~\ref{table-results} are as follows
 
  \subsection{Analysis}
  \label{sec:exp_an}
- This first thing that we can see is that because of the phase correction logic, the Existing Method often performs worse than Conventional, and many times worse than leaving Toffoli gates as is. This is because phase functions get overly complicated, as indicated by the giant differences between the T-counts of the Existing Method and the Conventional Method. This method will need significant changes such as introducing the $RTOF_S$ gate in order to become implementable, and indeed vsExisting shows an overwhelming advantage in favor of the Proposed Method. 
+ The first thing that we can see is that because of the phase correction logic, the Existing Method often performs worse than Conventional, and many times worse than leaving Toffoli gates as is. This is because phase functions get overly complicated, as indicated by the giant differences between the T-counts of the Existing Method and the Conventional Method. This method will need significant changes such as introducing the $RTOF_S$ gate in order to become implementable, and indeed vsExisting shows an overwhelming advantage in favor of the Proposed Method. 
 
  These should be considered with the vsToffoli numbers, which average an improvement of T-count of 28.36\%. While the advantage of the Existing Method is unclear in many cases, the Proposed Method is much more unambiguous in its advantage over the canonical circuit. 
  

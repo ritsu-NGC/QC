@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.24 (TeX Live 2022) (preloaded format=latex 2022.11.9)  24 NOV 2022 08:51
+This is pdfTeX, Version 3.141592653-2.6-1.40.24 (TeX Live 2022) (preloaded format=pdflatex 2022.11.9)  14 DEC 2022 12:58
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -56,7 +56,6 @@ File: size10.clo 2022/07/02 v1.4n Standard LaTeX file (size option)
 \bibindent=\dimen140
 )
 \sa@box=\box51
-\sa@yoffset=\skip49
 )
 (c:/texlive/2022/texmf-dist/tex/latex/qcircuit/qcircuit.sty
 Package: qcircuit 2018/08/14
@@ -123,7 +122,9 @@ edges, connections;  Xy-pic loaded)
 Package: ifpdf 2019/10/25 v3.4 ifpdf legacy package. Use iftex instead.
 )
 Package: xy 2013/10/06 Xy-pic version 3.8.9
-)
+
+(c:/texlive/2022/texmf-dist/tex/generic/xypic/xypdf.tex
+ Xy-pic option: PDF driver v.1.7 loaded))
 (c:/texlive/2022/texmf-dist/tex/generic/xypic/xymatrix.tex
  Xy-pic option: Matrix feature v.3.14
 \Row=\count266
@@ -135,109 +136,4 @@ Package: xy 2013/10/06 Xy-pic version 3.8.9
 \matrixsize@=\count270
  loaded)
 (c:/texlive/2022/texmf-dist/tex/generic/xypic/xyframe.tex
- Xy-pic option: Frame and Bracket extension v.3.14 loaded)
-(c:/texlive/2022/texmf-dist/tex/generic/xypic/xyarrow.tex
- Xy-pic option: Arrow and Path feature v.3.9 path, \ar, loaded)
-(c:/texlive/2022/texmf-dist/tex/generic/xypic/xyarc.tex
- Xy-pic option: Circle, Ellipse, Arc feature v.3.8
-(c:/texlive/2022/texmf-dist/tex/generic/xypic/xycurve.tex
- Xy-pic option: Curve and Spline extension v.3.12 curve,
-\crv@cnt@=\count271
-\crvpts@=\toks24
-\splinebox@=\box55
-\splineval@=\dimen169
-\splinedepth@=\dimen170
-\splinetol@=\dimen171
-\splinelength@=\dimen172
- circles,
-\L@=\dimen173
- loaded)
-circles, ellipses, elliptical arcs, loaded)
-
-Package Qcircuit Warning: qcircuit is not loading in PDF mode. Activating all X
-y-pic features to compensate. If you wish to use specific drivers for Xy-pic, y
-ou must modify the code in qcircuit.sty.
-
-(c:/texlive/2022/texmf-dist/tex/generic/xypic/xyall.tex
- Xy-pic option: All features v.3.8
-(c:/texlive/2022/texmf-dist/tex/generic/xypic/xycmtip.tex
- Xy-pic option: Computer Modern tip extension v.3.7
-(c:/texlive/2022/texmf-dist/tex/generic/xypic/xytips.tex
- Xy-pic option: More Tips extension v.3.11 loaded) loaded)
-(c:/texlive/2022/texmf-dist/tex/generic/xypic/xyline.tex
- Xy-pic option: Line styles extension v.3.10
-\xylinethick@=\dimen174
- loaded)
-(c:/texlive/2022/texmf-dist/tex/generic/xypic/xyrotate.tex
- Xy-pic option: Rotate and Scale extension v.3.8 loaded)
-(c:/texlive/2022/texmf-dist/tex/generic/xypic/xycolor.tex
- Xy-pic option: Colour extension v.3.11 loaded)
-(c:/texlive/2022/texmf-dist/tex/generic/xypic/xygraph.tex
- Xy-pic option: Graph feature v.3.11 loaded) loaded))
-(c:/texlive/2022/texmf-dist/tex/latex/graphics/graphicx.sty
-Package: graphicx 2021/09/16 v1.2d Enhanced LaTeX Graphics (DPC,SPQR)
-
-(c:/texlive/2022/texmf-dist/tex/latex/graphics/graphics.sty
-Package: graphics 2022/03/10 v1.4e Standard LaTeX Graphics (DPC,SPQR)
-
-(c:/texlive/2022/texmf-dist/tex/latex/graphics/trig.sty
-Package: trig 2021/08/11 v1.11 sin cos tan (DPC)
-)
-(c:/texlive/2022/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
-File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
-)
-Package graphics Info: Driver file: dvips.def on input line 107.
-
-(c:/texlive/2022/texmf-dist/tex/latex/graphics-def/dvips.def
-File: dvips.def 2022/09/22 v3.1e Graphics/color driver for dvips
-))
-\Gin@req@height=\dimen175
-\Gin@req@width=\dimen176
-)
-(c:/texlive/2022/texmf-dist/tex/latex/l3backend/l3backend-dvips.def
-File: l3backend-dvips.def 2022-10-26 L3 backend support: dvips
-\l__pdf_internal_box=\box56
-\g__pdf_backend_object_int=\count272
-\l__pdf_backend_content_box=\box57
-\l__pdf_backend_model_box=\box58
-\g__pdf_backend_annotation_int=\count273
-\g__pdf_backend_link_int=\count274
-\g__pdf_backend_link_sf_int=\count275
-) (./qcs.aux)
-\openout1 = `qcs.aux'.
-
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 6.
-LaTeX Font Info:    ... okay on input line 6.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 6.
-LaTeX Font Info:    ... okay on input line 6.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 6.
-LaTeX Font Info:    ... okay on input line 6.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 6.
-LaTeX Font Info:    ... okay on input line 6.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 6.
-LaTeX Font Info:    ... okay on input line 6.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 6.
-LaTeX Font Info:    ... okay on input line 6.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 6.
-LaTeX Font Info:    ... okay on input line 6.
-LaTeX Font Info:    External font `cmex10' loaded for size
-(Font)              <7> on input line 25.
-LaTeX Font Info:    External font `cmex10' loaded for size
-(Font)              <5> on input line 25.
- <xymatrix
-! Missing $ inserted.
-<inserted text> 
-                $
-l.25 \\ }}
-          
-? X
- 
-Here is how much of TeX's memory you used:
- 3856 strings out of 474972
- 55684 string characters out of 5780147
- 438417 words of memory out of 5000000
- 25334 multiletter control sequences out of 15000+600000
- 471043 words of font info for 38 fonts, out of 8000000 for 9000
- 1141 hyphenation exceptions out of 8191
- 61i,13n,71p,413b,236s stack positions out of 10000i,1000n,20000p,200000b,200000s
-No pages of output.
+ Xy-pic option: Frame an

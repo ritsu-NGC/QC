@@ -16,19 +16,6 @@
 %%    \center
 %%    \label{table-results}
 %%  \end{table*}
-
- \section{Experimental Results}
-\label{Sec:exp}
- \subsection{Methodology}
- Our algorithm was implemented using Qiskit\cite{bib-qiskit} and Python. Calculations for the output logic as well as the phase functions were done by operating on BDD representations of Boolean functions in the quantum circuit using the CUDD interface in the TuLiP DD tool\cite{bib-tulip-dd}. The Qiskit classicalfunction functionality was used to generate the relative-phase correction Boolean logic circuits from the calculated BDDs by converting the latter into the appropriate Boolean function in Python. 
-
- A selection of circuits from RevLib\cite{bib-revlib} were then read from REAL format into Qiskit QuantumCircuit format\footnote{Documentation for all circuits used are available at the following URL http://www.revlib.org/realizations.php}. The RevLib Circuits, however, are not set up to uncompute the input qubits as required, and so they are modified from their normal forms by appending any gates that only act on input qubits in the reverse order that they appear in the circuit.
-
- The selection draws mainly from two groups of circuits: some generated using the cascading, ancilla-less, MCT method from \cite{bib-ftr} (FTR), and others drawn from \cite{bib-mds} (MDS). The former method generates sets of MCT gates that act only on the output bits. This means that their input will be dominated by the replacement method. The latter group draw from multiple sources, which have no restrictions, and are more representative of a standard group. The choices aim to have a mix of circuits that will emphasize different aspects of the algorithm.
-
- Additionally, while we used examples consisting only of NOT, CNOT, and Toffoli gates (NCT), there are very few practical examples that restrict themselves to this set. To be able to use circuits that, e.g. use MPMCT gates, we implemented the decomposition method for MPMCT introduced in ~\cite{bib-rtof} to decompose MCT circuits from RevLib ~\cite{bib-revlib} into a combination of multiple RTOFs.  As the original algorithm is formulated generally, we use a special instance of it here that utilizes the specific RTOF that we have defined in Fig~\ref{rtof}. Note that by construction this circuit already introduces the necessary gates to uncompute any effects on input or ancilla qubits, so that benchmarks such as those produced by FTR will incur no additional logic. We also use the clean-ancilla version of the formulation, which has fewer T-gates. Our goal here is to demonstrate what sort of ceiling our method can produce. As noted in ~\cite{bib-rtof}, while this method does not guarantee optimal T-gate count for a given MPMCT gate, it does nonetheless offer a clear advantage. For the purposes of our comparisons, this is sufficiently effective. Additionally, as noted before, the algorithm in ~\cite{bib-rtof} does not take into consideration depth or ancilla qubits, and assumes that the fault-tolerant implementation cost of the T-gate will dominate the overall calculation. Therefore no attempt is made to minimize either the depth or the number of ancilla qubits used in decomposing MPMCT gates and their effects are not noted here. 
-
-The numbers depicted in Table~\ref{table-results} are as follows
 \begin{table*}[t]
   \large
    \begin{center}
@@ -61,8 +48,21 @@ The numbers depicted in Table~\ref{table-results} are as follows
      }
      \label{table-results}
      \end{center}
-%\vspace*{0.5cm}
+\vspace*{0.25cm}
  \end{table*}
+
+ \section{Experimental Results}
+\label{Sec:exp}
+ \subsection{Methodology}
+ Our algorithm was implemented using Qiskit\cite{bib-qiskit} and Python. Calculations for the output logic as well as the phase functions were done by operating on BDD representations of Boolean functions in the quantum circuit using the CUDD interface in the TuLiP DD tool\cite{bib-tulip-dd}. The Qiskit classicalfunction functionality was used to generate the relative-phase correction Boolean logic circuits from the calculated BDDs by converting the latter into the appropriate Boolean function in Python. 
+
+ A selection of circuits from RevLib\cite{bib-revlib} were then read from REAL format into Qiskit QuantumCircuit format\footnote{Documentation for all circuits used are available at the following URL http://www.revlib.org/realizations.php}. The RevLib Circuits, however, are not set up to uncompute the input qubits as required, and so they are modified from their normal forms by appending any gates that only act on input qubits in the reverse order that they appear in the circuit.
+
+ The selection draws mainly from two groups of circuits: some generated using the cascading, ancilla-less, MCT method from \cite{bib-ftr} (FTR), and others drawn from \cite{bib-mds} (MDS). The former method generates sets of MCT gates that act only on the output bits. This means that their input will be dominated by the replacement method. The latter group draw from multiple sources, which have no restrictions, and are more representative of a standard group. The choices aim to have a mix of circuits that will emphasize different aspects of the algorithm.
+
+ Additionally, while we used examples consisting only of NOT, CNOT, and Toffoli gates (NCT), there are very few practical examples that restrict themselves to this set. To be able to use circuits that, e.g. use MPMCT gates, we implemented the decomposition method for MPMCT introduced in ~\cite{bib-rtof} to decompose MCT circuits from RevLib ~\cite{bib-revlib} into a combination of multiple RTOFs.  As the original algorithm is formulated generally, we use a special instance of it here that utilizes the specific RTOF that we have defined in Fig~\ref{rtof}. Note that by construction this circuit already introduces the necessary gates to uncompute any effects on input or ancilla qubits, so that benchmarks such as those produced by FTR will incur no additional logic. We also use the clean-ancilla version of the formulation, which has fewer T-gates. Our goal here is to demonstrate what sort of ceiling our method can produce. As noted in ~\cite{bib-rtof}, while this method does not guarantee optimal T-gate count for a given MPMCT gate, it does nonetheless offer a clear advantage. For the purposes of our comparisons, this is sufficiently effective. Additionally, as noted before, the algorithm in ~\cite{bib-rtof} does not take into consideration depth or ancilla qubits, and assumes that the fault-tolerant implementation cost of the T-gate will dominate the overall calculation. Therefore no attempt is made to minimize either the depth or the number of ancilla qubits used in decomposing MPMCT gates and their effects are not noted here. 
+
+The numbers depicted in Table~\ref{table-results} are as follows
  
  For each generated circuit, we collected four different sets of numbers: AllTOF (All Toffoli), which describe the base T gate cost of the Clifford+T Toffoli implementation; Conventional, which describes a naive implementation where only the Toffoli gates that act on input qubits are replaced by $RTOF_S$ in the circuit (i.e., only the ones that can be canceled out by a balancing $RTOF^{\dagger}$);  Existing, which is the method described in ~\cite{bib-sousai}; Just$RTOF_S$, which fixes all $RTOF_S$ to use the (a) assignment in ~\ref{Subsec:alt-rtof}; and Proposed, which describes the methodology in this paper using the $RTOF_S$ .
 
@@ -119,6 +119,7 @@ The numbers depicted in Table~\ref{table-results} are as follows
 %%    \center
 %%    \label{table-results}
 %%  \end{table*}
+
 
  \subsection{Analysis}
  \label{sec:exp_an}
