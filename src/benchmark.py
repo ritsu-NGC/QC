@@ -17,11 +17,13 @@ def write_csv(CSV_FILE, data):
 
 
 def benchmark(CSV_FILE):
-    benchmark_circuits = glob.glob("../real/*.real")
+    benchmark_pkrm     = glob.glob("../real/*.real")
+    benchmark_bdd      = glob.glob("../real_bdd/*.real")
     # benchmark_circuits = glob.glob("../real/NCT/*.real")
-    print(benchmark_circuits)
+    print(benchmark_pkrm)
+    print(benchmark_bdd)
     results = []
-
+    benchmark_circuits = benchmark_pkrm + benchmark_bdd
     # benchmark each circuit
     for circuit in benchmark_circuits:
         start = time.time()

@@ -41,7 +41,7 @@ def readRealFile(filename):
     return qc_args
 
 def readHeaderLine(line,qc_args):
-    if(line[0] != "."):
+    if(line[0] != "." and line[0] != "#" and not qc_args["state"]):
         raise Exception("not properly formatted header!")
     elif(".begin" in line):
         qc_args["state"] = "body"
