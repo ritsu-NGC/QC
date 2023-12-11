@@ -75,6 +75,28 @@
 %% \vspace*{0.25cm}
 %%  \end{table*}
 
+\begin{figure*}[t]
+  \begin{minipage}{0.45\textwidth}
+    \begin{subfigure}[b][15mm]{0.9\textwidth}
+      \begin{center}
+        \label{fig-ftr-2007}
+        \input{img/fig-ftr-2007}
+        \caption{FTR 2007}
+      \end{center}
+    \end{subfigure}
+  \end{minipage}
+   \begin{minipage}{0.45\textwidth}
+     \begin{subfigure}[b]{0.9\textwidth}
+       \begin{center}
+         \label{fig-wd-2009}
+         \input{img/fig-wd-2009}
+         \caption{WD 2009}
+       \end{center}
+     \end{subfigure}
+   \end{minipage}
+   \caption{Synthesis Algorithms for the Benchmarks}
+\end{figure*}
+
  \section{Experimental Results}
 \label{Sec:exp}
  \subsection{Methodology}
@@ -184,7 +206,7 @@ method, we will be scrutinizing these latter numbers more closely.
  the T-counts of the Existing Method and the Conventional Method. This method will need significant changes such as introducing the $RTOF_S$ gate in
  order to become implementable, and indeed vsExisting shows an overwhelming advantage in favor of the Proposed Method. 
 
- These should be considered with the vsToffoli numbers, which average an improvement of T-count of 28.36\%. While the advantage of the Existing Method
+ These should be considered with the vsToffoli numbers, which average an improvement of T-count of DCTODO\%. While the advantage of the Existing Method
  is unclear in many cases, the Proposed Method is much more unambiguous in its advantage over the canonical circuit. 
  
  That being said, while for most cases the Proposed method provides a modest advantage in T-count over the Conventional method (on average, ~5.6\%),
