@@ -97,25 +97,68 @@
 
 \section{Introduction}
 
-Boolean functions are often used as essential components in quantum algorithms, such as oracles and cost functions; these are often calculated using the circuit model called {\it quantum Boolean circuits}~\cite{bib-circuit}. To realize such quantum Boolean circuits, a Toffoli gate is often used as a logic primitive. However, as three qubit operations do not occur naturally in the two level systems that modern quantum computers are made of, these Toffoli gates have to be in turn, composed of physically realizable gates, such as NOT, CNOT, and T. (e.g., the Clifford+T~\cite{bib-gates} basis gate set), as depicted in Fig.~\ref{toffoli}
+Boolean functions are often used as essential components in quantum algorithms, such as oracles
+and cost functions; these are often calculated using the circuit model called
+{\it quantum Boolean circuits}~\cite{bib-circuit}. To realize such quantum Boolean circuits, a
+Toffoli gate is often used as a logic primitive. However, as three qubit operations do not occur
+naturally in the two level systems that modern quantum computers are made of, these Toffoli gates
+have to be in turn, composed of physically realizable gates, such as NOT, CNOT, and T. (e.g., the
+Clifford+T~\cite{bib-gates} basis gate set), as depicted in Fig.~\ref{toffoli}
 
-As qubits are famously prone to error and perturbation, it is often useful to consider a {\it fault-tolerant} implementation of quantum computation, one which could detect and correct errors ~\cite{bib-mike-and-ike}. Unfortunately, in the fault-tolerant paradigm, T-gates incur much higher cost than other gate types. This is because non-Clifford gates like the T gate cannot simply be connected transversally between encoded code blocks of qubits. Many of the most prominent implementations employ state purification and gate teleportation, among other things. Because of its relatively outsized cost compared to Clifford gates, it has the possibility of overwhelming the base cost of a particular circuit implementation. Therefore, decreasing T-gates has been identified as of paramount importance in bridging the gap between theoretical models of quantum computation and their physically realizable counterparts, and many propositions have been made to decrease their number in a given circuit.
+As qubits are famously prone to error and perturbation, it is often useful to consider a
+{\it fault-tolerant} implementation of quantum computation, one which could detect and correct
+errors~\cite{bib-mike-and-ike}. Unfortunately, in the fault-tolerant paradigm, T-gates incur much
+higher cost than other gate types. This is because non-Clifford gates like the T gate cannot simply
+be connected transversally between encoded code blocks of qubits. Many of the most prominent
+implementations employ state purification and gate teleportation, among other things. Because of its
+relatively outsized cost compared to Clifford gates, it has the possibility of overwhelming the base
+cost of a particular circuit implementation. Therefore, decreasing T-gates has been identified as of
+paramount importance in bridging the gap between theoretical models of quantum computation and their
+physically realizable counterparts, and many propositions have been made to decrease their number in
+a given circuit.
 
-{\it Relative-phase Toffoli gates (RTOF)}~\cite{bib-rtof} have been proposed as an alternative implementation of a Toffoli gate in the decomposition of a multiple-control Toffoli gate. An RTOF can calculate the same logic function as a Toffoli gate and reduces the T-gate count by 3, as can be seen in Fig. ~\ref{rtof}. However it introduces a {\it relative phase} among its output quantum states. Because of the relative phase errors, we cannot simply replace a Toffoli gate with an RTOF in general. Rather, RTOFs can be utilized when we decompose a multiple-control Toffoli gate because the relative phase errors can be canceled between two RTOFs in the decomposition.
-%In general, we cannot simply replace a Toffoli gate in a quantum
-%Boolean circuit with an RTOF because we cannot use a quantum Boolean
-%circuit with some relative phases as a subroutine of a quantum
-%algorithm. 
-%Note that we can cancel the added phases by RTOFs 
-%completely when a multiple-control Toffoli gate is decomposed because
-%there is an identical corresponding Toffoli gate for any Toffoli gate
-%in the decomposition of a multiple-control Toffoli gate. 
+{\it Relative-phase Toffoli gates (RTOF)}~\cite{bib-rtof} have been proposed as an alternative
+implementation of a Toffoli gate in the decomposition of a multiple-control Toffoli gate. An RTOF can
+calculate the same logic function as a Toffoli gate and reduces the T-gate count by 3, as can be seen
+in Fig. ~\ref{rtof}. However it introduces a {\it relative phase} among its output quantum states.
+Because of the relative phase, we cannot simply replace a Toffoli gate with an RTOF in general.
+Rather, RTOFs can be utilized in the decomposition of logic functions using ancilla, where uncomputation
+logic can be used to erase the relative phase. In~\cite{bib-rtof}, we see an application of this in the
+decomposition of multiple-control Toffoli gate using RTOFs with opposite phase in the uncomputation logic.
 
-RTOFs have been used in a very limited situation as mentioned above. A recent work~\cite{bib-sousai} proposes to utilize RTOFs in more general cases; it proposes replacing all Toffoli gates with RTOFs, and then tries to erase the added relative phases by adding logic. There exist cases where all Toffoli gates can be replaced without increasing T-count. However, the idea was yet to be implemented, and so it is not known how this idea translates to practice.   
+Up until recently, the use of RTOFs has been limited to cases such as the above. A recent work ~\cite{bib-sousai}
+proposes to utilize RTOFs in more general cases; it proposes a post-synthesis step replacing all Toffoli gates
+with RTOFs, and then tries to erase the added relative phases by adding logic. It demonstrates that there are
+cases where all Toffoli gates can be replaced without increasing T-count. 
 
 
 \noindent {\bf Our Contribution.} 
-We implement the above idea proposed in~\cite{bib-sousai}, and show that the cost of the additional logic becomes intractably large for most cases. The reason is that an RTOF introduces three different angles of relative phases, and so it becomes complex to cancel the added phases completely. Considering the problem, we propose a variant of the RTOF, which consists of a regular RTOF sandwiched by S and S$^{\dagger}$ gates; our new variant on the RTOF introduces only one angle of relative phase, and thus we expect to reduce the T-count for the added logic to erase the added relative phase. In addition, we observe that by choosing how to assign the input qubits, we can control on which state this relative phase appears. Our experimental results show that our new proposal indeed can reduce the T-count of Boolean quantum circuits over a naive use of the RTOF gates by an average of DCTODO\%.
+We implement the above idea proposed in~\cite{bib-sousai}, and show that the cost of the additional
+logic becomes intractably large for most cases. The reason is that an RTOF introduces three different
+angles of relative phases, and so it becomes complex to cancel the added phases completely.
+
+In response, we implement the following optimizations
+\begin{itemize}
+\item Introduction a variant of the RTOF, which introduces only one angle of relative phase. We thus
+  expect to reduce the T-count for the added logic to erase the added relative phase.
+\item By choosing how to assign the input qubits, we can control on which state this relative phase
+  appears.
+\end{itemize}
+
+\begin{figure}[tb]
+   \begin{center}
+    \includegraphics[width=5cm]{img/toffoli-f.eps}
+     \caption{Functional representations for the output of a Toffoli gate.}
+    \label{toffoli-f}
+  \end{center}
+  %\vspace*{-1cm}
+\end{figure}
+
+Our experimental results show that our new proposal indeed can mitigate the deficiencies of the original
+method. However there remain cases where the method underperforms a naive method which only replaces
+logic that has corresponding uncompute logic with RTOFs. We observe several properties of the
+cases where the method shows an advantage and contrast them with those that show disadvantages. These
+results may inform future attempts to create top-down approaches to Quantum Boolean Circuit synthesis.
 
 
 
@@ -138,41 +181,33 @@ We implement the above idea proposed in~\cite{bib-sousai}, and show that the cos
 
 
 % add begin
-Therefore, we can replace Toffoli gates which do not change the state of the function of the circuit
-with RTOFs without adding {\it relative phase} errors.
+%% Therefore, we can replace Toffoli gates which do not change the state of the function of the circuit
+%% with RTOFs without adding {\it relative phase} errors.
 % add end
 % However, there has not been known another practical usage of RTOFs.
 
 % This paper seeks another application of RTOFs.
-This paper seeks a way to replace Toffoli gates
-which do not change the state of the function of the circuit with RTOFs.
-More concretely, we propose a method to erase relative phase errors
-introduced by RTOFs. Then, by first replacing each Toffoli gate with an
-RTOF gate and then erasing the relative phase errors those introduce,
-we may be able to decrease the T-count of a circuit consisting of Toffoli
-gates. Below, we present our idea on how to erase relative phase
-errors efficiently; rather than T-gates, our method uses S-gates,
-whose implementation cost is much less than T gates, to erase the phases.
+%% This paper seeks a way to replace Toffoli gates
+%% which do not change the state of the function of the circuit with RTOFs.
+%% More concretely, we propose a method to erase relative phase errors
+%% introduced by RTOFs. Then, by first replacing each Toffoli gate with an
+%% RTOF gate and then erasing the relative phase errors those introduce,
+%% we may be able to decrease the T-count of a circuit consisting of Toffoli
+%% gates. Below, we present our idea on how to erase relative phase
+%% errors efficiently; rather than T-gates, our method uses S-gates,
+%% whose implementation cost is much less than T gates, to erase the phases.
 
-The paper is structured as follows. Section~\ref{Sec:prelim} provides necessary information
-to understand this paper. Then, Section~\ref{Sec:previous} explains
-our original idea how to utilize RTOFs to reduce the T-count  
-of quantum Boolean circuits~\cite{bib-sousai}. After introducing 
-our original idea, Section~\ref{Sec:proposed} proposes our new variant 
-of the RTOF with a concrete algorithm to optimize the T-count of quantum
-Boolean circuits. Our experimental results 
-in Section~\ref{Sec:exp} can confirm that our method can indeed reduce
-the T-count of quantum Boolean circuits. Finally
-Section~\ref{Sec:concl} concludes the paper with our future work.  
+%% The paper is structured as follows. Section~\ref{Sec:prelim} provides necessary information
+%% to understand this paper. Then, Section~\ref{Sec:previous} explains
+%% our original idea how to utilize RTOFs to reduce the T-count  
+%% of quantum Boolean circuits~\cite{bib-sousai}. After introducing 
+%% our original idea, Section~\ref{Sec:proposed} proposes our new variant 
+%% of the RTOF with a concrete algorithm to optimize the T-count of quantum
+%% Boolean circuits. Our experimental results 
+%% in Section~\ref{Sec:exp} can confirm that our method can indeed reduce
+%% the T-count of quantum Boolean circuits. Finally
+%% Section~\ref{Sec:concl} concludes the paper with our future work.  
 
 
-\begin{figure}[tbp]
-   \begin{center}
-    \includegraphics[width=5cm]{img/toffoli-f.eps}
-     \caption{Functional representations for the output of a Toffoli gate.}
-    \label{toffoli-f}
-  \end{center}
-  %\vspace*{-1cm}
-   \end{figure}
 
 

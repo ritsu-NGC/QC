@@ -21,50 +21,6 @@
 %% \end{figure*}
 
 
-\begin{table*}[t]
-  \begin{center}
-\caption{The Function and Phase information after each gate in Fig.~\ref{sample}.}
-\label{table-sample}
-\hspace*{-0.5cm}
-\begin{tabular}{c|c|c|c|c|c|c|c}
- \hline
- input       &          & $g_1$    & $g_2$    & $g_3$    & $g_4$     & $g_5$    & $g_6$     \\ \hline
- $x_1$        & 00001111 & 00001111 & 00001111 & 00001111 & 00001111 & 00011110 & 00010111 \\
- $x_2$        & 00110011 & 00111100 & 00111100 & 00110101 & 00111010 & 00111010 & 00111010 \\
- $x_3$        & 01010101 & 01010101 & 01011001 & 01011001 & 01011001 & 01011001 & 01011001 \\
- $\ket{0}$    & 00000000 & 00000000 & 00000000 & 00000000 & 00010001 & 00011000 & 00001001 \\ \hline
- Added Phase  &          &          &          &          & $000\frac{\pi}{2}000\frac{\pi}{2}$ & & $000\frac{3\pi}{2}\frac{\pi}{2}000$\\
- Total Phase  &          &          &          &          & $000\frac{\pi}{2}000\frac{\pi}{2}$ & & $0000\frac{\pi}{2}00\frac{\pi}{2}$ \\ \hline \hline
- input        & $g_7$    & $g_8$    & $g_9$     & $g_{10}$ & $g_{11}$  & $g_{12}$  & $g_{13}$\\ \hline
- $x_1$        & 00010111 & 00010111 & 01110010 & 01110100 & 01110100 & 01110100  & 01110100 \\
- $x_2$        & 00111010 & 00111010 & 00111010 & 01010101 & 01011010 & 01011010  & 01011010  \\
- $x_3$        & 01011001 & 01101100 & 01100011 & 01100011 & 01100011 & 01100011  & 01100011  \\
- $\ket{0}$    & 00011101 & 00011011 & 00011011 & 00011011 & 01011001 & 00111001  & 01101001 \\ \hline
-Added Phase   & $000\frac{\pi}{2}\pi\frac{\pi}{2}00$ & & & & $0\frac{\pi}{2}0\pi0\frac{3\pi}{2}0\pi$ & $0\frac{3\pi}{2}\frac{\pi}{2}\pi0000$ & $0\frac{\pi}{2}\pi\frac{3\pi}{2}0000$ \\
-Total Phase   & $000\frac{\pi}{2}\frac{3\pi}{2}\frac{\pi}{2}0\frac{\pi}{2}$ & & & & $0\frac{\pi}{2}0\frac{3\pi}{2}\frac{3\pi}{2}00\frac{3\pi}{2}$ & $00\frac{\pi}{2}\frac{\pi}{2}\frac{3\pi}{2}00\frac{3\pi}{2}$ & $0\frac{\pi}{2}\frac{3\pi}{2}0\frac{3\pi}{2}00\frac{3\pi}{2}$                            \\
-   \\ \hline
-\end{tabular}
-  \end{center}
-\end{table*}
-\begin{figure*}[t]
- \begin{center}
-%  \begin{minipage}[c]{1.8\linewidth}
-%    \centering
-%   \makebox[0.8\linewidth][c] {
-   % \includegraphics[natwidth=1141,natheight=229,width=10cm]{img/sample_new.pdf
-   \scalebox{0.7} {
-     \input{img/sample_qc_corr}
-   }
-        %\includegraphics[width=14cm]{img/proposed_qc.pdf}
-%    }
-%    }
-    \caption{The circuit Fig.~\ref{sample} after erasing relative phase errors using the Existing Method}
-    \label{sample-qc-corr}
-%  \end{minipage}
-  \end{center}
-   %\vspace*{-0.5cm}
-\end{figure*}
-
 \renewcommand{\arraystretch}{1}
 
 \section{Preliminary}
@@ -114,6 +70,52 @@ An RTOF (Relative-Phase Toffoli) gate~\cite{bib-rtof} has two control bits and o
 To explain our method, first we need to introduce some terminology
 to analyze the added phases by T (T$^{\dagger}$) and S (S$^{\dagger}$)
 gates.
+
+\begin{table*}[ht]
+  \begin{center}
+\caption{The Function and Phase information after each gate in Fig.~\ref{sample}.}
+\label{table-sample}
+\hspace*{-0.5cm}
+\begin{tabular}{c|c|c|c|c|c|c|c}
+ \hline
+ input       &          & $g_1$    & $g_2$    & $g_3$    & $g_4$     & $g_5$    & $g_6$     \\ \hline
+ $x_1$        & 00001111 & 00001111 & 00001111 & 00001111 & 00001111 & 00011110 & 00010111 \\
+ $x_2$        & 00110011 & 00111100 & 00111100 & 00110101 & 00111010 & 00111010 & 00111010 \\
+ $x_3$        & 01010101 & 01010101 & 01011001 & 01011001 & 01011001 & 01011001 & 01011001 \\
+ $\ket{0}$    & 00000000 & 00000000 & 00000000 & 00000000 & 00010001 & 00011000 & 00001001 \\ \hline
+ Added Phase  &          &          &          &          & $000\frac{\pi}{2}000\frac{\pi}{2}$ & & $000\frac{3\pi}{2}\frac{\pi}{2}000$\\
+ Total Phase  &          &          &          &          & $000\frac{\pi}{2}000\frac{\pi}{2}$ & & $0000\frac{\pi}{2}00\frac{\pi}{2}$ \\ \hline \hline
+ input        & $g_7$    & $g_8$    & $g_9$     & $g_{10}$ & $g_{11}$  & $g_{12}$  & $g_{13}$\\ \hline
+ $x_1$        & 00010111 & 00010111 & 01110010 & 01110100 & 01110100 & 01110100  & 01110100 \\
+ $x_2$        & 00111010 & 00111010 & 00111010 & 01010101 & 01011010 & 01011010  & 01011010  \\
+ $x_3$        & 01011001 & 01101100 & 01100011 & 01100011 & 01100011 & 01100011  & 01100011  \\
+ $\ket{0}$    & 00011101 & 00011011 & 00011011 & 00011011 & 01011001 & 00111001  & 01101001 \\ \hline
+Added Phase   & $000\frac{\pi}{2}\pi\frac{\pi}{2}00$ & & & & $0\frac{\pi}{2}0\pi0\frac{3\pi}{2}0\pi$ & $0\frac{3\pi}{2}\frac{\pi}{2}\pi0000$ & $0\frac{\pi}{2}\pi\frac{3\pi}{2}0000$ \\
+Total Phase   & $000\frac{\pi}{2}\frac{3\pi}{2}\frac{\pi}{2}0\frac{\pi}{2}$ & & & & $0\frac{\pi}{2}0\frac{3\pi}{2}\frac{3\pi}{2}00\frac{3\pi}{2}$ & $00\frac{\pi}{2}\frac{\pi}{2}\frac{3\pi}{2}00\frac{3\pi}{2}$ & $0\frac{\pi}{2}\frac{3\pi}{2}0\frac{3\pi}{2}00\frac{3\pi}{2}$                            \\
+   \\ \hline
+\end{tabular}
+  \end{center}
+\end{table*}
+
+\begin{figure*}[t]
+ \begin{center}
+%  \begin{minipage}[c]{1.8\linewidth}
+%    \centering
+%   \makebox[0.8\linewidth][c] {
+   % \includegraphics[natwidth=1141,natheight=229,width=10cm]{img/sample_new.pdf
+   \scalebox{0.7} {
+     \input{img/sample_qc_corr}
+   }
+        %\includegraphics[width=14cm]{img/proposed_qc.pdf}
+%    }
+%    }
+    \caption{The circuit Fig.~\ref{sample} after erasing relative phase errors using the Existing Method}
+    \label{sample-qc-corr}
+%  \end{minipage}
+  \end{center}
+   %\vspace*{-0.5cm}
+\end{figure*}
+
 
 %%% Local Variables:
 %%% mode: japanese-latex
