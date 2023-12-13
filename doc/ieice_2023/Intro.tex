@@ -98,24 +98,24 @@
 \section{Introduction}
 
 Boolean functions are often used as essential components in quantum algorithms, such as oracles
-and cost functions; these are often calculated using the circuit model called
+and cost functions; these are calculated using the circuit model called
 {\it quantum Boolean circuits}~\cite{bib-circuit}. To realize such quantum Boolean circuits, a
 Toffoli gate is often used as a logic primitive. However, as three qubit operations do not occur
 naturally in the two level systems that modern quantum computers are made of, these Toffoli gates
 have to be in turn, composed of physically realizable gates, such as NOT, CNOT, and T. (e.g., the
-Clifford+T~\cite{bib-gates} basis gate set), as depicted in Fig.~\ref{toffoli}
+Clifford+T~\cite{bib-gates} basis gate set), as depicted in Fig.~\ref{toffoli}.
 
 As qubits are famously prone to error and perturbation, it is often useful to consider a
 {\it fault-tolerant} implementation of quantum computation, one which could detect and correct
 errors~\cite{bib-mike-and-ike}. Unfortunately, in the fault-tolerant paradigm, T-gates incur much
-higher cost than other gate types. This is because non-Clifford gates like the T gate cannot simply
-be connected transversally between encoded code blocks of qubits. Many of the most prominent
-implementations employ state purification and gate teleportation, among other things. Because of its
-relatively outsized cost compared to Clifford gates, it has the possibility of overwhelming the base
-cost of a particular circuit implementation. Therefore, decreasing T-gates has been identified as of
-paramount importance in bridging the gap between theoretical models of quantum computation and their
-physically realizable counterparts, and many propositions have been made to decrease their number in
-a given circuit.
+higher cost than other gate types. This is because non-Clifford gates like the T gate do not have
+Clifford equivalents operations that can operate on code blocks. Many of the most prominent
+implementations employ techniques like state purification and gate teleportation, among other things.
+Because of its relatively outsized cost compared to Clifford gates, it has the possibility of
+overwhelming the base cost of a particular circuit implementation. Therefore, decreasing T-gates has
+been identified as of paramount importance in bridging the gap between theoretical models of quantum
+computation and their physically realizable counterparts, and many propositions have been made to
+decrease their number in a given circuit.
 
 {\it Relative-phase Toffoli gates (RTOF)}~\cite{bib-rtof} have been proposed as an alternative
 implementation of a Toffoli gate in the decomposition of a multiple-control Toffoli gate. An RTOF can
@@ -137,14 +137,14 @@ We implement the above idea proposed in~\cite{bib-sousai}, and show that the cos
 logic becomes intractably large for most cases. The reason is that an RTOF introduces three different
 angles of relative phases, and so it becomes complex to cancel the added phases completely.
 
-In response, we implement the following optimizations
-\begin{itemize}
-\item Introduction a variant of the RTOF, which introduces only one angle of relative phase. We thus
-  expect to reduce the T-count for the added logic to erase the added relative phase.
+In response, we implement the following optimizations:
+\begin{itemize}[noitemsep,topsep=10pt]
+\item Introduction of a variant of the RTOF, which introduces only a relative phase of $\pi$ on the $\ket{101}$
+  state. We thus expect to reduce the T-count for the added logic to erase the added relative
+  phase.
 \item By choosing how to assign the input qubits, we can control on which state this relative phase
   appears.
 \end{itemize}
-
 \begin{figure}[tb]
    \begin{center}
     \includegraphics[width=5cm]{img/toffoli-f.eps}
@@ -158,7 +158,7 @@ Our experimental results show that our new proposal indeed can mitigate the defi
 method. However there remain cases where the method underperforms a naive method which only replaces
 logic that has corresponding uncompute logic with RTOFs. We observe several properties of the
 cases where the method shows an advantage and contrast them with those that show disadvantages. These
-results may inform future attempts to create top-down approaches to Quantum Boolean Circuit synthesis.
+results may inform future attempts to create top-down approaches to quantum Boolean circuit synthesis.
 
 
 

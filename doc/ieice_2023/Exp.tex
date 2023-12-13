@@ -15,30 +15,6 @@
 %%    \center
 %%    \label{table-results}
 %%  \end{table*}
-\begin{table*}[t]
-   \center
-   \caption{Experimental Results}
-   \label{table-results}
-   \scalebox{0.8}{
-      \begin{tabular}{c|c|c|c|c|c|c|c|c|c}
-        \hline
-        Circuit\_Name & Type & All\_Toffoli & TGates & Standard\_Method & No\_Alt\_Method & Conventional\_Method & Proposed\_Method & vsConventional\% & vsAllToffoli\% \\ \hline
-        cycle10\_2\_110 & MDS:2005 & 1561 & 29 & 948 & 892 & 976 & 892 & 8.61 & 42.86 \\ \hline
-        decod24-enable\_126 & MDS:2005 & 357 & 25 & 212 & 204 & 276 & 204 & 26.09 & 42.86 \\ \hline
-        hwb6\_56 & MDS:2005 & 4039 & 215 & 2748 & 2308 & 2950 & 2692 & 8.75 & 33.35 \\ \hline
-        hwb8\_115 & MDS:2005 & 30191 & 919 & 20444 & 17252 & 20006 & 20292 & -1.43 & 32.79 \\ \hline
-        rd53\_130 & MDS:2005 & 665 & 25 & 964 & 564 & 446 & 556 & -24.66 & 16.39 \\ \hline
-        mod5adder\_127 & WD:2009 & 413 & 21 & 396 & 236 & 296 & 404 & -36.49 & 2.18 \\ \hline
-        sym9\_317 & WD:2009 & 693 & 43 & 588 & 484 & 432 & 396 & 8.33 & 42.86 \\ \hline
-        rd73\_312 & WD:2009 & 679 & 45 & 1388 & 732 & 436 & 420 & 3.67 & 38.14 \\ \hline
-        mlp4\_245 & FTR:2007 & 9695 & 191 & 10140 & 8556 & 6110 & 8692 & -42.26 & 10.35 \\ \hline
-        rd73\_252 & FTR:2007 & 2835 & 111 & 5860 & 3044 & 1950 & 2940 & -50.77 & -3.7 \\ \hline
-        sao2\_257 & FTR:2007 & 3759 & 43 & 2652 & 2148 & 2274 & 2148 & 5.54 & 42.86 \\ \hline
-        sqn\_258 & FTR:2007 & 4347 & 91 & 3540 & 3676 & 2754 & 3708 & -34.64 & 14.7 \\ \hline
-        sym9\_148 & FTR:2007 & 12509 & 421 & 7148 & 7148 & 8408 & 7148 & 14.99 & 42.86 \\ \hline
-      \end{tabular}
-    }
-\end{table*}
 
 %% \begin{table*}[t]
 %%   \large
@@ -75,52 +51,58 @@
 %% \vspace*{0.25cm}
 %%  \end{table*}
 
-\begin{figure*}[t]
-  \begin{minipage}{0.45\textwidth}
-    \begin{subfigure}[b]{0.9\textwidth}
-      \begin{center}
-        \centering
-        \label{fig-ftr-2007}
-        \scalebox{0.9} {
-          \input{img/fig-ftr-2007}
-        }
-        \caption{FTR 2007}
-      \end{center}
-    \end{subfigure}
-  \end{minipage}
-   \begin{minipage}{0.45\textwidth}
-     \begin{subfigure}[b]{0.9\textwidth}
-       \begin{center}
-         \centering
-         \label{fig-wd-2009}
-         \scalebox{0.9} {
-           \input{img/fig-wd-2009}
-         }
-         \caption{WD 2009}
-       \end{center}
-     \end{subfigure}
-   \end{minipage}
-   \caption{Synthesis Algorithms for the Benchmarks}
-\end{figure*}
 
  \section{Experimental Results}
 \label{Sec:exp}
  \subsection{Methodology}
  Our algorithm was implemented using Qiskit\cite{bib-qiskit} and Python. Calculations for the output logic as well as the phase functions were done by operating on BDD representations of Boolean functions in the quantum circuit using the CUDD interface in the TuLiP DD tool\cite{bib-tulip-dd}. The Qiskit classicalfunction functionality was used to generate the relative-phase correction Boolean logic circuits from the calculated BDDs by converting the latter into the appropriate Boolean function in Python. 
 
- A selection of circuits from RevLib\cite{bib-revlib} were then read from REAL format into Qiskit QuantumCircuit format\footnote{Documentation
- for all circuits used are available at the following URL http://www.revlib.org/realizations.php}. The RevLib Circuits, however, are not set up
- to uncompute the input qubits as required, and so they are modified from their normal forms by appending any gates that only act on input
- qubits in the reverse order that they appear in the circuit.
+ A selection of circuits from RevLib\cite{bib-revlib} were then read from REAL format into Qiskit QuantumCircuit
+ format\footnote{Documentation for all circuits used are available at the following URL
+ http://www.revlib.org/realizations.php}. The RevLib Circuits, however, are not set up  to uncompute the input
+ qubits as required, and so they are modified from their normal forms by appending any gates that only act on input
+ qubits and ancilla qubits in the reverse order that they appear in the circuit.
+ \begin{figure*}[ht]
+   \centering
+  \begin{minipage}{0.45\textwidth}
+   \centering
+
+   \begin{subfigure}[b]{\textwidth}
+     \begin{center}
+        \centering
+        \scalebox{1.5} {
+          \input{img/fig-ftr-2007}
+        }
+        \caption{FTR 2007}
+        \label{fig-ftr-2007}
+     \end{center}
+    \end{subfigure}
+  \end{minipage}
+   \begin{minipage}{0.45\textwidth}
+   \centering
+     \begin{subfigure}[b]{\textwidth}
+       \begin{center}
+         \centering
+
+         \scalebox{1.5} {
+           \input{img/fig-wd-2009}
+         }
+         \caption{WD 2009}
+         \label{fig-wd-2009}
+       \end{center}
+     \end{subfigure}
+   \end{minipage}
+   \caption{Synthesis Algorithms for the Benchmarks}
+\end{figure*}
 
  To have a good distribution of circuits, we take circuits generated with the methods from ~\cite{bib-wd-2009} (WD:2009), ~\cite{bib-ftr-2007}
- (FTR:2007), and ~\cite{bib-mds-2005} (MDS:2005). WD:2009 is a BDD-based method that cascades gates to the output using input bits and ancilla.
- It creates circuits like Fig~\ref{sample} with many compute/uncompute pairs. This is chosen to demonstrate the contribution of the pairwise
- replace logic we described in our algorithm. FTR:2007 is an ESOP based method that cascades the ESOP terms on  the output qubits. As such,
- there is no uncompute logic and every single gate contributes to the phase function. These are chosen to measure the contribution of the
- phase correction logic, as well as its performance under reasonably complicated phase functions. MDS:2005 is a database of  mostly
- hand-designed circuits. Each of them have a unique set of characteristics. Which circuit comes from which collection is denoted on the
- graph.
+ (FTR:2007), and ~\cite{bib-mds-2005} (MDS:2005). FTR:2007 is an ESOP based method that cascades the ESOP terms on  the output qubits, as shown
+ in Fig~\ref{fig-ftr-2007}. As such, there is no uncompute logic and every single gate contributes to the phase function. These are chosen to
+ measure the contribution of the  phase correction logic, as well as its performance under reasonably complicated phase functions.  WD:2009 is
+ a BDD-based method that cascades gates to the output using input bits and ancilla.  It creates circuits like Fig~\ref{fig-wd-2009} with many
+ compute/uncompute pairs. This is chosen to demonstrate the contribution of the pairwise replace logic we described in our algorithm. MDS:2005
+ is a database of  mostly hand-designed circuits. Each of them have a unique set of characteristics. Which circuit comes from which collection
+ is denoted on the graph.
 
  Additionally, while we used examples consisting only of NOT, CNOT, and Toffoli gates (NCT), there are very few practical examples that restrict
  themselves to this set. To be able to use circuits that, e.g. use MPMCT gates, we implemented the decomposition method for MPMCT introduced in
@@ -134,23 +116,35 @@
  fault-tolerant implementation cost of the T-gate will dominate the overall calculation. Therefore no attempt is made to minimize either the depth or
  the number of ancilla qubits used in decomposing MPMCT gates and their effects are not noted here. 
 
-The numbers depicted in Table~\ref{table-results} are as follows
+The numbers from the experiments in Table~\ref{table-results} are as follows:
+ \begin{itemize}[noitemsep,topsep=10pt]
+ \item {\it AllToffoli}, which describe the base T gate cost of the Clifford+T Toffoli implementation
+ \item {\it Conventional}, which describes a naive implementation where only the Toffoli gates that act on input
+   qubits are replaced by $RTOF_S$ in the circuit (i.e., only the ones that can be canceled out by a balancing
+   $RTOF^{\dagger}$)
+ \item {\it Existing}, which is the method described in~\cite{bib-sousai}
+ \item {\it Just$RTOF_S$}, which fixes all $RTOF_S$ to use the (a) assignment in Sec.~\ref{Subsec:alt-rtof}
+ \item {\it Proposed}, which describes the methodology in this paper using the $RTOF_S$ .
+ \end{itemize}
  
-For each generated circuit, we collected four different sets of numbers: AllTOF (All Toffoli), which describe the base T gate cost of the Clifford+T
-Toffoli implementation; Conventional, which describes a naive implementation where only the Toffoli gates that act on input qubits are replaced by
-$RTOF_S$ in the circuit (i.e., only the ones that can be canceled out by a balancing $RTOF^{\dagger}$);  Existing, which is the method described in
-~\cite{bib-sousai}; Just$RTOF_S$, which fixes all $RTOF_S$ to use the (a) assignment in ~\ref{Subsec:alt-rtof}; and Proposed, which describes the
-methodology in this paper using the $RTOF_S$ .
-
-In addition, there are four sets of comparison numbers: vsAllToffoli, vsExisting, vsJust$RTOF_S$ and vsConventional. vsToffoli is the difference in
-T-count between the Proposed Method and a canonical Toffoli implementation i.e. this measures the effect of doing this method vs. not doing anything
-at all. In addition, vsExisting compares the T-count of the Proposed method vs. the Existing Method to measure the effectiveness of the $RTOF_S$ gate.
-vsJust$RTOF_S$ is meant to measure the effectiveness of the heuristic introduced in ~\ref{Subsec:alt-rtof} by comparing the Proposed Method to merely
-introducing the $RTOF_S$ gate. Finally, vsConventional compares the above naive Conventional method to the Proposed method. One may notice that the
-Conventional method merely comprises the Toffoli replacement procedure in Algorithm \ref{algo}. This means that the comparison is to measure the impact
-of the generated phase correction elements vs. merely performing the replacement of symmetric Toffoli gates. As already established in ~\cite{bib-rtof},
-replacing Toffoli gates in this manner creates an advantage in the majority of cases. Therefore, to understand the true impact of our phase correction
-method, we will be scrutinizing these latter numbers more closely. 
+ In addition, there are four sets of comparison numbers: 
+ \begin{itemize}[noitemsep,topsep=10pt]
+ \item {\it vsToffoli} is $(AllToffoli - Proposed) / AllToffoli$ i.e. this measures the effect of doing the
+   proposed method vs. not doing anything at all.
+ \item {\it vsExisting} is $(Existing - Proposed) / Existing$ and measures the effectiveness of introducing the
+   $RTOF_S$ gate and its corresponding reassignments
+ \item {\it vsJust$RTOF_S$} is $(JustRTOF_S - Proposed) / JustRTOF_S$ and is meant to measure the effectiveness of
+   the heuristic introduced in Sec. ~\ref{Subsec:alt-rtof} by comparing the Proposed Method to merely introducing
+   the $RTOF_S$ gate.
+ \item {\it vsConventional} is the result of the equation $(Conventional - Proposed) / Conventional$. One may
+   notice that the Conventional method merely comprises the Toffoli replacement procedure in Algorithm \ref{algo}.
+   This means that the comparison is to measure the impact of the generated phase correction elements vs. merely
+   performing the replacement of symmetric Toffoli gates.
+ \end{itemize}
+ 
+ As already established in ~\cite{bib-rtof}, replacing Toffoli gates in this manner creates an advantage in the
+ majority of cases. Therefore, to understand the true impact of our phase correction method, we will be
+ scrutinizing these latter numbers more closely. 
 %%  \begin{table*}[htbp]
 %%   \center
 %%    \caption{Experimental Results}
@@ -204,30 +198,60 @@ method, we will be scrutinizing these latter numbers more closely.
 %%    \label{table-results}
 %%  \end{table*}
 
+\begin{table*}[t]
+   \center
+   \caption{Experimental Results}
+   \label{table-results}
+   \scalebox{0.8}{
+      \begin{tabular}{c|c|c|c|c|c|c|c|c|c|c|c}
+        \hline
+ Circuit\_Name & Type & AllToffoli & TGates & Existing & Just$RTOF_S$ & Conventional & Proposed & vsJust$RTOF_S$\% & vsExisting\% & vsConventional\% & vsAllToffoli\% \\ \hline
+        cycle10\_2\_110 & MDS:2005 & 1561 & 29 & 948 & 892 & 976 & 892 & 6.28 & 5.91 & 8.61 & 42.86 \\ \hline
+        decod24-enable\_126 & MDS:2005 & 357 & 25 & 212 & 204 & 276 & 204 & 3.92 & 3.77 & 26.09 & 42.86 \\ \hline
+        hwb6\_56 & MDS:2005 & 4039 & 215 & 2748 & 2308 & 2950 & 2692 & 2.43 & 2.04 & 8.75 & 33.35 \\ \hline
+        hwb8\_115 & MDS:2005 & 30191 & 919 & 20444 & 17252 & 20006 & 20292 & 0.88 & 0.74 & -1.43 & 32.79 \\ \hline
+        rd53\_130 & MDS:2005 & 665 & 25 & 964 & 564 & 446 & 556 & 72.34 & 42.32 & -24.66 & 16.39 \\ \hline
+        mod5adder\_127 & WD:2009 & 413 & 21 & 396 & 236 & 296 & 404 & -3.39 & -2.02 & -36.49 & 2.18 \\ \hline
+        sym9\_317 & WD:2009 & 693 & 43 & 588 & 484 & 432 & 396 & 39.67 & 32.65 & 8.33 & 42.86 \\ \hline
+        rd73\_312 & WD:2009 & 679 & 45 & 1388 & 732 & 436 & 420 & 132.24 & 69.74 & 3.67 & 38.14 \\ \hline
+        mlp4\_245 & FTR:2007 & 9695 & 191 & 10140 & 8556 & 6110 & 8692 & 16.92 & 14.28 & -42.26 & 10.35 \\ \hline
+        rd73\_252 & FTR:2007 & 2835 & 111 & 5860 & 3044 & 1950 & 2940 & 95.93 & 49.83 & -50.77 & -3.7 \\ \hline
+        sao2\_257 & FTR:2007 & 3759 & 43 & 2652 & 2148 & 2274 & 2148 & 23.46 & 19 & 5.54 & 42.86 \\ \hline
+        sqn\_258 & FTR:2007 & 4347 & 91 & 3540 & 3676 & 2754 & 3708 & -4.57 & -4.75 & -34.64 & 14.7 \\ \hline
+        sym9\_148 & FTR:2007 & 12509 & 421 & 7148 & 7148 & 8408 & 7148 & 0 & 0 & 14.99 & 42.86 \\ \hline
+      \end{tabular}
+    }
+\end{table*}
 
  \subsection{Analysis}
  \label{sec:exp_an}
- The first thing that we can see is that because of the phase correction logic, the Existing Method often performs worse than Conventional, and many
- times worse than leaving Toffoli gates as is. This is because phase functions get overly complicated, as indicated by the giant differences between
- the T-counts of the Existing Method and the Conventional Method. This method will need significant changes such as introducing the $RTOF_S$ gate in
- order to become implementable, and indeed vsExisting shows an overwhelming advantage in favor of the Proposed Method. 
+ The first thing that we can see is that because of the phase correction logic, the Existing Method often performs
+ worse than Conventional, and many times worse than leaving Toffoli gates as is. This is because phase functions
+ get overly complicated, as indicated by the giant differences between the T-counts of the Existing Method and the
+ Conventional Method. This method will need significant changes such as introducing the $RTOF_S$ gate in order to
+ become implementable, and indeed vsExisting shows an overwhelming advantage in favor of the Proposed Method. 
 
- These should be considered with the vsToffoli numbers, which average an improvement of T-count of DCTODO\%. While the advantage of the Existing Method
- is unclear in many cases, the Proposed Method is much more unambiguous in its advantage over the canonical circuit. 
+ These should be considered with the vsToffoli numbers, which average an improvement of T-count of 27.57\%. While
+ the advantage of the Existing Method is unclear in many cases, the Proposed Method is much more unambiguous in
+ its advantage over the canonical circuit. 
  
- That being said, while for most cases the Proposed method provides a modest advantage in T-count over the Conventional method (on average, ~5.6\%),
- there still remain cases where it performs  much poorer than the Conventional method (45\% more gates on average in these cases). We can see however
- that the performance differs greatly between WD:2009, FTR:2007, and MDS:2005. As FTR:2007 does not have any uncomputation logic and every gate
- contributes to the overall phase function, this means that its cost is the comparison between the T-gates saved by implementing them in a relative
- phase manner, and the cost of correcting that relative phase. We see that this vastly underperforms the benchmarks taken from the other two sources.
+ That being said, while for most cases the Proposed method provides a modest advantage in T-count over the
+ Conventional method there still remain cases where it performs much poorer than the Conventional method, resulting
+ in an average of 8.80\% {\it gain} in T-count in the benchmarks we tested. We can see however that the performance
+ differs greatly between WD:2009, FTR:2007, and MDS:2005. As FTR:2007 does not have any uncomputation logic and
+ every gate contributes to the overall phase function, this means that its cost is the comparison between the
+ T-gates saved by implementing them in a relative phase manner, and the cost of correcting that relative phase. We
+ see that this vastly underperforms the benchmarks taken from the other two sources.
 
- Finally, vsJust$RTOF_S$ shows only a modest contribution by the heuristic, and is many times actually detrimental to the overall cost. This could be
- due to the highly complicated Boolean function being implemented, and the heuristic could be failing as it gets more and more into the $2^{n-1}$ region
- where it is unclear which direction will make it simpler. 
+ Finally, vsJust$RTOF_S$ shows only a modest contribution by the heuristic, and is many times actually detrimental
+ to the overall cost. This could be  due to the highly complicated Boolean function being implemented, and the
+ heuristic could be failing as it gets more and more into the $2^{n-1}$ region where it is unclear which direction
+ will make it simpler. 
 
- Taken all together, this means that most of the optimization is dominated by the $RTOF$ replacement procedure. This makes some sense: as most of the
- benchmarks have significant numbers of multiple control Toffoli gates, their cost will be dominated by the decomposed pairs of Toffoli. Further work
- needs to be done to establish more analytical or heuristic ways of detecting the cases that warrant additional optimization in order to efficiently
+ Taken all together, this means that most of the optimization is dominated by the $RTOF$ replacement procedure.
+ This makes some sense: as most of the benchmarks have significant numbers of multiple control Toffoli gates, their
+ cost will be dominated by the decomposed pairs of Toffoli. Further work needs to be done to establish more
+ analytical or heuristic ways of detecting the cases that warrant additional optimization in order to efficiently
  decide when to apply the method.
 
 

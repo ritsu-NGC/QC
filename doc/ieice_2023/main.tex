@@ -5,7 +5,7 @@
 \usepackage{newtxtext}
 \usepackage[varg]{newtxmath}
 \usepackage{caption}
-
+\usepackage{enumitem}
 %\usepackage{CJKutf8}
 %\usepackage{amsmath,amssymb,amsfonts}
 %\usepackage{graphicx}
@@ -80,16 +80,26 @@
 \maketitle
 
 \begin{summary}
-Toffoli gates are an important primitive in reversible Boolean logic. In quantum computation, these Toffoli gates are composed using other elementary gates, most notably the Clifford+T basis. However, in fault-tolerant implementations of quantum circuits, a non-transversal gate like the T gate incurs extra cost relative to transversal gates like the S and CNOT gates. Relative-phase Toffoli Gates (RTOF) have been proposed as a way to minimize this “T-depth” at the cost of incurring a relative phase that could skew the final quantum states. While previous research has proposed a way to use transversal S gates to eliminate this relative phase, this paper proposes using different forms of the RTOF including incorporating S gates into it or moving around its input bits
+  Toffoli gates are an important primitive in reversible Boolean logic. In quantum computation,
+  these Toffoli gates are composed using other elementary gates, most notably the Clifford+T
+  basis. However, in fault-tolerant implementations of quantum circuits, a non-transversal
+  gate like the T gate incurs extra cost relative to transversal gates like the S and CNOT
+  gates. Relative-phase Toffoli Gates (RTOF) have been proposed as a way to reduce this
+  T-depth at the cost of incurring a relative phase that could skew the final quantum states.
+  While previous research has proposed a way to use transversal S gates to eliminate this
+  relative phase, this paper proposes using different  forms of the RTOF including
+  incorporating S gates into it or moving around its input bits. We find that there are
+  applications where the method performs better than a naive equivalent, and identify several
+  cases where it would perform worse.
 \end{summary}
 \begin{keywords}
-relative-phase Toffoli gates (RTOF), an S gate, circuit optimization
+relative-phase Toffoli gates (RTOF), S gate, circuit optimization
 \end{keywords}
 \setlength\textfloatsep{4pt}
 \setlength\floatsep{0pt}
 \setlength\abovecaptionskip{4pt}
 
-\renewcommand{\baselinestretch}{1.15}
+\renewcommand{\baselinestretch}{1.12}
 \input{Intro}
 \input{Pre}
 \input{Pro}
@@ -99,7 +109,7 @@ relative-phase Toffoli gates (RTOF), an S gate, circuit optimization
 \bibliographystyle{ieicetr}%
 \bibliography{ref}%
 
-\vspace{-20mm}
+\vspace{-18mm}
 
 \profile[img/clarino.pdf]{David Clarino}{received his BS EECS and BA Physics from UC Berkeley and MS from Santa Clara University. He is currently a student at the Graduate School of Information Science and Engineering, Ritsumeikan University, Shiga, Japan. His research interests include quantum circuit design and quantum circuit verification and has previously worked on SoC design verification}
 
