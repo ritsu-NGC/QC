@@ -123,11 +123,16 @@ three phase functions,$F_{\frac{\pi}{2}}, F_\pi, F_{\frac{3\pi}{2}}$ can be show
 
 \subsection{Erasing Relative Phases}
 \label{Subsec:Erasing}
-The existing research in \cite{bib-sousai} proposed a method to use S-gates, which are transversal, to implement structures that could restore the relative phases in the Quantum Boolean Circuit. Here we give a brief outline of its functionality
+We now present an outline of how are going to go about replacing the Toffolis with RTOFs and erasing the relative
+phases. We first present its rough outline and then illustrate in the following example how it is executed. We
+subsequently demonstrate what are some inherent issues in it that we will need to address before proposing the full
+algorithm.
+
 
 \begin{itemize}[noitemsep,topsep=0pt]
 \item Each Toffoli gate is replaced with either an $RTOF$ gate if it is ``incoming'' (i.e. calculating the function) or an $RTOF^{\dagger}$ gate if it is ``outgoing'' (i.e. uncomputing input or ancilla qubits)
 \item Calculate $F_{\frac{\pi}{2}}, F_\pi, F_{\frac{3\pi}{2}}$, the phase functions for the relative phases introduced by the previous step
+\item At each step calculate the logic function $f$ that is computed and save it to search for the next step.
 \item Search the circuit for any $f$ that is identical to $F_{\frac{\pi}{2}}, F_\pi, F_{\frac{3\pi}{2}}$
 \item For every such $f$ found, the appropriate number of S gates are then applied to the location where it is realized e.g. if $f_1$ = $F_{\frac{\pi}{2}}$, then a single S gate is applied to the point where $f_1$ is realized
 \item Should no $f$ be found, a circuit implementing whichever one of $F_{\frac{\pi}{2}}, F_\pi, F_{\frac{3\pi}{2}}$ was not found is synthesized to effect the phase correction on an ancilla qubit and appended to the circuit. This ancilla qubit is then added to the intended measured qubits in order to ``erase'' the relative phase.
@@ -135,10 +140,30 @@ The existing research in \cite{bib-sousai} proposed a method to use S-gates, whi
   We illustrate the above method using an example
 \begin{example}
   \label{ex-table}
-  We transform the circuit in Fig~\ref{sample} using the method in ~\cite{bib-sousai}. Table \ref{table-sample} shows the process of calculating the boolean and phase functions. The phase functions are denoted by a one hot string representing input states i.e. $0000\pi000$, the phase function after $g_7$ in Table~\ref{table-sample}, denotes a relative phase of $\pi$ on the $\ket{101}$ state, and 0 phase everywhere else.
-  However, there are some simplifications used here. First, only the phase function for the target bit is calculated. This is because we assume that any phase accumulated on the input qubits can be reversed later by replacing any uncomputation logic using the opposite RTOF gate. Therefore, only columns for Toffoli gates that manipulate the target qubit, such as $g_4$, are explicitly done. Second, the table only shows calculation up to the dotted line in the circuit: i.e. the ``incoming" gates; in the interest of space, we have left out the calculation of the reversal, but it will not be difficult for the reader to do this themselves.
-  We then search the circuit for the phase function for $\frac{\pi}{2}$, comparing it to the logic function ($\ket{0}$ row) in each column of Table~\ref{table-sample}, and fail to find it there. Therefore we generate a phase correction element. We repeat this again for $\frac{3\pi}{2}$, fail to find it again, and again append an appropriate phase correction element, this time acting on a different ancilla qubit to effect its phase correction.
-  The generated circuit is showin in Fig ~\ref{sample-qc-corr}. The T-gate cost of this is 104 compared to the 98 in the naive case, resulting in gain of 6 T gates. We can see from Table ~\ref{table-sample} that the phase functions are complicated, and on top of that, both $F_{\frac{\pi}{2}}$ and $F_{\frac{3\pi}{2}}$,both functions depending on 3 variables, have to be implemented. As Fig ~\ref{sample-qc-corr} shows, the correction logic can match or even dwarf the circuit itself. In the next section, we can simplify this significantly with the introduction of different forms of the RTOF. 
+  We transform the circuit in Fig~\ref{sample} using the above method. Table \ref{table-sample} shows the process
+  of calculating the boolean and phase functions. The phase functions are denoted by a one hot string representing
+  input states i.e. $0000\pi000$, the phase function after $g_7$ in Table~\ref{table-sample}, denotes a relative
+  phase of $\pi$ on the $\ket{101}$ state, and 0 phase everywhere else.
+
+  However, there are some simplifications used here. First, only the phase function for the target bit is
+  calculated. This is because we assume that any phase accumulated on the input qubits can be reversed later by
+  replacing any uncomputation logic using the opposite RTOF gate. Therefore, only columns for Toffoli gates that
+  manipulate the target qubit, such as $g_4$, are explicitly done. Second, the table only shows calculation up to
+  the dotted line in the circuit: i.e. the ``incoming" gates; in the interest of space, we have left out the
+  calculation of the reversal, but it will not be difficult for the reader to do this themselves.
+
+  We then search the circuit for the phase function for $\frac{\pi}{2}$, comparing it to the logic function
+  ($\ket{0}$ row) in each column of Table~\ref{table-sample}, and fail to find it there. Therefore we generate a
+  phase correction element. We repeat this again for $\frac{3\pi}{2}$, fail to find it again, and again append an
+  appropriate phase correction element, this time acting on a different ancilla qubit to effect its phase
+  correction.
+
+  The generated circuit is shown in in Fig ~\ref{sample-qc-corr}. The T-gate cost of this is 104 compared to the 98
+  in the naive case, resulting in gain of 6 T gates. We can see from Table ~\ref{table-sample} that the phase
+  functions are complicated, and on top of that, both $F_{\frac{\pi}{2}}$ and $F_{\frac{3\pi}{2}}$,both functions
+  depending on 3 variables, have to be implemented. As Fig ~\ref{sample-qc-corr} shows, the correction logic can
+  match or even dwarf the circuit itself. In the next section, we can simplify this significantly with the
+  introduction of different forms of the RTOF. 
 \end{example}
 
 
@@ -235,7 +260,7 @@ Finally, we observe that adding two S gates (i.e. a Z-axis negation) at arbitrar
 
 The proposed method then replaces all Toffoli gates with $RTOF_S$ and $RTOF_S^{\dagger}$ instead of $RTOF$ and $RTOF^{\dagger}$ respectively, while assigning their inputs according to the heuristic in ~\ref{Subsec:alt-rtof}. This methodology trades overall circuit depth for simpler logic. 
 
-A version of the Algorithm from \cite{bib-sousai} is described in Algorithm~\ref{algo}. Line 1 assumes that the input QC has already gone through the process of replacement above. The process for calculating the phase functions and logic functions is described in Lines 2-7. Then, Lines 8-12 describe the process of finding logic inside the circuit itself that can be used to drive a phase correction. If one is found, then we simply need to place the two S gates after that gate to correct the phase. Finally, if there are none found, Lines 14-20 describe the process by which phase correction logic is generated and appended to the quantum circuit. Example~\ref{ex-table} detail
+Our proposed algorithm is described in Algorithm~\ref{algo}. Line 1 assumes that the input QC has already gone through the process of replacement above. The process for calculating the phase functions and logic functions is described in Lines 2-7. Then, Lines 8-12 describe the process of finding logic inside the circuit itself that can be used to drive a phase correction. If one is found, then we simply need to place the two S gates after that gate to correct the phase. Finally, if there are none found, Lines 14-20 describe the process by which phase correction logic is generated and appended to the quantum circuit. Example~\ref{ex-table} detail
 s an example using the figure in Fig~\ref{sample}.
 
 \begin{table*}[t]

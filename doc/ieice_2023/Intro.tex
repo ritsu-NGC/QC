@@ -137,10 +137,10 @@ increasing T-count.
 We propose a method to reduce the T-count in a general
 
 \begin{itemize}[noitemsep,topsep=10pt]
-\item An post-synthesis framework to replace Toffoli gates with RTOF gates in generic quantum circuitsand generate
+\item A post-synthesis framework to replace Toffoli gates with RTOF gates in generic quantum circuitsand generate
   logic to correct their phase.
-\item Introduction of a concept called {\it phase functions} to track the phase and assist in the synthesis
-  of the phase correction logic.
+\item Introduction of a concept called {\it phase functions} to track the relative phase and assist in the
+  synthesis of the phase correction logic.
 \item Introduction of a variant of the RTOF, which introduces only a relative phase of $\pi$ on the $\ket{101}$
   state. This simplifies the above procedures to correct the phase.
 \item Introduction of a heuristic method of assigning inputs to the RTOF in order to simplify the phase function
@@ -155,9 +155,9 @@ We propose a method to reduce the T-count in a general
   %\vspace*{-1cm}
 \end{figure}
 
-Our experimental results show that our new proposal indeed can reduce the T-count in many cases. However there
-remain cases where the method underperforms a naive method which only replaces logic that has corresponding
-uncompute logic with RTOFs. We observe several properties of the cases where the method shows an advantage and
+Our experimental results show that our proposal indeed can reduce the T-count in many cases. However there
+remain cases where the method underperforms a naive method which only replaces compute/uncompute pairs based on
+~\cite{bib-maslov}. We observe several properties of the cases where the method shows an advantage and
 contrast them with those that show disadvantages. These results may inform future attempts to create top-down
 approaches to quantum Boolean circuit synthesis.
 

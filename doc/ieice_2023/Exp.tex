@@ -92,7 +92,7 @@
        \end{center}
      \end{subfigure}
    \end{minipage}
-   \caption{Synthesis Algorithms for the Benchmarks}
+   \caption{Synthesis algorithms for the benchmarks}
 \end{figure*}
 
  To have a good distribution of circuits, we take circuits generated with the methods from ~\cite{bib-wd-2009} (WD:2009), ~\cite{bib-ftr-2007}
@@ -122,7 +122,7 @@ The numbers from the experiments in Table~\ref{table-results} are as follows:
  \item {\it Conventional}, which describes a naive implementation where only the Toffoli gates that act on input
    qubits are replaced by $RTOF_S$ in the circuit (i.e., only the ones that can be canceled out by a balancing
    $RTOF^{\dagger}$)
- \item {\it Existing}, which is the method described in~\cite{bib-sousai}
+ \item {\it Naive}, which is the method described in ~\ref{Subsec:Erasing}
  \item {\it Just$RTOF_S$}, which fixes all $RTOF_S$ to use the (a) assignment in Sec.~\ref{Subsec:alt-rtof}
  \item {\it Proposed}, which describes the methodology in this paper using the $RTOF_S$ .
  \end{itemize}
@@ -131,10 +131,10 @@ The numbers from the experiments in Table~\ref{table-results} are as follows:
  \begin{itemize}[noitemsep,topsep=10pt]
  \item {\it vsToffoli} is $(AllToffoli - Proposed) / AllToffoli$ i.e. this measures the effect of doing the
    proposed method vs. not doing anything at all.
- \item {\it vsExisting} is $(Existing - Proposed) / Existing$ and measures the effectiveness of introducing the
+ \item {\it vsNaive} is $(Naive - Proposed) / Naive$ and measures the effectiveness of introducing the
    $RTOF_S$ gate and its corresponding reassignments
  \item {\it vsJust$RTOF_S$} is $(JustRTOF_S - Proposed) / JustRTOF_S$ and is meant to measure the effectiveness of
-   the heuristic introduced in Sec. ~\ref{Subsec:alt-rtof} by comparing the Proposed Method to merely introducing
+   the heuristic introduced in Sec. ~\ref{Subsec:alt-rtof} by comparing the Proposed method to merely introducing
    the $RTOF_S$ gate.
  \item {\it vsConventional} is the result of the equation $(Conventional - Proposed) / Conventional$. One may
    notice that the Conventional method merely comprises the Toffoli replacement procedure in Algorithm \ref{algo}.
@@ -205,7 +205,7 @@ The numbers from the experiments in Table~\ref{table-results} are as follows:
    \scalebox{0.8}{
       \begin{tabular}{c|c|c|c|c|c|c|c|c|c|c|c}
         \hline
- Circuit\_Name & Type & AllToffoli & TGates & Existing & Just$RTOF_S$ & Conventional & Proposed & vsJust$RTOF_S$\% & vsExisting\% & vsConventional\% & vsAllToffoli\% \\ \hline
+ Circuit\_Name & Type & AllToffoli & TGates & Naive & Just$RTOF_S$ & Conventional & Proposed & vsJust$RTOF_S$\% & vsNaive\% & vsConventional\% & vsAllToffoli\% \\ \hline
         cycle10\_2\_110 & MDS:2005 & 1561 & 29 & 948 & 892 & 976 & 892 & 6.28 & 5.91 & 8.61 & 42.86 \\ \hline
         decod24-enable\_126 & MDS:2005 & 357 & 25 & 212 & 204 & 276 & 204 & 3.92 & 3.77 & 26.09 & 42.86 \\ \hline
         hwb6\_56 & MDS:2005 & 4039 & 215 & 2748 & 2308 & 2950 & 2692 & 2.43 & 2.04 & 8.75 & 33.35 \\ \hline
@@ -225,14 +225,14 @@ The numbers from the experiments in Table~\ref{table-results} are as follows:
 
  \subsection{Analysis}
  \label{sec:exp_an}
- The first thing that we can see is that because of the phase correction logic, the Existing Method often performs
+ The first thing that we can see is that because of the phase correction logic, the Naive method often performs
  worse than Conventional, and many times worse than leaving Toffoli gates as is. This is because phase functions
- get overly complicated, as indicated by the giant differences between the T-counts of the Existing Method and the
- Conventional Method. This method will need significant changes such as introducing the $RTOF_S$ gate in order to
- become implementable, and indeed vsExisting shows an overwhelming advantage in favor of the Proposed Method. 
+ get overly complicated, as indicated by the giant differences between the T-counts of the Naive method and the
+ Conventional method. This method will need significant changes such as introducing the $RTOF_S$ gate in order to
+ become implementable, and indeed vsNaive shows an overwhelming advantage in favor of the Proposed method. 
 
  These should be considered with the vsToffoli numbers, which average an improvement of T-count of 27.57\%. While
- the advantage of the Existing Method is unclear in many cases, the Proposed Method is much more unambiguous in
+ the advantage of the Naive method is unclear in many cases, the Proposed method is much more unambiguous in
  its advantage over the canonical circuit. 
  
  That being said, while for most cases the Proposed method provides a modest advantage in T-count over the

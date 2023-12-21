@@ -66,7 +66,7 @@
 \setcounter{page}{1}
 
 \field{A}
-\title{Optimization of T-Count in Quantum Circuits using alternate forms of the Relative Phase Toffoli Gate}
+\title{Reducing T-Count in Quantum Circuits Using Alternate Forms of the Relative Phase Toffoli Gate}
 \authorlist{%
  \authorentry[dizzy@ngc.is.ritsumei.ac.jp]{David Clarino}{n}{rits}\MembershipNumber{}
  \authorentry[sousai@ngc.is.ritsumei.ac.jp]{Shohei Kuroda}{n}{rits}\MembershipNumber{}
@@ -80,17 +80,17 @@
 \maketitle
 
 \begin{summary}
-  Toffoli gates are an important primitive in reversible Boolean logic. In quantum computation,
+  The Toffoli gates is an important primitive in reversible Boolean logic. In quantum computation,
   these Toffoli gates are composed using other elementary gates, most notably the Clifford+T
   basis. However, in fault-tolerant implementations of quantum circuits, a non-transversal
   gate like the T gate incurs extra cost relative to transversal gates like the S and CNOT
   gates. Relative-phase Toffoli Gates (RTOF) have been proposed as a way to reduce this
-  T-depth at the cost of incurring a relative phase that could skew the final quantum states.
-  While previous research has proposed a way to use transversal S gates to eliminate this
-  relative phase, this paper proposes using different  forms of the RTOF including
-  incorporating S gates into it or moving around its input bits. We find that there are
-  applications where the method performs better than a naive equivalent, and identify several
-  cases where it would perform worse.
+  T-count at the cost of incurring a relative phase that could skew the final quantum states.
+  This paper a method to replace Toffoli gates with RTOF and erasing the resulting relative phase
+  using additional logic. It leverages alternate forms of the RTOF including incorporating S gates
+  into it or moving around its input bits in order to simplify the resulting logic. We find experimentally
+  that our method has a clear advantage in most cases, and identify several types of circuits it
+  could be synergistic with.
 \end{summary}
 \begin{keywords}
 relative-phase Toffoli gates (RTOF), S gate, circuit optimization
