@@ -37,7 +37,7 @@
 
 \subsection{Phase Functions}
 
-\begin{definition} For an $n$-input quantum circuit consisting of RTOF and Toffoli gates,an {\bf added phase function} is defined as a mapping from one specific pattern of $n$ inputs, $X$, to the added phase to the input state corresponding to $X$ by the circuit. In the following, we use the following notation $P(X)$ to denote an added phase function: $P(X) = \theta \ (0 \le \theta < 2\pi)$.
+\begin{definition} For an $n$-input quantum circuit consisting of RTOF and Toffoli gates,an {\bf added phase function} is defined as a mapping from one specific pattern of $n$ inputs, $x$, to the added phase to the input state corresponding to $x$ by the circuit. In the following, we use the following notation $P(x)$ to denote an added phase function: $P(x) = \theta \ (0 \le \theta < 2\pi)$.
   \end{definition}
 % \begin{equation}
 %\begin{displaymath}
@@ -45,16 +45,18 @@
 %\end{displaymath}
 %\end{equation}
 
-For example, we can consider that Table~\ref{table-rtof} shows the truth table for the added phase function of the circuit as shown in Fig.~\ref{rtof}.
+%For example, we can consider that Table~\ref{table-rtof} shows the truth table for the added phase function of the circuit as shown in Fig.~\ref{rtof}.
+
+For example, recall again the function for relative phase for the RTOF $\theta(x_0,x_1,x_2) = \frac{\pi}{2}(x_0 x_1 \overline{x_2}) + \pi (x_0 \overline{x_1}  x_2) + \frac{3\pi}{2} (x_0 x_1 x_2)$. We can express this as the added phase function
 
 We also need the following definition to explain our method.
 \begin{definition}
-  For an added  phase function $P(X)$ of a quantum circuit, we define a {\bf phase function} which is the following   Boolean function with respect to the input variables $X$ of the circuit:
+  For an added  phase function $P(x)$ of a quantum circuit, we define a {\bf phase function} which is the following   Boolean function with respect to the input variables $x$ of the circuit:
   % 位相$\theta, p$を$0 \le \theta, p < 2\pi$として，
   % 位相pが$\theta$のときに1になる関数を$F_\theta$とする．
 \begin{displaymath}
 %   F_\theta(X)= 1 \text{ if } (p = \theta), \  0 \text{ otherwise.}
-    F_\theta(X)= 1 \mbox{ if }  (P(X) = \theta), \  0 \mbox{ otherwise.}
+    F_\theta(x)= 1 \mbox{ if }  (P(x) = \theta), \  0 \mbox{ otherwise.}
 \end{displaymath}
 \end{definition}
 
@@ -132,7 +134,7 @@ algorithm.
 \begin{itemize}[noitemsep,topsep=0pt]
 \item Each Toffoli gate is replaced with either an $RTOF$ gate if it is ``incoming'' (i.e. calculating the function) or an $RTOF^{\dagger}$ gate if it is ``outgoing'' (i.e. uncomputing input or ancilla qubits)
 \item Calculate $F_{\frac{\pi}{2}}, F_\pi, F_{\frac{3\pi}{2}}$, the phase functions for the relative phases introduced by the previous step
-\item At each step calculate the logic function $f$ that is computed and save it to search for the next step.
+\item At each step calculate the logic function $f$ is computed and save it to search for the next step.
 \item Search the circuit for any $f$ that is identical to $F_{\frac{\pi}{2}}, F_\pi, F_{\frac{3\pi}{2}}$
 \item For every such $f$ found, the appropriate number of S gates are then applied to the location where it is realized e.g. if $f_1$ = $F_{\frac{\pi}{2}}$, then a single S gate is applied to the point where $f_1$ is realized
 \item Should no $f$ be found, a circuit implementing whichever one of $F_{\frac{\pi}{2}}, F_\pi, F_{\frac{3\pi}{2}}$ was not found is synthesized to effect the phase correction on an ancilla qubit and appended to the circuit. This ancilla qubit is then added to the intended measured qubits in order to ``erase'' the relative phase.
@@ -272,17 +274,17 @@ s an example using the figure in Fig~\ref{sample}.
  \hline
 
  input       &                       & $g_1$                 & $g_2$               & $g_3$                 & $g_4$      & $g_5$                & $g_6$     \\ \hline
- $x_1$        & 00001111 & 00001111 & 00001111 & 00001111 & 00001111 & 00011110 & 00010111 \\
- $x_2$        & 00110011 & 00111100 & 00111100 & 00110101 & 00111010 & 00111010 & 00111010 \\
- $x_3$        & 01010101 & 01010101 & 01011001 & 01011001 & 01011001 & 01011001 & 01011001 \\
+ $x_0$        & 00001111 & 00001111 & 00001111 & 00001111 & 00001111 & 00011110 & 00010111 \\
+ $x_1$        & 00110011 & 00111100 & 00111100 & 00110101 & 00111010 & 00111010 & 00111010 \\
+ $x_2$        & 01010101 & 01010101 & 01011001 & 01011001 & 01011001 & 01011001 & 01011001 \\
  $F$          & 00000000 & 00000000 & 00000000 & 00000000 & 00010001 & 00011000 & 00001001 \\ \hline
  Added Phase (a)  & \phantom{$00000000$} & \phantom{$00000000$} & \phantom{$00000000$} & \phantom{$00000000$} & $00000000$ & \phantom{$00000000$} & $00000000$\\
  Added Phase (b)& \phantom{$00000000$} & \phantom{$00000000$} & \phantom{$00000000$} & \phantom{$00000000$} & $00000000$ & \phantom{$00000000$} & $0000000\pi$\\
  Total Phase  &          &          &          &          & $00000000$ & & $00000000$(a) \\ \hline \hline
  input        & $g_7$    & $g_8$    & $g_9$     & $g_{10}$ & $g_{11}$  & $g_{12}$  & $g_{13}$\\ \hline
- $x_1$        & 00010111 & 00010111 & 01110010 & 01110100 & 01110100 & 01110100  & 01110100 \\
- $x_2$        & 00111010 & 00111010 & 00111010 & 01010101 & 01011010 & 01011010  & 01011010  \\
- $x_3$        & 01011001 & 01101100 & 01100011 & 01100011 & 01100011 & 01100011  & 01100011  \\
+ $x_0$        & 00010111 & 00010111 & 01110010 & 01110100 & 01110100 & 01110100  & 01110100 \\
+ $x_1$        & 00111010 & 00111010 & 00111010 & 01010101 & 01011010 & 01011010  & 01011010  \\
+ $x_2$        & 01011001 & 01101100 & 01100011 & 01100011 & 01100011 & 01100011  & 01100011  \\
  $F$          & 00011101 & 00011011 & 00011011 & 00011011 & 01011001 & 00111001  & 01101001 \\ \hline
  Added Phase (a)  & $0000\pi000$ & \phantom{$00000000$} & \phantom{$00000000$} & \phantom{$00000000$} & $000\pi000\pi$ & $000\pi0000$ & $00\pi00000$ \\ \hline
  Added Phase (b)  & $0000000\pi$ & \phantom{$00000000$} & \phantom{$00000000$} & \phantom{$00000000$} & $0000\pi000$ & $0000\pi000$ & $0000000\pi$ \\ \hline

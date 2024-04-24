@@ -40,6 +40,9 @@
 %%             \node[shape=circle,double,draw,inner sep=1pt,fill=white, minimum width=3pt] (char) {};}}
 %% \newcommand*\ctrlrtofs[1]{\push{\rtofsctrl}\qwx[#1]\qw}
 %% \newcommand*\ctrlortofs[1]{\push{\rtofsctrlo}\qwx[#1]\qw}
+\makeatletter
+\newcommand{\sublabel}[1]{\protected@edef\@currentlabel{\thefigure(\thesubfigure)}\label{#1}}
+\makeatother
 
 \newtheorem{definition}{Definition}
 \newtheorem{example}{Example}
@@ -80,16 +83,16 @@
 \maketitle
 
 \begin{summary}
-  The Toffoli gates is an important primitive in reversible Boolean logic. In quantum computation,
+  Toffoli gates are an important primitive in reversible Boolean logic. In quantum computation,
   these Toffoli gates are composed using other elementary gates, most notably the Clifford+T
   basis. However, in fault-tolerant implementations of quantum circuits, a non-transversal
-  gate like the T gate incurs extra cost relative to transversal gates like the S and CNOT
-  gates. Relative-phase Toffoli Gates (RTOF) have been proposed as a way to reduce this
+  gate like the T-gate incurs extra cost relative to transversal gates like the S and CNOT
+  gates. Relative-phase Toffoli Gates (RTOFs) have been proposed as a way to reduce this
   T-count at the cost of incurring a relative phase that could skew the final quantum states.
-  This paper a method to replace Toffoli gates with RTOF and erasing the resulting relative phase
+  This paper a method to replace Toffoli gates with RTOF and erase the resulting relative phase
   using additional logic. It leverages alternate forms of the RTOF including incorporating S gates
   into it or moving around its input bits in order to simplify the resulting logic. We find experimentally
-  that our method has a clear advantage in most cases, and identify several types of circuits it
+  that our method has a clear advantage in most cases, and identify several types of circuits that it
   could be synergistic with.
 \end{summary}
 \begin{keywords}

@@ -1,24 +1,3 @@
-      \begin{figure*}[hbt]
-        \begin{minipage}{0.46\linewidth}
-          \begin{center}
-            % \includegraphics[width=6cm]{img/toffoli.eps}
-           % \includegraphics[width=\linewidth]{img/toffoli.eps}
-            \input{img/toffoli}
-            \caption{A Toffoli gate in Clifford+T basis}
-            \label{toffoli}
-          \end{center}
-        \end{minipage}
-        \hspace*{10mm}
-        \begin{minipage}{0.46\linewidth}
-          \begin{center}
-            % \includegraphics[width=6cm]{img/rtof.eps}
-            %\includegraphics[width=\linewidth]{img/rtof.eps}
-            \input{img/rtof}
-            \caption{An RTOF gate in Clifford+T basis}
-            \label{rtof}
-          \end{center}
-        \end{minipage}
-      \end{figure*}
 
     % ToffoliゲートとRTOFゲートの違いは，
     % RTOFゲートは入力によって回路の位相を変化させる場合があることにある．
@@ -26,63 +5,63 @@
     % RTOFゲートの入力（$x_1, x_2, x_3$）が
     % $(1, 1, 0),(1, 0, 1), (1, 1, 1)$のとき，位相はそれぞれ，
       % $+\frac{\pi}{2}, +\pi, -\frac{\pi}{2}$だけ変化する．
-\begin{figure*}[ht]
-  \def\@captype{table}
-  \begin{minipage}[ht]{.24\textwidth}
-    \begin{center}
-       %\scalebox{0.7}[1]{
-        \begin{tabular}{c|c}      \hline
-          input & added phase angle  \\\hline
-          000   & 0      \\
-          001   & 0      \\
-          010   & 0      \\
-          011   & 0      \\
-          100   & 0      \\
-          101   & $+\pi$          \\
-          110   & $+\pi/2$   \\
-          111   & $-\pi/2$ \\ \hline
-        \end{tabular}        
-    \end{center}
-        \captionof{table}{Added phases by an RTOF.}
-        \label{table-rtof}
-  \end{minipage}
-  %
-  \hfill
-  %
-   \def\@captype{table}
-   \begin{minipage}[ht]{.26\textwidth}
-    % \vspace*{0.7cm}
-    \begin{center}
-       %\scalebox{0.7}[1]{
-        \begin{tabular}{c|c|c|c}
-          \hline
-          input & $F_{\pi/2}$ & $F_{\pi}$ & $F_{3\pi/2}$ \\ \hline
-          000   & 0           & 0         & 0            \\
-          001   & 0           & 0         & 0            \\
-          010   & 0           & 0         & 0            \\
-          011   & 0           & 0         & 0            \\
-          100   & 0           & 0         & 0            \\
-          101   & 0           & 1         & 0            \\
-          110   & 1           & 0         & 0            \\
-          111   & 0           & 0         & 1           \\ \hline
-        \end{tabular}
-      \end{center}        
-        \captionof{table}{An example of phase functions.}
-        \label{table-F}
-      \end{minipage}
-      %
-      \hfill
-      %
-  \begin{minipage}[c]{.48\textwidth}
-      %\includegraphics[width=1.0\linewidth]{img/sample.eps}
-    \scalebox{1.0}{
-      \input{img/sample}
-    }
-    \captionof{figure}{Input: a circuit consisting of Toffoli gates.}
-    \label{sample}
-  \end{minipage}
-  %
- \end{figure*}
+%% \begin{figure*}[ht]
+%%   \def\@captype{table}
+%%   \begin{minipage}[ht]{.24\textwidth}
+%%     \begin{center}
+%%        %\scalebox{0.7}[1]{
+%%         \begin{tabular}{c|c}      \hline
+%%           input & added phase angle  \\\hline
+%%           000   & 0      \\
+%%           001   & 0      \\
+%%           010   & 0      \\
+%%           011   & 0      \\
+%%           100   & 0      \\
+%%           101   & $+\pi$          \\
+%%           110   & $+\pi/2$   \\
+%%           111   & $-\pi/2$ \\ \hline
+%%         \end{tabular}        
+%%     \end{center}
+%%         \captionof{table}{Added phases by an RTOF.}
+%%         \label{table-rtof}
+%%   \end{minipage}
+%%   %
+%%   \hfill
+%%   %
+%%    \def\@captype{table}
+%%    \begin{minipage}[ht]{.26\textwidth}
+%%     % \vspace*{0.7cm}
+%%     \begin{center}
+%%        %\scalebox{0.7}[1]{
+%%         \begin{tabular}{c|c|c|c}
+%%           \hline
+%%           input & $F_{\pi/2}$ & $F_{\pi}$ & $F_{3\pi/2}$ \\ \hline
+%%           000   & 0           & 0         & 0            \\
+%%           001   & 0           & 0         & 0            \\
+%%           010   & 0           & 0         & 0            \\
+%%           011   & 0           & 0         & 0            \\
+%%           100   & 0           & 0         & 0            \\
+%%           101   & 0           & 1         & 0            \\
+%%           110   & 1           & 0         & 0            \\
+%%           111   & 0           & 0         & 1           \\ \hline
+%%         \end{tabular}
+%%       \end{center}        
+%%         \captionof{table}{An example of phase functions.}
+%%         \label{table-F}
+%%       \end{minipage}
+%%       %
+%%       \hfill
+%%       %
+%%   \begin{minipage}[c]{.48\textwidth}
+%%       %\includegraphics[width=1.0\linewidth]{img/sample.eps}
+%%     \scalebox{1.0}{
+%%       \input{img/sample}
+%%     }
+%%     \captionof{figure}{Input: a circuit consisting of Toffoli gates.}
+%%     \label{sample}
+%%   \end{minipage}
+%%   %
+%%  \end{figure*}
 
 
    %    \begin{table*}[ht]
@@ -109,7 +88,7 @@ As qubits are famously prone to error and perturbation, it is often useful to co
 {\it fault-tolerant} implementation of quantum computation, one which could detect and correct
 errors~\cite{bib-mike-and-ike}. Unfortunately, in the fault-tolerant paradigm, T-gates incur much
 higher cost than other gate types. This is because non-Clifford gates like the T gate do not have
-Clifford equivalents operations that can operate on code blocks. Many of the most prominent
+Clifford equivalent operations that can operate on code blocks. Many of the most prominent
 implementations employ techniques like state purification and gate teleportation, among other things.
 Because of its relatively outsized cost compared to Clifford gates, it has the possibility of
 overwhelming the base cost of a particular circuit implementation. Therefore, decreasing T-gates has
@@ -119,15 +98,16 @@ decrease their number in a given circuit.
 
 {\it Relative-phase Toffoli gates (RTOF)}~\cite{bib-rtof} have been proposed as an alternative
 implementation of a Toffoli gate in the decomposition of a multiple-control Toffoli gate. An RTOF can
-calculate the same logic function as a Toffoli gate and reduces the T-gate count by 3, as can be seen
-in Fig. ~\ref{rtof}. However it introduces a {\it relative phase} among its output quantum states.
-Because of the relative phase, we cannot simply replace a Toffoli gate with an RTOF in general.
-Rather, RTOFs can be utilized in the decomposition of logic functions using ancilla, where uncomputation
-logic can be used to erase the relative phase. In~\cite{bib-rtof}, we see an application of this in the
-decomposition of multiple-control Toffoli gate using RTOFs with opposite phase in the uncomputation logic.
+calculate the same logic function as a Toffoli gate and reduce the T-gate count by 3, as can be seen
+in Fig. ~\ref{rtof}. However it introduces a {\it relative phase} among its output quantum states, which means
+that the phase introduced is dependent on the component of the quantum state it acts on. Because of the relative
+phase, we cannot simply replace a Toffoli gate with an RTOF in general. Rather, RTOFs can be utilized
+in the decomposition of logic functions using ancilla, where uncomputation logic can be used to erase the
+relative phase. In~\cite{bib-rtof}, we see an application of this in the decomposition of multiple-control
+Toffoli gate using RTOFs with opposite phase in the uncomputation logic.
 
-Up until recently, the use of RTOFs has been limited to cases such as the above. In this work
-\footnote{Previous versions of this paper were presented at ISMVL 2023 and RC 2022}, we propose a
+In this work\footnote{Previous versions of this paper were presented at ISMVL 2023 and RC 2022}, we
+propose a way to use the relative phase construction to generate, we propose a
 post-synthesis step replacing all Toffoli gates with RTOFs, and then try to erase the added relative phases
 by adding logic. We demonstrate that there are cases where all Toffoli gates can be replaced without
 increasing T-count. 
@@ -137,7 +117,7 @@ increasing T-count.
 We propose a method to reduce the T-count in a general
 
 \begin{itemize}[noitemsep,topsep=10pt]
-\item A post-synthesis framework to replace Toffoli gates with RTOF gates in generic quantum circuitsand generate
+\item A post-synthesis framework to replace Toffoli gates with RTOF gates in generic quantum circuits and generate
   logic to correct their phase.
 \item Introduction of a concept called {\it phase functions} to track the relative phase and assist in the
   synthesis of the phase correction logic.
@@ -146,14 +126,14 @@ We propose a method to reduce the T-count in a general
 \item Introduction of a heuristic method of assigning inputs to the RTOF in order to simplify the phase function
 \end{itemize}
 
-\begin{figure}[tb]
-   \begin{center}
-    \includegraphics[width=5cm]{img/toffoli-f.eps}
-     \caption{Functional representations for the output of a Toffoli gate.}
-    \label{toffoli-f}
-  \end{center}
-  %\vspace*{-1cm}
-\end{figure}
+%% \begin{figure}[tb]
+%%    \begin{center}
+%%     \includegraphics[width=5cm]{img/toffoli-f.eps}
+%%      \caption{Functional representations for the output of a Toffoli gate.}
+%%     \label{toffoli-f}
+%%   \end{center}
+%%   %\vspace*{-1cm}
+%% \end{figure}
 
 Our experimental results show that our proposal indeed can reduce the T-count in many cases. However there
 remain cases where the method underperforms a naive method which only replaces compute/uncompute pairs based on
