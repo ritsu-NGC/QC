@@ -139,7 +139,17 @@ algorithm.
 \item For every such $f$ found, the appropriate number of S gates are then applied to the location where it is realized e.g. if $f_1$ = $F_{\frac{\pi}{2}}$, then a single S gate is applied to the point where $f_1$ is realized
 \item Should no $f$ be found, a circuit implementing whichever one of $F_{\frac{\pi}{2}}, F_\pi, F_{\frac{3\pi}{2}}$ was not found is synthesized to effect the phase correction on an ancilla qubit and appended to the circuit. This ancilla qubit is then added to the intended measured qubits in order to ``erase'' the relative phase.
 \end{itemize}
-  We illustrate the above method using an example
+We illustrate the above method using an example
+
+\begin{figure}[t]
+  %\includegraphics[width=1.0\linewidth]{img/sample.eps}
+  \scalebox{1.0}{
+    \input{img/sample}
+  }
+  \captionof{figure}{Input: a circuit consisting of Toffoli gates.}
+  \label{sample}
+\end{figure}
+
 \begin{example}
   \label{ex-table}
   We transform the circuit in Fig~\ref{sample} using the above method. Table \ref{table-sample} shows the process
