@@ -1,7 +1,8 @@
 \Qcircuit @C=1.0em @R=0.8em @!R { \\
-	 	& \qw      & \push{\rtofsctrl}\qwx[1]\qw  & \qw              &  & & \push{\rtofsctrl}\qwx[1]\qw & \qw & \qw\\
-	 	& \qw      & \ctrl{1}                     & \qw              & =& & \ctrl{1}                    & \qw & \qw\\
-	 	& \gate{S} & \push{\rtoftarg}\qw          & \gate{S^{\dagger}} &  & & \push{\rtofstarg}\qw        & \qw & \qw\\
-  \\ }
+	 	\lstick{\ket{x_0}} & \qw      & \push{\rtofsctrl}\qwx[1]\qw  & \qw                &  & & \push{\rtofsctrl}\qwx[1]\qw & \qw & \qw  &\rstick{\ket{x_0}} \\
+	 	\lstick{\ket{x_1}} & \qw      & \ctrl{1}                     & \qw                & =& & \ctrl{1}                    & \qw & \qw  &\rstick{\ket{x_1}} \\
+	 	\lstick{\ket{x_2}} & \gate{S} & \push{\rtoftarg}\qw          & \gate{S^{\dagger}} &  & & \push{\rtofstarg}\qw        & \qw & \qw  &\rstick{\ket{F}} \\
+                                & \rstick{\ket{F} = e^{i\pi(x_0\overline{x_1}x_2)}\ket{(x_0 \cdot x_1) \oplus x_2}} 
+}
 
 

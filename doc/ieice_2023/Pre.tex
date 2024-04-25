@@ -1,85 +1,4 @@
-\begin{figure*}[t]
-  \begin{minipage}[t]{.33\textwidth}
-    \centering
-    \scalebox{1.0}{
-      \input{img/cnot}
-    }
-    \subcaption{CNOT-gate}
-    \sublabel{fig-cnot}
-  \end{minipage}
-  \begin{minipage}[t]{.33\textwidth}
-    \centering
-    \scalebox{1.0} {
-      \input{img/Tgate}
-    }
-    \subcaption{T-gate}
-    \sublabel{fig-tgate}
-  \end{minipage}
-  \begin{minipage}[t]{.33\textwidth}
-    \centering
-    \scalebox{1.0} {
-      \input{img/Sgate}
-    }
-    \subcaption{S-gate}
-    \sublabel{fig-tgate}
-  \end{minipage}
-  \begin{minipage}[t]{.33\textwidth}
-    \centering
-    \hspace{5mm}
-    \centering
-    \scalebox{1.0} {
-      \input{img/Hgate}
-    }
-    \caption{H-gate}
-    \sublabel{fig-hgate}
-  \end{minipage}
-  \begin{minipage}[t]{.33\textwidth}
-    \centering
-    \scalebox{1.0} {
-      \input{img/Tdgate}
-    }
-    \caption{$T^{\dagger}$-gate}
-    \sublabel{fig-tdgate}
-  \end{minipage}
-  \begin{minipage}[t]{.33\textwidth}
-    \centering
-    \scalebox{1.0} {
-      \input{img/Sdgate}
-    }
-    \caption{$S^{\dagger}$-gate}
-    \sublabel{fig-tdgate}
-  \end{minipage}
-  \caption{The H, CNOT, T basis gate set}
-    \label{fig-basis}
-\end{figure*}
-
-\begin{figure}[t]
-  \begin{minipage}{\linewidth}
-      % \includegraphics[width=6cm]{img/toffoli.eps}
-    % \includegraphics[width=\linewidth]{img/toffoli.eps}
-    \hspace{5mm}
-      \scalebox{0.9} {
-        \input{img/toffoli}
-      }
-      \caption{A Toffoli gate in Clifford+T basis}
-      \label{toffoli}
-  \end{minipage}
-  \hspace*{10mm}
-\end{figure}
-\begin{figure}
-  \begin{minipage}{\linewidth}
-      % \includegraphics[width=6cm]{img/rtof.eps}
-      %\includegraphics[width=\linewidth]{img/rtof.eps}
-    \hspace{5mm}
-    \scalebox{0.9} {
-        \input{img/rtof}
-      }
-      \caption{An RTOF gate in Clifford+T basis}
-      \label{rtof}
-  \end{minipage}
-\end{figure}
-
-\renewcommand{\arraystretch}{1.3}
+%\renewcommand{\arraystretch}{1.3}
 % Please add the following required packages to your document preamble:
 % \usepackage[table,xcdraw]{xcolor}
 % If you use beamer only pass "xcolor=table" option, i.e. \documentclass[xcolor=table]{beamer}
@@ -101,12 +20,58 @@
 %% \end{figure*}
 
 
-\renewcommand{\arraystretch}{1}
+%\renewcommand{\arraystretch}{1}
 
 \section{Preliminary}
 \label{Sec:prelim}
+\begin{figure}[t]
+  \begin{minipage}[t]{.22\textwidth}
+    \centering
+    \scalebox{1.0}{
+      \input{img/cnot}
+    }
+    \subcaption{CNOT-gate}
+    \sublabel{fig-cnot}
+    \centering
+    \scalebox{1.0} {
+      \input{img/Tgate}
+    }
+    \subcaption{T-gate}
+    \sublabel{fig-tgate}
+    \centering
+    \scalebox{1.0} {
+      \input{img/Sgate}
+    }
+    \subcaption{S-gate}
+    \sublabel{fig-tgate}
+  \end{minipage}
+  \begin{minipage}[t]{.22\textwidth}
+    \centering
+    \hspace{5mm}
+    \centering
+    \scalebox{1.0} {
+      \input{img/Hgate}
+    }
+    \caption{H-gate}
+    \sublabel{fig-hgate}
+    \centering
+    \scalebox{1.0} {
+      \input{img/Tdgate}
+    }
+    \caption{$T^{\dagger}$-gate}
+    \sublabel{fig-tdgate}
+    \centering
+    \scalebox{1.0} {
+      \input{img/Sdgate}
+    }
+    \caption{$S^{\dagger}$-gate}
+    \sublabel{fig-tdgate}
+  \end{minipage}
+  \caption{The H, CNOT, T basis gate set}
+    \label{fig-basis}
+\end{figure}
 
-\subsection{Qubits and Quantum Gates}
+\subsection{Quantum Gates and Quantum Circuits}
 \label{Subsec:qubits}
 Quantum computers internally represent data as \emph{qubits}, which are quantum systems that can
 take on the states $\ket{0}$ and $\ket{1}$.  We can combine these qubits into bit strings to
@@ -120,10 +85,22 @@ an arbitrary complex phase that is a function of $k$.
 \emph{Quantum gates} map quantum states $\ket{\psi} = \sum_{k \in [0,1]^n} e^{i {\theta}(k)} \ket{k}$ to
 other quantum states $\ket{\phi} = \sum_{j \in [0,1]^n} e^{i {\theta}(j)} \ket{j}$.
 
-In this paper, we consider the elementary gate set consisting of the $H$, $CNOT$, $T$ and $T^{\dagger}$ gates. In addition to this, we add the Clifford gates $S$ and $S^{\dagger}$. We describe
-their behavior in Fig. \ref{fig-basis}. When this set of gates is assembled into a network,
-with inputs coming in from the left and going out from the right, and the application of the
-gates described as proceeding linearly from left to right, we call the result a \emph{quantum circuit}. 
+In this paper, we consider the elementary gate set consisting of the $H$, $CNOT$, $T$ and $T^{\dagger}$ (the inverse of $T$) gates.
+In addition to this, we add the Clifford gates $S$ and $S^{\dagger}$ (the inverse of $S$). We describe
+their behavior in Fig. \ref{fig-basis}. In the fault-tolerant paradigm, $T$/$T^{\dagger}$-gates are much more expensive to implement than
+the $H$, $CNOT$, and $S$/$S^{\dagger}$. This means that the number of T-gates is key to lowering the cost of
+the implementation.
+
+When this set of gates is assembled into a network, with inputs coming in from the left and going out from
+the right, and the application of the gates described as proceeding temporaly from left to right, we call
+the result a \emph{quantum circuit}. Qubits that quantum circuits act on also have \emph{output qubits}, which
+are the qubits that will be measured to obtain the answer that the quantum circuit calculates. However,
+due to the nature of measurement in the quantum paradigm, any qubits that are not output qubits will need to
+be restored to the state they were in when the quantum circuit first started. Typically, this means that
+for every gate that acts on an output qubit, its inverse should act on the same output qubit in order
+to cancel the effects. We call the action of restoring these non-output qubits to their original states
+\emph{uncomputation}.
+
 
 %% Quantum computers represent data internally on quantum bits called \emph{qubits}, and these qubits
 %% can take on quantum states of the form $\ket{\psi} = \sum{
@@ -138,13 +115,35 @@ gates described as proceeding linearly from left to right, we call the result a 
 % circuits are called quantum Boolean circuits~\cite{bib-circuit} which are
 % usually designed by using Toffoli gates at first.
 
-In this paper, we consider {\it quantum Boolean circuits}~\cite{bib-circuit} that implement Boolean functions. These are a special class of quantum circuits that map computational basis states to other computational basis states. These are equivalent to classical Boolean functions since they operate entirely on the states.
+In this paper, we consider {\it quantum Boolean circuits}~\cite{bib-circuit}. These are a special class of quantum circuits that map computational basis states to other computational basis states. These are equivalent to classical Boolean functions since they operate entirely on the states.
 
 Recall that to implement arbitrary Boolean functions, we need both a NOT and either an OR or an AND operation. The sequence of H-gate, S-gate, S-gate, H-gate, gives us the mapping $\ket{0} \rightarrow \ket{1},\ket{1} \rightarrow \ket{0}$. This thus gives us a way to realize the NOT operation. The Toffoli gate, depicted in Fig.~\ref{toffoli}, provides a way to realize the AND operation by providing the mapping $\ket{x_0}\ket{x_1}\ket{x_2} \rightarrow \ket{x_0}\ket{x_1}\ket{(x_0 \cdot x_1) \oplus x_2}$. If the third qubit is instead set to $x_2 = 0$, we can thus realize the function $x_0 \cdot x_1$ on that qubit with a Toffoli gate (observe that setting $x_2 = 1$ gives us the NAND operation). As we can see from Fig.~\ref{toffoli}, it can also be implemented using the Clifford+T gate set. Given these sets of gates, we can realize Boolean operations using the quantum gate set described in Sec.~\ref{Subsec:qubits}.
+\begin{figure}[t]
+  \begin{minipage}{\linewidth}
+      % \includegraphics[width=6cm]{img/toffoli.eps}
+    % \includegraphics[width=\linewidth]{img/toffoli.eps}
+    \hspace{5mm}
+      \scalebox{0.9} {
+        \input{img/toffoli}
+      }
+      \caption{A Toffoli gate in Clifford+T basis}
+      \label{toffoli}
+  \end{minipage}
+  \hspace*{10mm}
+\end{figure}
 
-%% %We denote the primary inputs of a circuit by $x_0, x_1, \cdots,x_{n-1}$  when we have $n$ primary inputs. Each qubit state in a circuit consisting of Toffoli and RTOF gates can be represented by a Boolean function with respect to $x_0, x_1, \cdots,x_{n-1}$.
-
-%% For example, Fig.~\ref{toffoli-f} shows a circuit consisting of a single Toffoli gate. The primary inputs are $x_1, x_2$ and $x_3$, and the functions to represent the qubit states after the gate are  $f_{1}=x_1, f_{2}=x_2, f_{3}=(x_1 \cdot x_2) \oplus x_3$ as shown in  Fig.~\ref{toffoli-f}.
+\begin{figure}
+  \begin{minipage}{\linewidth}
+      % \includegraphics[width=6cm]{img/rtof.eps}
+      %\includegraphics[width=\linewidth]{img/rtof.eps}
+    \hspace{5mm}
+    \scalebox{0.9} {
+        \input{img/rtof}
+      }
+      \caption{An RTOF gate in Clifford+T basis}
+      \label{rtof}
+  \end{minipage}
+\end{figure}
 
 \subsection{Relative-Phase Toffoli Gates (RTOFs)}
  % \label{sec-rtof}
@@ -152,78 +151,6 @@ Recall that to implement arbitrary Boolean functions, we need both a NOT and eit
 An RTOF (Relative-Phase Toffoli) gate~\cite{bib-rtof} is a relative phase version of the Toffoli gate, depicted in Fig.~\ref{rtof}. Just like the Toffoli, it also realizes the Boolean function $(x_0 \cdot x_1) \oplus x_2$. However, it does this at the expense of a relative phase, such that the whole map is $\ket{x_0}\ket{x_1}\ket{x_2} \rightarrow e^{i\theta(x_0,x_1,x_2)} \ket{x_0}\ket{x_1}\ket{(x_0 \cdot x_1) \oplus x_2}$ where $\theta(x_0,x_1,x_2) = \frac{\pi}{2}(x_0 x_1 \overline{x_2}) + \pi (x_0 \overline{x_1}  x_2) + \frac{3\pi}{2} (x_0 x_1 x_2)$. In exchange for this relative phase, the same Boolean mapping that cost 7 T-gates in Fig.~\ref{rtof} can now be implemented in 4 T-gates in Fig.~\ref{rtof}.
 
 Because of this added phase, RTOFs cannot be used naively in place of Toffoli gates. In this next section, we will propose a method to erase the relative phase that accumulates from using these gates.
-
-%An RTOF (Relative-Phase Toffoli) gate~\cite{bib-rtof} has two control bits and one target bit. It inverts the basis state of the target bit (i.e., $\ket{1}$ to $\ket{0}$ and $\ket{0}$ to $\ket{1}$) when the states of the both control bits are $\ket{11}$. A Toffoli gate consists of 7 T gates as shown in Fig.~\ref{toffoli} whereas an RTOF consists of 4 T gates as shown in Fig.~\ref{rtof}.
-
-
-%One may notice that the version of the RTOF that is used here is similar to the n-controlled-iX gate from ~\cite{bib-selinger-rtof} for $n=2$, with one less CNOT gate. As noted in ~\cite{bib-rtof}, removing this gate only affects the phase, so it only transforms an RTOF gate into another RTOF gate. We will subsume this
-
-%
-%図\ref{toffoli}に示すとおり，Toffoliゲートは７つのTゲートで構成されており
-%     図\ref{rtof}に示すとおり，RTOFゲートは４つのTゲートで構成されている．
-% RTOFゲート（Relative-Phase Toffoli gate）はToffoliゲートと同様の作用を持つゲートである．
-% つまり，RTOFゲートは２つのコントロールビットと１つのターゲットビットを
-% 持つ量子ゲートであり， 両方のコントロールビットが１のとき，ターゲット
-% ビットの論理を反転する．
-%     図\ref{toffoli}に示すとおり，Toffoliゲートは７つのTゲートで構成されており，
-%     図\ref{rtof}に示すとおり，RTOFゲートは４つのTゲートで構成されている．
-%     つまり，RTOFゲートのコストはToffoliゲートのコストの4/7倍であると考
-%     えられる．
-
-%%  As depicted in Fig.~\ref{rtof}, an RTOF has three inputs; the input quantum basis states are $\ket{000}$ to $\ket{111}$. Similar to Toffoli gates, an RTOF swaps  $\ket{110}$ and $\ket{111}$. In addition to this logic operation, RTOF gates add phases to some output states that the equivalent Toffoli gate does not. The added phases are as shown in Table~\ref{table-rtof}. For example, when the input state is $\ket{110}$, a phase $+\pi/2$ is added.
-
-
-\section{Optimization By Using RTOFs}
-\label{Sec:previous}
-To explain our method, first we need to introduce some terminology
-to analyze the added phases by T (T$^{\dagger}$) and S (S$^{\dagger}$)
-gates.
-
-\begin{table*}[ht]
-  \begin{center}
-\caption{The Function and Phase information after each gate in Fig.~\ref{sample}.}
-\label{table-sample}
-\hspace*{-0.5cm}
-\begin{tabular}{c|c|c|c|c|c|c|c}
- \hline
- input       &          & $g_1$    & $g_2$    & $g_3$    & $g_4$     & $g_5$    & $g_6$     \\ \hline
- $x_1$        & 00001111 & 00001111 & 00001111 & 00001111 & 00001111 & 00011110 & 00010111 \\
- $x_2$        & 00110011 & 00111100 & 00111100 & 00110101 & 00111010 & 00111010 & 00111010 \\
- $x_3$        & 01010101 & 01010101 & 01011001 & 01011001 & 01011001 & 01011001 & 01011001 \\
- $\ket{0}$    & 00000000 & 00000000 & 00000000 & 00000000 & 00010001 & 00011000 & 00001001 \\ \hline
- Added Phase  &          &          &          &          & $000\frac{\pi}{2}000\frac{\pi}{2}$ & & $000\frac{3\pi}{2}\frac{\pi}{2}000$\\
- Total Phase  &          &          &          &          & $000\frac{\pi}{2}000\frac{\pi}{2}$ & & $0000\frac{\pi}{2}00\frac{\pi}{2}$ \\ \hline \hline
- input        & $g_7$    & $g_8$    & $g_9$     & $g_{10}$ & $g_{11}$  & $g_{12}$  & $g_{13}$\\ \hline
- $x_1$        & 00010111 & 00010111 & 01110010 & 01110100 & 01110100 & 01110100  & 01110100 \\
- $x_2$        & 00111010 & 00111010 & 00111010 & 01010101 & 01011010 & 01011010  & 01011010  \\
- $x_3$        & 01011001 & 01101100 & 01100011 & 01100011 & 01100011 & 01100011  & 01100011  \\
- $\ket{0}$    & 00011101 & 00011011 & 00011011 & 00011011 & 01011001 & 00111001  & 01101001 \\ \hline
-Added Phase   & $000\frac{\pi}{2}\pi\frac{\pi}{2}00$ & & & & $0\frac{\pi}{2}0\pi0\frac{3\pi}{2}0\pi$ & $0\frac{3\pi}{2}\frac{\pi}{2}\pi0000$ & $0\frac{\pi}{2}\pi\frac{3\pi}{2}0000$ \\
-Total Phase   & $000\frac{\pi}{2}\frac{3\pi}{2}\frac{\pi}{2}0\frac{\pi}{2}$ & & & & $0\frac{\pi}{2}0\frac{3\pi}{2}\frac{3\pi}{2}00\frac{3\pi}{2}$ & $00\frac{\pi}{2}\frac{\pi}{2}\frac{3\pi}{2}00\frac{3\pi}{2}$ & $0\frac{\pi}{2}\frac{3\pi}{2}0\frac{3\pi}{2}00\frac{3\pi}{2}$                            \\
-   \\ \hline
-\end{tabular}
-  \end{center}
-\end{table*}
-
-\begin{figure*}[t]
- \begin{center}
-%  \begin{minipage}[c]{1.8\linewidth}
-%    \centering
-%   \makebox[0.8\linewidth][c] {
-   % \includegraphics[natwidth=1141,natheight=229,width=10cm]{img/sample_new.pdf
-   \scalebox{0.7} {
-     \input{img/sample_qc_corr}
-   }
-        %\includegraphics[width=14cm]{img/proposed_qc.pdf}
-%    }
-%    }
-    \caption{The circuit Fig.~\ref{sample} after erasing relative phase errors using the Existing Method}
-    \label{sample-qc-corr}
-%  \end{minipage}
-  \end{center}
-   %\vspace*{-0.5cm}
-\end{figure*}
-
 
 %%% Local Variables:
 %%% mode: japanese-latex

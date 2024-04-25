@@ -89,9 +89,10 @@
   gate like the T-gate incurs extra cost relative to transversal gates like the S and CNOT
   gates. Relative-phase Toffoli Gates (RTOFs) have been proposed as a way to reduce this
   T-count at the cost of incurring a relative phase that could skew the final quantum states.
-  This paper a method to replace Toffoli gates with RTOF and erase the resulting relative phase
-  using additional logic. It leverages alternate forms of the RTOF including incorporating S gates
-  into it or moving around its input bits in order to simplify the resulting logic. We find experimentally
+  In this paper, we utilize an observation that the relative phase that RTOFs introduce
+  can be canceled by the appropriate application of S gates. It leverages alternate forms of the RTOF
+  including incorporating S gates into it or moving around its input bits in order to simplify the
+  logic to erase the relative phase. We find experimentally
   that our method has a clear advantage in most cases, and identify several types of circuits that it
   could be synergistic with.
 \end{summary}
@@ -102,7 +103,7 @@ relative-phase Toffoli gates (RTOF), S gate, circuit optimization
 \setlength\floatsep{0pt}
 \setlength\abovecaptionskip{4pt}
 
-\renewcommand{\baselinestretch}{1.12}
+%\renewcommand{\baselinestretch}{1.12}
 \input{Intro}
 \input{Pre}
 \input{Pro}
@@ -118,7 +119,7 @@ relative-phase Toffoli gates (RTOF), S gate, circuit optimization
 
 \vspace{-5mm}
 
-\profile[kuroda.pdf]{Shohei Kuroda}{received his bachelor's degree from Ritsumeikan University. He is currently a student at the Graduate School of Information Science and Engineering, Ritsumeikan University, Shiga, Japan. His research interests include quantum circuit design. 
+\profile[kuroda.pdf]{Shohei Kuroda}{received his bachelor's and master's degree from Ritsumeikan University. His research interests include quantum circuit design. 
 }
 
 \vspace{-5mm}
