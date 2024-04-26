@@ -8,19 +8,11 @@
 \end{table*}
 \begin{figure*}[t]
  \begin{center}
-%  \begin{minipage}[c]{1.8\linewidth}
-%    \centering
-%   \makebox[0.8\linewidth][c] {
-   % \includegraphics[natwidth=1141,natheight=229,width=10cm]{img/sample_new.pdf
    \scalebox{0.7} {
      \input{img/sample_qc_corr}
    }
-        %\includegraphics[width=14cm]{img/proposed_qc.pdf}
-%    }
-%    }
     \caption{The circuit Fig.~\ref{sample} after erasing relative phase errors using the Existing Method}
     \label{sample-qc-corr}
-%  \end{minipage}
   \end{center}
    %\vspace*{-0.5cm}
 \end{figure*}
@@ -42,8 +34,6 @@ For example, recall again the function for the relative phase for the RTOF, $\th
 We use this in the following definition that is used in our proposed method.
 \begin{definition}
   For an added  phase function $P(x)$ of a quantum circuit, we define a {\bf phase function} which is a Boolean function $F_{\theta}(x)$ with respect to the input variables $x$ of the circuit such that:
-  % 位相$\theta, p$を$0 \le \theta, p < 2\pi$として，
-  % 位相pが$\theta$のときに1になる関数を$F_\theta$とする．
 \begin{displaymath}
   %   F_\theta(X)= 1 \text{ if } (P_\theta(x) = \theta), \  0 \text{ otherwise.}
   %   F_\theta(x)= \theta \mbox{ if }  (P(x) = \theta), \  0 \mbox{ otherwise.}
@@ -114,7 +104,7 @@ in it that we will need to address before proposing the full algorithm.
 \item For each gate $g_i$, calculate how the Boolean logic function $f_i$ changes at at its target bit after applying $g_i$ (where $i$ is an index we use to iterate through the gates). We then save $f_i$ for later use.
 \item Once we have calculated all $f_i$, search the circuit for any $f_i$ that is identical to one of $F_{\frac{\pi}{2}}, F_\pi, F_{\frac{3\pi}{2}}$.
 \item For every such $f_i$ found, the appropriate number of S gates are then applied to the location where the $F_{\theta}$ it is associated with is realized e.g. if $f_1$ = $F_{\frac{\pi}{2}}$, then a single S gate is applied to the target bit of $g_1$, which then drives the S gate according to $F_{\frac{\pi}{2}}$. We subsequently remove this $F_{\theta}$ from further searches.
-\item Should no $f_i$ be found, a circuit implementing the remaining $F_{\frac{\pi}{2}}, F_\pi, F_{\frac{3\pi}{2}}$ not found is synthesized to drive the appropriate $S$-gates on an ancilla qubit and prepended to the circuit. These act on ancilla bits $p_0,p_1,p_2$, respectively, such that their final state values are $\ket{0}$. Collectively, these ancilla bits create the state $e^{-iP_{\theta}(x)}\ket{000}$, which, when added to the system with the original set of qubits $e^{iP_{\theta}{x}}\ket{\psi}$, erases the relative phase ${e^{-iP_{\theta}(x)}}$.
+\item Should no $f_i$ be found, a circuit implementing the remaining $F_{\frac{\pi}{2}}, F_\pi, F_{\frac{3\pi}{2}}$ not found is synthesized to drive the appropriate $S$-gates on an ancilla qubit and prepended to the circuit. These act on ancilla bits $p_0,p_1,p_2$, respectively, such that their final state values are $\ket{0}$. Collectively, these ancilla bits create the state $e^{-iP_{\theta}(x)}\ket{000}$, which, when added to the system with the original set of qubits $e^{iP_{\theta}(x)}\ket{\psi}$, erases the relative phase $e^{-iP_{\theta}(x)}$.
 \end{itemize}
 
 We illustrate the above method using an example
@@ -131,12 +121,13 @@ We illustrate the above method using an example
 %% \end{example}
 \begin{example}
   \label{ex-table}
-%read vertically e.g. for a vertical $0000$, we have $\ket{0}_{q_1}\ket{0}_{q_2}\ket{0}_{q_3},\ket{0}_{f}$.
+  %read vertically e.g. for a vertical $0000$,
+  %we have $\ket{0}_{q_1}\ket{0}_{q_2}\ket{0}_{q_3},\ket{0}_{f}$.
   We transform the circuit in Fig~\ref{sample} using the above method.
   Table \ref{table-sample} shows the process of calculating the Boolean
   and phase functions. The Boolean functions on each of the qubits
   are expressed in terms of their truth value, and the bits represent,
-  from left to right the value of $f
+  from left to right the value of $f_i$
 
   %We express the Boolean and phase functions here in truth table form.
 %  We list the input qubits $q_1,q_2,q_3$ and output qubit $f$ and note the functions input into them, in order from left to right
@@ -253,20 +244,20 @@ Finally, we observe that adding two S gates (i.e. a Z-axis negation) at arbitrar
     \State $P[\theta]$ $\leftarrow$ an array of the total phase function for phase $\theta$
     to the index of the qubit they are implemented on. each $F[j][]$ is initialized to empty
     \For{every gate index $g_i$ in QC}
-      \State $f_i$ $\leftarrow$ the Boolean function after adding the operation $g_i$ calculates
-      \For{every qubit $j$}
+      \State $f_i$ $\leftarrow$ $g_i f_{i-1}$
+      \For{every qubit $q_j$ with index $j$}
         \State Save current Boolean function $f_i$ in $F[j]$.
         \State Update additional Relative Phase.
         \If{output qubit and gate is Toffoli}
           \State $f$ $\leftarrow$ Algorithm~\ref{pick-algo}(gate,$f$ of previous gate)
         \Else
-          \State Update total Boolean function $f_{tot_i}$ for $q_i$
+          \State Update total Boolean function $f_{tot_j}$ for $q_j$
         \EndIf
       \EndFor
     \EndFor
     
     \For{every $f_i$ saved in $F$}
-    \If{$f_i \oplus$ decrease $P[\theta]$ for each $\theta$ such that $P[\theta]\ne0$}
+    \If{$f_i \oplus f_{tot_i}$ decrease $P[\theta]$ for each $\theta$ such that $P[\theta]\ne0$}
     %      \If{$f$ decrease $P[\theta]$ for each $\theta$ such that $P[\theta]\ne0$}
       \State Apply 2 S gates after the target bit for the $g_i$ that $f_i$ is associated
       \State with.
@@ -275,8 +266,8 @@ Finally, we observe that adding two S gates (i.e. a Z-axis negation) at arbitrar
 
     \For{$\theta=\pi$}
       \If {$ONF[\theta] \ne 0$}
-        \State appQC $\leftarrow$ Quantum Boolean Circuit that implements $F_\theta(X)$ using RTOF.
-        \State appQC $\leftarrow$ appQC + S or S$^{\dagger}$ on appropriate ancilla qubit where $F_\theta(X)$ is calculated.
+        \State appQC $\leftarrow$ Quantum Boolean Circuit that implements $F_{\theta}(X)$ using RTOF.
+        \State appQC $\leftarrow$ appQC + S or S$^{\dagger}$ on appropriate ancilla qubit where $F_{\theta}(X)$ is calculated.
         \State appQC $\leftarrow$ appQC + Quantum Boolean Circuit that implements $F_\theta(X)$ using RTOF$^{\dagger}$
         \State QC    $\leftarrow$ appQC + QC
       \EndIf
