@@ -232,7 +232,7 @@ Finally, we observe that adding two S gates (i.e. a Z-axis negation) at arbitrar
   \begin{algorithmic}[1]
     \State gate $\leftarrow$ A toffoli gate
     \State f    $\leftarrow$ A Boolean function
-    \State ones() : counts ones in a Boolean function
+    \State ones() : counts number of true statements in a Boolean function
     \State a $\leftarrow$ Boolean function result of applying gate to f with lower index qubit as a input
     \State b $\leftarrow$ Boolean function result of applying gate to f with lower index qubit as b input
     \If{b.ones() is closer to the extremes than a.ones()}
@@ -243,26 +243,6 @@ Finally, we observe that adding two S gates (i.e. a Z-axis negation) at arbitrar
   \end{algorithmic}
 \end{algorithm}
 
-
-%% \begin{algorithm}[t]
-%%   \label{algo-pick-s}
-%%   \caption{Probing For S gate Assignments}
-%%   \begin{algorithmic}[1]
-%%     \State QC $\leftarrow$ A quantum circuit consisting of RTOFs
-%%     \State $F_{\pi}$ $\leftarrow$ The total phase function initially calculated
-%%     \State cost : a function calculating the cost of implementing a quantum circuit
-%%     \State F $\leftarrow$ an array of Boolean functions implemented at the output of each gate acting on the output bits. 
-%%     \State min$F_{\pi}$ $\leftarrow$ $F_{\pi}$
-%%     \State minCost $\leftarrow$ cost($F_{\pi}$)
-%%     \For every function $f$ in $F$
-%%        \If{$cost(F_{\pi} \oplus f) < minCost$}
-%%           \State $minF_{\pi} \leftarrow F_{\pi} \oplus f$
-%%           \State $minCost \leftarrow cost(minF_{\pi})$
-%%        \EndIf
-%%     \EndFor
-%%     \State return $minF_{\pi}$, minCost
-%%   \end{algorithmic}
-%% \end{algorithm}
 
 \begin{algorithm}[t]
   \caption{Erasing Relative Phases.}
@@ -280,13 +260,14 @@ Finally, we observe that adding two S gates (i.e. a Z-axis negation) at arbitrar
         \If{output qubit and gate is Toffoli}
           \State $f$ $\leftarrow$ Algorithm~\ref{pick-algo}(gate,$f$ of previous gate)
         \Else
-          \State Update Boolean function $f$
+          \State Update total Boolean function $f_{tot_i}$ for $q_i$
         \EndIf
       \EndFor
     \EndFor
     
-    \For{every $f_i$ calculated saved in $F$}
-      \If{$f$ decrease $P[\theta]$ for each $\theta$ such that $P[\theta]\ne0$}
+    \For{every $f_i$ saved in $F$}
+    \If{$f_i \oplus$ decrease $P[\theta]$ for each $\theta$ such that $P[\theta]\ne0$}
+    %      \If{$f$ decrease $P[\theta]$ for each $\theta$ such that $P[\theta]\ne0$}
       \State Apply 2 S gates after the target bit for the $g_i$ that $f_i$ is associated
       \State with.
       \EndIf
