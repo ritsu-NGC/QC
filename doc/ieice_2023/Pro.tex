@@ -111,21 +111,36 @@ in it that we will need to address before proposing the full algorithm.
 \begin{itemize}[noitemsep,topsep=0pt]
 \item Each Toffoli gate is replaced with an $RTOF$ gate, unless it is uncomputation logic, in which case it is replaced with an $RTOF^{\dagger}$ gate.
 \item Calculate $F_{\frac{\pi}{2}}, F_\pi, F_{\frac{3\pi}{2}}$, the phase functions for the relative phases introduced by the previous step.
-\item At each gate $g_i$, calculate how the Boolean logic function $f_i$ is on its target bit after applying that gate (where $i$ is an index
-  we use to iterate through the gates). We then save $f_i$ for later use.
+\item For each gate $g_i$, calculate how the Boolean logic function $f_i$ changes at at its target bit after applying $g_i$ (where $i$ is an index we use to iterate through the gates). We then save $f_i$ for later use.
 \item Once we have calculated all $f_i$, search the circuit for any $f_i$ that is identical to one of $F_{\frac{\pi}{2}}, F_\pi, F_{\frac{3\pi}{2}}$.
-\item For every such $f_i$ found, the appropriate number of S gates are then applied to the location where the $F_{\theta}$ it is associated with is realized e.g. if $f_1$ = $F_{\frac{\pi}{2}}$, then a single S gate is applied to the target bit of $g_1$, which realizes it. We subsequently remove this $F_{\theta}$ from further searches.
-\item Should no $f_i$ be found, a circuit implementing the remaining $F_{\frac{\pi}{2}}, F_\pi, F_{\frac{3\pi}{2}}$ not found is synthesized to drive the appropriate $S$-gates on an ancilla qubit and appended to the circuit. These act on ancilla bits $p_0,p_1,p_2$, respectively. 
+\item For every such $f_i$ found, the appropriate number of S gates are then applied to the location where the $F_{\theta}$ it is associated with is realized e.g. if $f_1$ = $F_{\frac{\pi}{2}}$, then a single S gate is applied to the target bit of $g_1$, which then drives the S gate according to $F_{\frac{\pi}{2}}$. We subsequently remove this $F_{\theta}$ from further searches.
+\item Should no $f_i$ be found, a circuit implementing the remaining $F_{\frac{\pi}{2}}, F_\pi, F_{\frac{3\pi}{2}}$ not found is synthesized to drive the appropriate $S$-gates on an ancilla qubit and prepended to the circuit. These act on ancilla bits $p_0,p_1,p_2$, respectively, such that their final state values are $\ket{0}$. Collectively, these ancilla bits create the state $e^{-iP_{\theta}(x)}\ket{000}$, which, when added to the system with the original set of qubits $e^{iP_{\theta}{x}}\ket{\psi}$, erases the relative phase ${e^{-iP_{\theta}(x)}}$.
 \end{itemize}
+
 We illustrate the above method using an example
 
+%% \begin{example}
+
+%%   The generated circuit is shown in in Fig ~\ref{sample-qc-corr}. The T-gate cost of this is 104 compared to the 98
+%%   in the naive case, resulting in gain of 6 T gates. We can see from Table ~\ref{table-sample} that the phase
+%%   functions are complicated, and on top of that, both $F_{\frac{\pi}{2}}$ and $F_{\frac{3\pi}{2}}$,both functions
+%%   depending on 3 variables, have to be implemented. As Fig ~\ref{sample-qc-corr} shows, the correction logic can
+%%   match or even dwarf the circuit itself. In the next section, we can simplify this significantly with the
+%%   introduction of different forms of the RTOF. 
+
+%% \end{example}
 \begin{example}
   \label{ex-table}
 %read vertically e.g. for a vertical $0000$, we have $\ket{0}_{q_1}\ket{0}_{q_2}\ket{0}_{q_3},\ket{0}_{f}$.
-  We transform the circuit in Fig~\ref{sample} using the above method. Table \ref{table-sample} shows the process
-  of calculating the Boolean and phase functions. We express the Boolean and phase functions here in truth table form.
-  We list the input qubits $q_1,q_2,q_3$ and output qubit $f$ and note the functions input into them, in order from left to right
-  $\ket{0}_{q_0},\ket{0}_{q_1},\ket{0}_{q_2},\ket{0}_{q_0},\ket{0}_{q_1},\ket{1}_{q_2},\cdots,\ket{1}_{q_0},\ket{1}_{q_1},\ket{1}_{q_2}$.
+  We transform the circuit in Fig~\ref{sample} using the above method.
+  Table \ref{table-sample} shows the process of calculating the Boolean
+  and phase functions. The Boolean functions on each of the qubits
+  are expressed in terms of their truth value, and the bits represent,
+  from left to right the value of $f
+
+  %We express the Boolean and phase functions here in truth table form.
+%  We list the input qubits $q_1,q_2,q_3$ and output qubit $f$ and note the functions input into them, in order from left to right
+%  $\ket{0}_{q_0},\ket{0}_{q_1},\ket{0}_{q_2},\ket{0}_{q_0},\ket{0}_{q_1},\ket{1}_{q_2},\cdots,\ket{1}_{q_0},\ket{1}_{q_1},\ket{1}_{q_2}$.
 
   Each of the cells then shows the state of the qubits after the gate it is labeled with is applied to them, starting from $init$.
 
@@ -168,7 +183,7 @@ We illustrate the above method using an example
         %\includegraphics[width=14cm]{img/proposed_qc.pdf}
 %    }
 %    }
-    \caption{The circuit Fig.~\ref{sample} after erasing relative phase errors using the Existing Method}
+    \caption{The circuit Fig.~\ref{sample} after erasing relative phase errors using the Naive Method}
     \label{sample-qc-corr}
 %  \end{minipage}
   \end{center}
