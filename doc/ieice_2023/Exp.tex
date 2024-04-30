@@ -55,9 +55,9 @@
  from which collection is denoted on the graph.
 
  Additionally, while we used examples consisting only of NOT, CNOT, and Toffoli gates (NCT), there are very
- few practical examples that restrict themselves to this set. To be able to use circuits that, e.g. use
- MPMCT gates, we implemented the decomposition method for MPMCT introduced in ~\cite{bib-rtof} to decompose
- MPMCT gates from the benchmarks in RevLib ~\cite{bib-revlib} into a combination of multiple RTOFs.  As the
+ within our chosen benchmark set, we also see benchmarks that use MPMCT gates. To be able to use these, we
+ implemented the decomposition method for MPMCT introduced in ~\cite{bib-rtof} to decompose
+ MPMCT gates from the benchmarks in RevLib ~\cite{bib-revlib} into a combination of multiple RTOFs. As the
  original algorithm is formulated generally, we use a special instance of it here that utilizes the specific
  RTOF that we have defined in Fig~\ref{rtof}. By construction this circuit already introduces the necessary
  gates to uncompute any effects on input or ancilla qubits, so that benchmarks such as those produced by FTR
@@ -68,7 +68,8 @@
  before, the algorithm in ~\cite{bib-rtof} does not take into consideration depth or ancilla qubits, and assumes
  that the fault-tolerant implementation cost of the T-gate will dominate the overall calculation. Therefore no
  attempt is made to minimize either the depth or the number of ancilla qubits used in decomposing MPMCT gates
- and their effects are not noted here. 
+ and their effects are not noted here. However, since we use the same decomposition for each circuit across
+ all the methods, we assert that the comparison is equivalent.
 
 The numbers from the experiments in Table~\ref{table-results} are as follows:
  \begin{itemize}[noitemsep,topsep=10pt]

@@ -1,4 +1,5 @@
-
+\def\footnoterule{\vfill % added this
+   \kern-3pt\hrule width 2truein \kern 2.6pt} % the \hrule is .4pt high
 \section{Introduction}
 
 Boolean functions are often used as essential components in quantum algorithms, such as oracles
@@ -35,10 +36,8 @@ extrapolate the more general principle behind this.
 
 
 \noindent {\bf Our Contribution.} 
-We propose a method to reduce the T-count in a general
-
-\begin{itemize}[noitemsep,topsep=10pt]
-\item A post-synthesis framework to replace Toffoli gates with RTOF gates in generic quantum circuits and generate
+\begin{itemize}[noitemsep,topsep=5pt]
+\item A post-synthesis framework to replace Toffoli gates with RTOF gates in quantum Boolean circuits and generate
   logic to correct their phase.
 \item Introduction of a concept called {\it phase functions} to track the relative phase and assist in the
   synthesis of the phase correction logic.
@@ -46,36 +45,6 @@ We propose a method to reduce the T-count in a general
   state. This simplifies the above procedures to correct the phase.
 \item Introduction of a heuristic method of assigning inputs to the RTOF in order to simplify the phase function
 \end{itemize}
-
-Our experimental results show that our proposal indeed can reduce the T-count in many cases. However there
-remain cases where the method underperforms a naive method which only replaces mutually inverse pairs based on
-Ref.~\cite{bib-maslov}. We observe several properties of the cases where the method shows an advantage and
-contrast them with those that show disadvantages. These results may inform future attempts to create top-down
-approaches to quantum Boolean circuit synthesis.
-
-
-
-
-
-
-% The relative phase would have no issue if the states are measured
-%right after an RTOF. However, quantum Boolean  circuits 
-% in most quantum algorithms are used as a subroutine (e.g. oracles or
-% cost functions), and therefore a relative phase 
-% could completely  
-%change the quantum states that subsequent functionality will act on.  
-
-
-% Previous work on the topic observed that the particular form of the
-% RTOF in \cite{bib-sousai} that we will be operating on had relative
-% phases in multiples of $\frac{\pi}{2}$. Therefore, it is possible to
-% use transversal S gates, which have negligent fault-tolerant
-% implementation cost relative to T gates, to return the operated state
-% to its non-relative phase version. This work expands on that by using
-% a novel variation of the RTOF to simplify the phase function
-% calculation.
-
-
 
 The paper is structured as follows. Section~\ref{Sec:prelim} provides necessary information
 to understand this paper. Then, Section~\ref{Sec:previous} explains
