@@ -1,0 +1,1251 @@
+\documentclass[paper]{ieice}
+%DIF LATEXDIFF DIFFERENCE FILE
+%DIF DEL ../ieice_2023_12_30/main.tex   Tue Apr 30 19:22:11 2024
+%DIF ADD main.tex                       Tue Apr 30 19:22:18 2024
+%\usepackage[pdftex]{graphicx,xcolor}
+\usepackage[pdftex]{graphicx}
+\usepackage[fleqn]{amsmath}
+\usepackage{newtxtext}
+\usepackage[varg]{newtxmath}
+\usepackage{caption}
+\usepackage{enumitem}
+%\usepackage{CJKutf8}
+%\usepackage{amsmath,amssymb,amsfonts}
+%\usepackage{graphicx}
+\usepackage{textcomp}
+%\usepackage{xcolor}
+%\usepackage{braket}
+%\usepackage[ruled,vlined]{algorithm2e}
+%\usepackage{algorithmic}
+\usepackage{subcaption}
+\usepackage{url}
+%\usepackage{subfigure}
+\usepackage{hyperref}
+%\renewcommand{\algorithmicforall}{\textbf{for each}}
+\usepackage[noadjust]{cite}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage[T1]{fontenc}
+\usepackage{mdframed}
+\usepackage{algorithm, algpseudocode} % texlive-science
+\usepackage[braket, qm]{qcircuit}
+\usepackage{tikz}
+\newcommand*\rtofstarg{\tikz[baseline=(char.base)]{
+            \node[shape=circle,double,draw,inner sep=1pt,minimum width=16pt] (char) {S};}}
+\newcommand*\rtofsdgtarg{\tikz[baseline=(char.base)]{
+            \node[shape=circle,double,draw,inner sep=1pt] (char) {S$^{\dagger}$};}}
+\newcommand*\rtoftarg{\tikz[baseline=(char.base)]{
+            \node[shape=circle,draw,inner sep=-0.5pt,fill=none] (char) {$\oplus$};}}
+\newcommand*\rtofsctrl{\tikz[baseline=(char.base)]{
+            \node[shape=circle,double,draw,inner sep=1pt,fill=black, minimum width=3pt] (char) {};}}
+\newcommand*\rtofsctrlo{\tikz[baseline=(char.base)]{
+            \node[shape=circle,double,draw,inner sep=1pt,fill=white, minimum width=3pt] (char) {};}}
+
+\newcommand*\ctrlrtofs[1]{\push{\rtofsctrl}\qwx[#1]\qw}
+\newcommand*\ctrlortofs[1]{\push{\rtofsctrlo}\qwx[#1]\qw}
+\newcommand*\targrtofs{\push{\rtofstarg}\qw}
+\newcommand*\targrtof{\push{\rtoftarg}\qw}
+
+%% \newcommand*\rtofstarg{\tikz[baseline=(char.base)]{
+%%             \node[shape=circle,double,draw,inner sep=1pt,minimum width=16pt] (char) {S};}}
+%% \newcommand*\rtofsdgtarg{\tikz[baseline=(char.base)]{
+%%             \node[shape=circle,double,draw,inner sep=1pt] (char) {S$^{\dagger}$};}}
+%% \newcommand*\rtoftarg{\tikz[baseline=(char.base)]{
+%%             \node[shape=circle,double,draw,inner sep=1pt] (char) {\phantom{S$^{\dagger}$}};}}
+%% \newcommand*\rtofsctrl{\push{\tikz[baseline=(char.base)]{
+%%             \node[shape=circle,double,draw,inner sep=1pt,fill=black, minimum width=3pt] (char) {};}}
+%% \newcommand*\rtofsctrlo{\tikz[baseline=(char.base)]{
+%%             \node[shape=circle,double,draw,inner sep=1pt,fill=white, minimum width=3pt] (char) {};}}
+%% \newcommand*\ctrlrtofs[1]{\push{\rtofsctrl}\qwx[#1]\qw}
+%% \newcommand*\ctrlortofs[1]{\push{\rtofsctrlo}\qwx[#1]\qw}
+%DIF 58c58-61
+%DIF < 
+%DIF -------
+\makeatletter %DIF > 
+\newcommand{\sublabel}[1]{\protected@edef\@currentlabel{\thefigure(\thesubfigure)}\label{#1}} %DIF > 
+\makeatother %DIF > 
+\interfootnotelinepenalty=10000 %DIF > 
+%DIF -------
+\newtheorem{definition}{Definition}
+\newtheorem{example}{Example}
+
+\newcount\NGCcolor
+\NGCcolor=1
+%\NGCcolor=0
+\ifnum\NGCcolor<1
+  \newcommand{\redout}[1]{\textcolor{red}{\bf #1}}
+  \newcommand{\blueout}[1]{\textcolor{blue}{\bf #1}}
+  \newcommand{\greenout}[1]{\textcolor{green}{\bf #1}}
+  \newcommand{\cyannout}[1]{\textcolor{cyan}{\bf #1}}
+  \newcommand{\magentaout}[1]{\textcolor{magenta}{\bf #1}}
+  \newcommand{\yellowout}[1]{\textcolor{yellow}{\bf #1}}
+\else
+  \newcommand{\redout}[1]{#1}
+  \newcommand{\blueout}[1]{#1}
+  \newcommand{\greenout}[1]{#1}
+  \newcommand{\cyannout}[1]{#1}
+  \newcommand{\magentaout}[1]{#1}
+  \newcommand{\yellowout}[1]{#1}
+\fi
+
+\setcounter{page}{1}
+
+\field{A}
+\title{Reducing T-Count in Quantum Circuits Using Alternate Forms of the Relative Phase Toffoli Gate}
+\authorlist{%
+ \authorentry[dizzy@ngc.is.ritsumei.ac.jp]{David Clarino}{n}{rits}\MembershipNumber{}
+ \authorentry[sousai@ngc.is.ritsumei.ac.jp]{Shohei Kuroda}{n}{rits}\MembershipNumber{}
+ \authorentry[ger@cs.ritsumei.ac.jp]{Shigeru Yamashita}{e}{rits}\MembershipNumber{}
+}
+\affiliate[rits]{The author is with the Graduate School of Information Science and Engineering, Ritsumeikan University, Shiga, 525-8577 Japan.
+}
+%DIF PREAMBLE EXTENSION ADDED BY LATEXDIFF
+%DIF UNDERLINE PREAMBLE %DIF PREAMBLE
+\RequirePackage[normalem]{ulem} %DIF PREAMBLE
+\RequirePackage{color}\definecolor{RED}{rgb}{1,0,0}\definecolor{BLUE}{rgb}{0,0,1} %DIF PREAMBLE
+\providecommand{\DIFaddtex}[1]{{\protect\color{blue}{#1}}} %DIF PREAMBLE
+\providecommand{\DIFdeltex}[1]{{\protect\color{red}\sout{#1}}}                      %DIF PREAMBLE
+%DIF SAFE PREAMBLE %DIF PREAMBLE
+\providecommand{\DIFaddbegin}{} %DIF PREAMBLE
+\providecommand{\DIFaddend}{} %DIF PREAMBLE
+\providecommand{\DIFdelbegin}{} %DIF PREAMBLE
+\providecommand{\DIFdelend}{} %DIF PREAMBLE
+\providecommand{\DIFmodbegin}{} %DIF PREAMBLE
+\providecommand{\DIFmodend}{} %DIF PREAMBLE
+%DIF FLOATSAFE PREAMBLE %DIF PREAMBLE
+\providecommand{\DIFaddFL}[1]{\DIFadd{#1}} %DIF PREAMBLE
+\providecommand{\DIFdelFL}[1]{\DIFdel{#1}} %DIF PREAMBLE
+\providecommand{\DIFaddbeginFL}{} %DIF PREAMBLE
+\providecommand{\DIFaddendFL}{} %DIF PREAMBLE
+\providecommand{\DIFdelbeginFL}{} %DIF PREAMBLE
+\providecommand{\DIFdelendFL}{} %DIF PREAMBLE
+%DIF HYPERREF PREAMBLE %DIF PREAMBLE
+\providecommand{\DIFadd}[1]{\texorpdfstring{\DIFaddtex{#1}}{#1}} %DIF PREAMBLE
+\providecommand{\DIFdel}[1]{\texorpdfstring{\DIFdeltex{#1}}{}} %DIF PREAMBLE
+%DIF COLORLISTINGS PREAMBLE %DIF PREAMBLE
+\RequirePackage{listings} %DIF PREAMBLE
+\RequirePackage{color} %DIF PREAMBLE
+\lstdefinelanguage{DIFcode}{ %DIF PREAMBLE
+%DIF DIFCODE_UNDERLINE %DIF PREAMBLE
+  moredelim=[il][\color{red}\sout]{\%DIF\ <\ }, %DIF PREAMBLE
+  moredelim=[il][\color{blue}\uwave]{\%DIF\ >\ } %DIF PREAMBLE
+} %DIF PREAMBLE
+\lstdefinestyle{DIFverbatimstyle}{ %DIF PREAMBLE
+	language=DIFcode, %DIF PREAMBLE
+	basicstyle=\ttfamily, %DIF PREAMBLE
+	columns=fullflexible, %DIF PREAMBLE
+	keepspaces=true %DIF PREAMBLE
+} %DIF PREAMBLE
+\lstnewenvironment{DIFverbatim}{\lstset{style=DIFverbatimstyle}}{} %DIF PREAMBLE
+\lstnewenvironment{DIFverbatim*}{\lstset{style=DIFverbatimstyle,showspaces=true}}{} %DIF PREAMBLE
+%DIF END PREAMBLE EXTENSION ADDED BY LATEXDIFF
+
+\begin{document}
+\maketitle
+
+\begin{summary}
+   \DIFaddbegin \DIFadd{Toffoli gates are }\DIFaddend an important primitive in reversible Boolean logic. In quantum computation,
+  these Toffoli gates are composed using other elementary gates, most notably the Clifford+T
+  basis. However, in fault-tolerant implementations of quantum circuits, a non-transversal
+  gate like the  \DIFaddbegin \DIFadd{T-gate }\DIFaddend incurs extra cost relative to transversal gates like the S and CNOT
+  gates. Relative-phase Toffoli Gates ( \DIFaddbegin \DIFadd{RTOFs}\DIFaddend ) have been proposed as a way to reduce this
+  T-count at the cost of incurring a relative phase that could skew the final quantum states.
+   \DIFaddbegin \DIFadd{In this paper, we utilize an observation that the relative phase that RTOFs introduce
+  can be canceled by the appropriate application of S gates}\DIFaddend . It leverages alternate forms of the RTOF
+  including incorporating S gates into it or moving around its input bits in order to simplify the
+   \DIFaddbegin \DIFadd{logic to erase the relative phase}\DIFaddend . We find experimentally
+  that our method has a clear advantage in most cases, and identify several types of circuits \DIFaddbegin \DIFadd{that }\DIFaddend it
+  could be synergistic with.
+\end{summary}
+\begin{keywords}
+relative-phase Toffoli gates (RTOF), S gate, circuit optimization
+\end{keywords}
+\setlength\textfloatsep{4pt}
+\setlength\floatsep{0pt}
+\setlength\abovecaptionskip{4pt}
+
+ %DIF > \renewcommand{\baselinestretch}{1.12}
+\def \footnoterule{\vfill % added this
+   \kern-3pt\hrule width 2truein \kern 2.6pt} %DIF >  the \hrule is .4pt high
+\section{Introduction}
+
+Boolean functions are often used as essential components in quantum algorithms, such as oracles
+and cost functions; these are calculated using the circuit model called
+{\it quantum Boolean circuits}~\cite{bib-circuit}. To realize such quantum Boolean circuits, a
+Toffoli gate is often used as a logic primitive. However, as three qubit operations do not occur
+naturally in the two level systems that modern quantum computers are made of, these Toffoli gates
+have to be in turn, composed of physically realizable gates, such as NOT, CNOT, and T. (e.g., the
+Clifford+T~\cite{bib-gates} basis gate set) \DIFaddbegin \DIFadd{.
+}\DIFaddend 
+
+As qubits are famously prone to error and perturbation, it is often useful to consider a
+{\it fault-tolerant} implementation of quantum computation, one which could detect and correct
+errors~\cite{bib-mike-and-ike}. Unfortunately, in the fault-tolerant paradigm, T-gates \DIFaddbegin \DIFadd{and their
+inverse the $T^{\dagger}$ }\DIFaddend incur much
+higher cost than other gate types.  Therefore, decreasing \DIFaddbegin \DIFadd{the number of }\DIFaddend T-gates  \DIFaddbegin \DIFadd{is a
+major design consideration when implementing physically realizable quantum computing. The number of
+these T-gates, in addition to that of their inverse $T^{\dagger}$, is called the }\emph{\DIFadd{T-count}}\DIFaddend .
+
+{\it Relative-phase Toffoli gates (RTOF)}~\cite{bib-rtof} have been proposed as an alternative
+implementation of a Toffoli gate in the decomposition of a  Toffoli gate. An RTOF can
+calculate the same logic function as a Toffoli gate  \DIFaddbegin \DIFadd{but with a lower T-count by three. }\DIFaddend However it introduces a
+{\it relative phase} among its output quantum states\DIFaddbegin \DIFadd{, which means
+that the phase introduced is dependent on the component of the quantum state it acts on}\DIFaddend . Because of the relative
+phase, we cannot simply replace a Toffoli gate with an RTOF in general.  In~\cite{bib-rtof},
+we see an application of this in the decomposition of multiple-control
+Toffoli gate using  \DIFaddbegin \DIFadd{pairs of RTOFs that are inverses of each other.
+}\DIFaddend 
+
+ In this work\footnote{Previous versions of this paper were presented at ISMVL 2023 and RC 2022}, we \DIFaddbegin \DIFadd{observe that
+because RTOFs introduce phases of $\{\frac{\pi}{2},\pi,\frac{3\pi}{2}\}$, their phases can be erased by applying
+Clifford $S$ and $S^{\dagger}$ gates appropriately. We }\DIFaddend propose a post-synthesis step replacing all Toffoli gates
+with RTOFs, and then try to erase the added relative phases by adding logic  \DIFaddbegin \DIFadd{to drive appropriate $S$ and $S^{\dagger}$
+gates. We identify several cases where }\DIFaddend Toffoli gates can be replaced \DIFaddbegin \DIFadd{by RTOFs }\DIFaddend without increasing T-count \DIFaddbegin \DIFadd{in this manner, and
+extrapolate the more general principle behind this}\DIFaddend .
+
+
+\noindent {\bf Our Contribution.} 
+ \DIFaddbegin \begin{itemize}[noitemsep,topsep=5pt]
+\DIFaddend \item A post-synthesis framework to replace Toffoli gates with RTOF gates in  \DIFaddbegin \DIFadd{quantum Boolean circuits and }\DIFaddend generate
+  logic to correct their phase.
+\item Introduction of a concept called {\it phase functions} to track the relative phase and assist in the
+  synthesis of the phase correction logic.
+\item Introduction of a variant of the RTOF, which introduces only a relative phase of $\pi$ on the $\ket{101}$
+  state. This simplifies the above procedures to correct the phase.
+\item Introduction of a heuristic method of assigning inputs to the RTOF in order to simplify the phase function
+\end{itemize}
+
+ \DIFaddbegin \DIFadd{The paper is structured as follows. Section~\ref{Sec:prelim} provides necessary information
+to understand this paper. Then, Section~\ref{Sec:previous} explains
+our original idea how to utilize RTOFs to reduce the T-count  
+of quantum Boolean circuits~\mbox{%DIFAUXCMD
+\cite{bib-sousai}}\hskip0pt%DIFAUXCMD
+. After introducing 
+our original idea, Section~\ref{Sec:proposed} proposes our new variant 
+of the RTOF with a concrete algorithm to optimize the T-count of quantum
+Boolean circuits. }\DIFaddend Our experimental results 
+ \DIFaddbegin \DIFadd{in Section~\ref{Sec:exp} confirm that our method can indeed }\DIFaddend reduce
+the T-count  \DIFaddbegin \DIFadd{of quantum Boolean circuits. Finally
+Section~\ref{Sec:concl} concludes the paper with our future work.  
+}\DIFaddend 
+
+
+%DIF <  The relative phase would have no issue if the states are measured
+%DIF < right after an RTOF. However, quantum Boolean  circuits 
+%DIF <  in most quantum algorithms are used as a subroutine (e.g. oracles or
+%DIF <  cost functions), and therefore a relative phase 
+%DIF <  could completely  
+%DIF < change the quantum states that subsequent functionality will act on.  
+\section{Preliminary}
+\label{Sec:prelim}
+\begin{figure}[t]
+  \begin{minipage}[t]{.22\textwidth}
+    \centering
+    \scalebox{1.0}{
+      \Qcircuit @C=0.5em @R=0.2em @!R { \\
+  \lstick{\ket{x}} & \qw & \ctrl{1} & \qw & \rstick{\ket{x}} \\
+  \lstick{\ket{y}} & \qw & \targ    & \qw & \rstick{\ket{x \oplus y}}  \\
+}
+
+
+    }
+    \subcaption{CNOT-gate}
+    \sublabel{fig-cnot}
+    \centering
+    \scalebox{1.0} {
+      \Qcircuit @C=0.5em @R=0.2em @!R { \\
+  \lstick{\ket{x}} &\qw & \gate{T}    & \qw & \rstick{e^{i\frac{\pi}{4}}\ket{x}}  
+}
+
+
+
+    %DIF <  Previous work on the topic observed that the particular form of the
+%DIF <  RTOF in \cite{bib-sousai} that we will be operating on had relative
+%DIF <  phases in multiples of $\frac{\pi}{2}$. Therefore, it is possible to
+%DIF <  use transversal S gates, which have negligent fault-tolerant
+%DIF <  implementation cost relative to T gates, to return the operated state
+%DIF <  to its non-relative phase version. This work expands on that by using
+%DIF <  a novel variation of the RTOF to simplify the phase function
+%DIF <  calculation.
+}
+    \subcaption{T-gate}
+    \sublabel{fig-tgate}
+    \centering
+    \scalebox{1.0} {
+      \Qcircuit @C=0.5em @R=0.2em @!R { \\
+  \lstick{\ket{x}} &\qw & \gate{S}    & \qw & \rstick{e^{i\frac{\pi}{2}}\ket{x}}  
+}
+
+
+
+    %DIF <  add begin
+%DIF < % Therefore, we can replace Toffoli gates which do not change the state of the function of the circuit
+%DIF < % with RTOFs without adding {\it relative phase} errors.
+%DIF <  add end
+%DIF <  However, there has not been known another practical usage of RTOFs.
+}
+    \subcaption{S-gate}
+    \sublabel{fig-tgate}
+  \end{minipage}
+  \begin{minipage}[t]{.22\textwidth}
+    \centering
+    \hspace{5mm
+    }\centering
+    \scalebox{1.0} {
+      \Qcircuit @C=0.5em @R=0.2em @!R { \\
+  \lstick{\ket{x}} & \qw & \gate{H}    & \qw & \rstick{\ket{0} + {(-1)}^{x}\ket{1}}  
+}
+
+
+
+    %DIF <  This paper seeks another application of RTOFs.
+%DIF < % This paper seeks a way to replace Toffoli gates
+%DIF < % which do not change the state of the function of the circuit with RTOFs.
+%DIF < % More concretely, we propose a method to erase relative phase errors
+%DIF < % introduced by RTOFs. Then, by first replacing each Toffoli gate with an
+%DIF < % RTOF gate and then erasing the relative phase errors those introduce,
+%DIF < % we may be able to decrease the T-count of a circuit consisting of Toffoli
+%DIF < % gates. Below, we present our idea on how to erase relative phase
+%DIF < % errors efficiently; rather than T-gates, our method uses S-gates,
+%DIF < % whose implementation cost is much less than T gates, to erase the phases.
+}
+    \subcaption{H-gate}
+    \sublabel{fig-hgate}
+    \centering
+    \scalebox{1.0} {
+      \Qcircuit @C=0.5em @R=0.2em @!R { \\
+  \lstick{\ket{x}} & \qw & \gate{T^{\dagger}}    & \qw & \rstick{e^{-i\frac{\pi}{4}}\ket{x}}  
+}
+
+
+
+    %DIF < % The paper is structured as follows. Section~\ref{Sec:prelim} provides necessary information
+%DIF < % to understand this paper. Then, Section~\ref{Sec:previous} explains
+%DIF < % our original idea how to utilize RTOFs to reduce the T-count  
+%DIF < % of quantum Boolean circuits~\cite{bib-sousai}. After introducing 
+%DIF < % our original idea, Section~\ref{Sec:proposed} proposes our new variant 
+%DIF < % of the RTOF with a concrete algorithm to optimize the T-count of quantum
+%DIF < % Boolean circuits. Our experimental results 
+%DIF < % in Section~\ref{Sec:exp} can confirm that our method can indeed reduce
+%DIF < % the T-count of quantum Boolean circuits. Finally
+%DIF < % Section~\ref{Sec:concl} concludes the paper with our future work.  
+ }
+    \subcaption{$T^{\dagger}$-gate}
+    \sublabel{fig-tdgate}
+    \centering
+    \scalebox{1.0} {
+      \Qcircuit @C=0.5em @R=0.2em @!R { \\
+  \lstick{\ket{x}} & \qw & \gate{S^{\dagger}}    & \qw & \rstick{e^{-i\frac{\pi}{2}}\ket{x}}  
+}
+
+
+
+     }
+    \subcaption{$S^{\dagger}$-gate}
+    \sublabel{fig-tdgate}
+  \end{minipage}
+  \caption{The H, CNOT, T basis gate set}
+    \label{fig-basis}
+\end{figure}
+
+
+ \DIFaddbegin \subsection{\DIFadd{Quantum Gates and Quantum Circuits}}
+\label{Subsec:qubits}
+\DIFadd{Quantum computers internally represent data as }\emph{\DIFadd{qubits}}\DIFadd{, which are quantum systems that can
+take on the states $\ket{0}$ and $\ket{1}$.  We can combine these qubits into bit strings to
+create multi-qubit states. In particular there exists a specific set of these called the
+}\emph{\DIFadd{computational basis states}} \DIFadd{which are of the form $\ket{x_0}\ket{x_1}\cdots\ket{x_{n-1}}=\ket{x}, x_{n-1}x_{n-2}\cdots{x_0}=x,x \in \{0,1\}^n$,
+where $n$ is the number of qubits in the system. These computational basis states
+can in turn be used in linear combination to express a generalized quantum state
+$\ket{\psi} = \sum_{k \in [0,1]^n} e^{i {\theta}(k)} \ket{k}, k \in \{0,1\}^n$, where ${\theta}(k)$ is
+an arbitrary complex phase that is a function of $k$. 
+}\DIFaddend 
+
+ \DIFaddbegin \emph{\DIFadd{Quantum gates}} \DIFadd{map quantum states $\ket{\psi} = \sum_{k \in [0,1]^n} e^{i {\theta}(k)} \ket{k}$ to
+other quantum states $\ket{\phi} = \sum_{j \in [0,1]^n} e^{i {\theta}(j)} \ket{j}$.
+}
+
+\DIFadd{In this paper, we consider the elementary gate set consisting of the $H$, $CNOT$, $T$ and $T^{\dagger}$ (the inverse of $T$) gates.
+In addition to this, we add the Clifford gates $S$ and $S^{\dagger}$ (the inverse of $S$). We describe
+their behavior in Fig. \ref{fig-basis}. In the fault-tolerant paradigm, $T$/$T^{\dagger}$-gates are much more expensive to implement than
+the $H$, $CNOT$, and $S$/$S^{\dagger}$. This means that the number of T-gates is key to lowering the cost of
+the implementation.
+}
+
+\DIFadd{When this set of gates is assembled into a network, with inputs coming in from the left and going out from
+the right, and the application of the gates described as proceeding temporaly from left to right, we call
+the result a }\emph{\DIFadd{quantum circuit}}\DIFadd{. Qubits that quantum circuits act on also have }\emph{\DIFadd{output qubits}}\DIFadd{, which
+are the qubits that will be measured to obtain the answer that the quantum circuit calculates. However,
+due to the nature of measurement in the quantum paradigm, any qubits that are not output qubits will need to
+be restored to the state they were in when the quantum circuit first started. Typically, this means that
+for every gate that acts on an output qubit, its inverse should act on the same output qubit in order
+to cancel the effects. We call the action of restoring these non-output qubits to their original states
+}\emph{\DIFadd{uncomputation}}\DIFadd{.
+}
+
+
+%DIF > % Quantum computers represent data internally on quantum bits called \emph{qubits}, and these qubits
+%DIF > % can take on quantum states of the form $\ket{\psi} = \sum{
+%DIF > % After designing a quantum Boolean circuit consisting of Toffoli gates, we need to decompose each Toffoli gate into physically realizable primitive gates. For fault-tolerant quantum computation, CNOT, T and H gates comprise a common primitive gate set. A T gate is a quantum-specific gate which acts on one qubit, and it adds $+\frac{\pi}{4}$ phase to the quantum state if the qubit is in $\ket{1}$. A T$^{\dagger}$ gate adds $-\frac{\pi}{4}$ phase.
+%DIF > % In this paper, we also use S and S$^{\dagger}$ gates which add $+\frac{\pi}{2}$ and $-\frac{\pi}{2}$ phases, respectively similar to  T gates. In other words, an S gate corresponds to two T gates. However, as mentioned before an S gate is much less expensive than a T gate. This means that when correcting  $+\frac{\pi}{2}$ and $-\frac{\pi}{2}$ phases, it is advantageous to utilize S or S$^{\dagger}$ gates.
+
+
+\DIFaddend \subsection{Quantum Boolean Circuits}
+% To utilize quantum computation for solving a specific computational
+% problem, we usually need to have a quantum circuit to calculate
+% a Boolean function related to the target problem. Such quantum
+% circuits are called quantum Boolean circuits~\cite{bib-circuit} which are
+% usually designed by using Toffoli gates at first.
+
+In this paper, we consider {\it quantum Boolean circuits} \DIFaddbegin \DIFadd{~\mbox{%DIFAUXCMD
+\cite{bib-circuit}}\hskip0pt%DIFAUXCMD
+. These are a special class of quantum circuits that map computational basis states to other computational basis states. These are equivalent to classical Boolean functions since they operate entirely on the states.
+}
+
+\DIFadd{Recall that to implement arbitrary Boolean functions, we need both a NOT and either an OR or an AND operation. The sequence of H-gate}\DIFaddend ,  \DIFaddbegin \DIFadd{S-gate, S-gate, H-gate, gives us the mapping $\ket{0} \rightarrow \ket{1},\ket{1} \rightarrow \ket{0}$. This thus gives us a way to realize the NOT operation. The Toffoli gate, depicted in Fig.~\ref{toffoli}, provides a way to realize the AND operation by providing the mapping $\ket{x_0}\ket{x_1}\ket{x_2} \rightarrow \ket{x_0}\ket{x_1}\ket{(x_0 \cdot x_1) \oplus x_2}$. If the third qubit is instead set to $x_2 = 0$, we can thus realize the function $x_0 \cdot x_1$ on that qubit with a Toffoli gate (observe that setting $x_2 = 1$ gives us the NAND operation). As we can see from Fig.~\ref{toffoli}, it can also be implemented using the Clifford+T gate set. Given these sets of gates, we can realize Boolean operations using the quantum gate set described in Sec.~\ref{Subsec:qubits}.
+}\begin{figure}[t]
+  \begin{minipage}{\linewidth}
+      %DIF >  \includegraphics[width=6cm]{img/toffoli.eps}
+    %DIF >  \includegraphics[width=\linewidth]{img/toffoli.eps}
+    %\hspace{0.1mm}
+      \scalebox{0.9} {
+        \Qcircuit @C=0.5em @R=0.2em @!R { \\
+          \lstick{\ket{x_0}} & \ctrl{2}  & \qw &          & & \qw               & \qw & \qw & \ctrl{2}                  & \qw   & \qw               & \qw      & \ctrl{2}                  & \ctrl{1} & \gate{\mathrm{T}} & \ctrl{1}                  & \qw   & \qw & \rstick{\ket{x_0}}\\
+          \lstick{\ket{x_1}} & \ctrl{1}  & \qw & \push{=} & & \qw               & \ctrl{1}  & \qw                       & \qw   & \qw               & \ctrl{1} & \gate{\mathrm{T}}         & \qw      & \targ             & \gate{\mathrm{T^\dagger}} & \targ & \qw & \rstick{\ket{x_1}}\\
+          \lstick{\ket{x_2}} & \targ \qw & \qw &          & & \gate{\mathrm{H}} & \targ     & \gate{\mathrm{T^\dagger}} & \targ & \gate{\mathrm{T}} & \targ    & \gate{\mathrm{T^\dagger}} & \targ    & \gate{\mathrm{T}} & \gate{\mathrm{H}}         & \qw   & \qw & \rstick{\ket{(x_0 \cdot x_1) \oplus x_3}}\\
+        }
+    }
+
+
+      \caption{A Toffoli gate in Clifford+T basis}
+      \label{toffoli}
+  \end{minipage}
+  \hspace*{10mm}
+\end{figure}
+
+
+ \begin{figure}
+  \begin{minipage}{\linewidth}
+      %DIF >  \includegraphics[width=6cm]{img/rtof.eps}
+      %DIF > \includegraphics[width=\linewidth]{img/rtof.eps}
+    \hspace{5mm}
+    \scalebox{0.9} {
+        %DIF > % \Qcircuit @C=0.5em @R=0.2em @!R { \\
+%DIF > %           \lstick{\ket{x_0}} & \push{\rtofsctrl}\qwx[2]\qw & \qw                &          & & \qw               & \qw      & \qw      & \qw                       & \ctrl{2} & \qw               & \qw      & \qw                         & \qw               & \rstick{\ket{x_0}}&&&&&\\                       
+%DIF > %           \lstick{\ket{x_1}} & \ctrl{1}                    & \qw                & \push{=} & & \qw               & \qw      & \ctrl{1} & \qw                       & \qw      & \qw               & \ctrl{1} & \qw                         & \qw               & \rstick{\ket{x_1}}&&&&&\\                       
+%DIF > %           \lstick{\ket{x_2}} & \push{\rtoftarg}\qw         & \qw                &          & & \gate{\mathrm{H}} & \gate{T} & \targ    & \gate{\mathrm{T^\dagger}} & \targ    & \gate{\mathrm{T}} & \targ    & \gate{\mathrm{T^{\dagger}}} & \gate{\mathrm{H}} & \rstick{e^{i(\frac{\pi}{2}F_{\frac{\pi}{2}} + \pi F_{\pi} + \frac{3\pi}{2}F_{\frac{3\pi}{2}})} \ket{(x_0 \cdot x_1) \oplus x_2}}&&&&&\\
+%DIF > %                              & & \\
+%DIF > %                              & \rstick{\theta(x_0,x_1,x_2) = \frac{\pi}{2}(x_0 x_1 \overline{x_2}) + \pi (x_0 \overline{x_1}  x_2) + \frac{3\pi}{2} (x_0 x_1 x_2)} \\
+%DIF > %                              &&
+%DIF > % }
+\Qcircuit @C=0.5em @R=0.2em @!R { \\
+          \lstick{\ket{x_0}} & \push{\rtofsctrl}\qwx[2]\qw & \qw                &          & & \qw               & \qw      & \qw      & \qw                       & \ctrl{2} & \qw               & \qw      & \qw                         & \qw               & \rstick{\ket{x_0}}&&&&&\\                       
+          \lstick{\ket{x_1}} & \ctrl{1}                    & \qw                & \push{=} & & \qw               & \qw      & \ctrl{1} & \qw                       & \qw      & \qw               & \ctrl{1} & \qw                         & \qw               & \rstick{\ket{x_1}}&&&&&\\                       
+          \lstick{\ket{x_2}} & \push{\rtoftarg}\qw         & \qw                &          & & \gate{\mathrm{H}} & \gate{T} & \targ    & \gate{\mathrm{T^\dagger}} & \targ    & \gate{\mathrm{T}} & \targ    & \gate{\mathrm{T^{\dagger}}} & \gate{\mathrm{H}} & \rstick{\ket{F}}&&&&&\\
+                             & & \\
+                             & \rstick{\ket{F} = e^{i\theta(x_0,x_1,x_2)} \ket{(x_0 \cdot x_1) \oplus x_2}} \\
+                             & \rstick{\theta(x_0,x_1,x_2) = \frac{\pi}{2}(x_0 x_1 \overline{x_2}) + \pi (x_0 \overline{x_1}  x_2) + \frac{3\pi}{2} (x_0 x_1 x_2)} \\
+                             &&
+}
+\DIFaddendFL 
+
+       \DIFaddbeginFL }
+      \caption{\DIFaddFL{An RTOF gate in Clifford+T basis}}
+      \label{rtof}
+  \end{minipage}
+\end{figure}
+\DIFaddend 
+
+\subsection{Relative-Phase Toffoli Gates (RTOFs)}
+ % \label{sec-rtof}
+ % RTOFç¸ºï½®éš²ä¹Ÿç‚Šõ‚‰ƒå¾¡ï½½å’²å¶Œõ‚‰ƒå¾Œã•ç¹§ï½¹ç¹ˆ
+ An RTOF (Relative-Phase Toffoli) gate~\cite{bib-rtof}  \DIFaddbegin \DIFadd{is a relative phase version of the Toffoli gate, depicted in Fig.~\ref{rtof}. Just like the Toffoli, it also realizes the Boolean function $(x_0 \cdot x_1) \oplus x_2$. However, it does this at the expense of a relative phase, such that the whole map is $\ket{x_0}\ket{x_1}\ket{x_2} \rightarrow e^{i\theta(x_0,x_1,x_2)} \ket{x_0}\ket{x_1}\ket{(x_0 \cdot x_1) \oplus x_2}$ where $\theta(x_0,x_1,x_2) = \frac{\pi}{2}(x_0 x_1 \overline{x_2}) + \pi (x_0 \overline{x_1}  x_2) + \frac{3\pi}{2} (x_0 x_1 x_2)$. In exchange for this relative phase, the same Boolean mapping that cost }\DIFaddend 7  \DIFaddbegin \DIFadd{T-gates }\DIFaddend in Fig.~ \DIFaddbegin \DIFadd{\ref{rtof} can now be implemented in }\DIFaddend 4  \DIFaddbegin \DIFadd{T-gates }\DIFaddend in Fig.~\ref{rtof}.  \DIFaddbegin \DIFadd{Similarly, we can also imagine that the RTOF's inverse, the RTOF$^{\dagger}$, maybe implemented using the inverse of the gates }\DIFaddend in Fig.~\ref{rtof},  \DIFaddbegin \DIFadd{applied in reverse order. Throughout this work, when we talk about RTOFs, we also refer to the RTOF$^{\dagger}$.
+}
+
+\DIFadd{Because of this added phase, RTOFs cannot be used naively in place of Toffoli gates. In this next section, we will propose a method to erase the relative phase that accumulates from using these gates}\DIFaddend .
+
+%DIF > %% Local Variables:
+%DIF > %% mode: japanese-latex
+%DIF > %% TeX-master: "main"
+%DIF > %% End:
+\DIFaddbegin 
+
+
+%DIF > % \begin{figure*}[t]
+%DIF > %  \begin{center}
+%DIF > %    \scalebox{0.9} {
+%DIF > %      \input{img/sample_qc_corr}
+%DIF > %    }
+%DIF > %     \caption{The circuit Fig.~\ref{sample} after erasing relative phase errors using the Existing Method}
+%DIF > %     \label{sample-qc-corr}
+%DIF > %   \end{center}
+%DIF > %    %\vspace*{-0.5cm}
+%DIF > % \end{figure*}
+
+\DIFaddend \section{ \DIFaddbegin \DIFadd{Reducing T-Count by Replacing with the $RTOF$}\DIFaddend }
+\label{Sec:previous}
+To explain our method, first we need to introduce some terminology
+to analyze the added phases by T (T$^{\dagger}$) and S (S$^{\dagger}$)
+gates.
+
+
+\DIFaddbegin \subsection{\DIFadd{Phase Functions}}
+
+\begin{definition} \DIFadd{For an $n$-input quantum circuit consisting of RTOF and Toffoli gates,an }{\bf \DIFadd{added phase function}} \DIFadd{is defined as a mapping from one specific pattern of $n$ inputs, $x$, to the added phase to the input state corresponding to $x$ by the circuit. In the following, we use the following notation $P(x)$ to denote an added phase function: $P(x) = \theta \ (0 \le \theta < 2\pi)$.
+  }\end{definition}
+
+\DIFadd{For example, recall again the function for the relative phase for the RTOF, $\theta(x_0,x_1,x_2) = \frac{\pi}{2}(x_0 x_1 \overline{x_2}) + \pi (x_0 \overline{x_1}  x_2) + \frac{3\pi}{2} (x_0 x_1 x_2)$. This is the phase as a function of its inputs, and so we can consider this the added phase function of the RTOF.
+}
+
+\DIFadd{We use this in the following definition that is used in our proposed method.
+}\begin{definition}
+  \DIFadd{For an added  phase function $P(x)$ of a quantum circuit, we define a }{\bf \DIFadd{phase function}} \DIFadd{which is a Boolean function $F_{\theta}(x)$ with respect to the input variables $x$ of the circuit such that:
+}\begin{displaymath}
+  %   F_\theta(X)= 1 \text{ if } (P_\theta(x) = \theta), \  0 \text{ otherwise.}
+  %   F_\theta(x)= \theta \mbox{ if }  (P(x) = \theta), \  0 \mbox{ otherwise.}
+      P_\theta(x)= \theta \mbox{ if }  (F(x) = 1), \  0 \mbox{ otherwise.}
+\end{displaymath}
+\end{definition}
+
+\DIFadd{As an example, we can take the added phase function of the RTOF and express it in terms of the Boolean functions $F_{\frac{\pi}{2}},F_{\pi},F_{\frac{3\pi}{2}}$
+}\begin{equation}
+  \theta(x_0,x_1,x_2) = \frac{\pi}{2} F_{\frac{\pi}{2}} + \pi F_{\pi} + \frac{3\pi}{2} F_{\frac{3\pi}{2}} \nonumber
+\end{equation}
+\DIFadd{where $F_{\frac{\pi}{2}} = x_0 x_1 \overline{x_2}$, $F_{\pi} = x_0 \overline{x_1}  x_2$, and $F_{\frac{3\pi}{2}} = x_0 x_1 x_2$. These $F_{\frac{\pi}{2}},F_{\pi},F_{\frac{3\pi}{2}}$ are thus phase functions that will be used to calculate our corrections later.
+}
+
+%DIF > We can express this in terms of the added phase functions $\theta(x_0,x_1,x_2) = \frac{\pi}{2} F_{\frac{\pi}{2}} + \pi F_{\pi} + \frac{3\pi}{2} F_{\frac{3\pi}{2}}$ where $F_{\frac{\pi}{2}} = x_0 x_1 \overline{x_2}$, $F_{\pi} = x_0 \overline{x_1}  x_2$, and $F_{\frac{3\pi}{2}} = x_0 x_1 x_2$.
+
+
+%DIF > For example,for the added phase function as shown in Table~\ref{table-rtof},
+%DIF > three phase functions,$F_{\frac{\pi}{2}}, F_\pi, F_{\frac{3\pi}{2}}$ can be shown in Table.~\ref{table-F}.  Note that  a phase $2\pi$ is equivalent to a phase $0$. Thus a phase $-\frac{\pi}{2}$ is equivalent to a phase $\frac{3\pi}{2}$.
+
+
+%DIF > % \begin{figure*}[ht]
+%DIF > %   %\begin{center}
+%DIF > %   \def\@captype{table}
+%DIF > %   \begin{minipage}[]{0.25\textwidth}
+%DIF > %     \begin{center}
+%DIF > %       \scalebox{1.0} {
+%DIF > %         \input{img/rtofs_sym}
+%DIF > %       }
+%DIF > %       \caption{The $RTOF_S$ gate}
+%DIF > %       \label{rtofs_sym}
+%DIF > %     \end{center}
+%DIF > %   \end{minipage}
+%DIF > %   %\end
+%DIF > %     \begin{minipage}[]{0.5\textwidth}
+%DIF > %       %    \begin{figure}[btp]
+%DIF > %       \begin{center}
+%DIF > %         %\includegraphics[width=0.45\linewidth]{img/rtofs_sym.pdf}
+%DIF > %         \scalebox{1.0} {
+%DIF > %           \input{img/alt-rtof}
+%DIF > %         }
+%DIF > %         \vspace{1cm}
+%DIF > %         \caption{The $RTOF$ gate with inputs swapped}
+%DIF > %         \label{alt-rtof}
+%DIF > %       \end{center}
+%DIF > %     \end{minipage}
+
+%DIF > % \end{figure*}
+\begin{figure}[t]
+  %DIF > \includegraphics[width=1.0\linewidth]{img/sample.eps}
+  \scalebox{1.0}{
+    \Qcircuit @C=0.2em @R=0.8em @!R { \\
+                       &                           & \push{g_1} & \push{g_2} & \push{g_3} & \push{g_4}  & \push{g_5} & \push{g_6} & \push{g_7} & \push{g_8} & \push{g_9} & \push{g_{10}} & \push{g_{11}} & \push{g_{12}}   & \push{g_{13}} \barrier[0em]{3} & \\
+  \nghost{q_0 = \ket{{x}_{0}} :  } & \lstick{q_0 = \ket{x_0} } & \ctrl{1}   & \ctrl{1}   & \ctrl{1}   & \qw         & \targ      & \ctrl{2}   & \ctrl{1}   & \qw        & \targ      & \ctrl{1}      & \qw           & \ctrl{2}        & \ctrl{1} \barrier[0em]{3}      & \qw & \ctrl{1} & \targ & \qw   & \targ     & \ctrl{1}  & \ctrl{1}  & \ctrl{1}  & \qw       & \qw\\
+  \nghost{q_1 = \ket{{x}_{1}} :  } & \lstick{q_1 = \ket{x_1} } & \targ      & \ctrl{1}   & \targ      & \ctrl{1}    & \ctrl{-1}  & \qw        & \ctrl{2}   & \ctrl{1}   & \qw        & \targ         & \ctrl{1}      & \qw             & \ctrl{2}                       & \qw   & \targ & \qw       & \ctrl{1}  & \ctrl{-1} & \targ     & \ctrl{1}  & \targ & \qw & \qw\\
+  \nghost{q_2 = \ket{{x}_{2}} :  } & \lstick{q_2 = \ket{x_2} } & \qw        & \targ      & \ctrl{-1}  & \ctrl{1}    & \ctrl{-1}  & \ctrl{1}   & \qw        & \targ      & \ctrl{-2}  & \ctrl{-1}     & \ctrl{1}      & \ctrl{1}        & \qw                            & \qw   & \ctrl{-1} & \ctrl{-2} & \targ     & \ctrl{-1} & \ctrl{-1} & \targ & \qw & \qw & \qw\\
+  \nghost{{f} = \ket{0}:  }     & \lstick{f   = \ket{0}   } & \qw        & \qw        & \qw        & \targ       & \qw        & \targ      & \targ      & \qw        & \qw        & \qw           & \targ         & \targ           & \targ                          & \qw   & \qw       & \qw & \qw & \qw       & \qw       & \qw       & \qw   & \qw & \qw\\
+  \\ }
+
+  }
+  \captionof{figure}{Input: a circuit consisting of Toffoli gates.}
+  \label{sample}
+\end{figure}
+\DIFaddend \begin{table*}[ht]
+  \begin{center}
+\caption{ \DIFaddbeginFL \DIFaddFL{Calculating the }\DIFaddendFL Phase  \DIFaddbeginFL \DIFaddFL{Function for }\DIFaddendFL Fig.~\ref{sample}. \DIFaddbeginFL \DIFaddFL{using the Naive Method}\DIFaddendFL }
+\label{table-sample}
+\hspace*{-0.5cm}
+\begin{tabular}{c|c|c|c|c|c|c|c}
+ \hline
+ input           & \DIFaddbeginFL \DIFaddFL{init     }\DIFaddendFL & $g_1$    & $g_2$    & $g_3$    & $g_4$     & $g_5$    & $g_6$     \\ \hline
+  \DIFaddbeginFL \DIFaddFL{$q_0$           }\DIFaddendFL & 00001111 & 00001111 & 00001111 & 00001111 & 00001111 & 00011110 & 00010111 \\
+  \DIFaddbeginFL \DIFaddFL{$q_1$           }\DIFaddendFL & 00110011 & 00111100 & 00111100 & 00110101 & 00111010 & 00111010 & 00111010 \\
+  \DIFaddbeginFL \DIFaddFL{$q_2$           }\DIFaddendFL & 01010101 & 01010101 & 01011001 & 01011001 & 01011001 & 01011001 & 01011001 \\
+  \DIFaddbeginFL \DIFaddFL{$f$             }\DIFaddendFL & 00000000 & 00000000 & 00000000 & 00000000 & 00010001 & 00011000 & 00001001 \\ \hline
+  \DIFaddbeginFL \DIFaddFL{Additional P(x) }\DIFaddendFL &          &          &          &          & $000\frac{\pi}{2}000\frac{\pi}{2}$ & & $000\frac{3\pi}{2}\frac{\pi}{2}000$\\
+ Total  \DIFaddbeginFL \DIFaddFL{P(x)      }\DIFaddendFL &          &          &          &          & $000\frac{\pi}{2}000\frac{\pi}{2}$ & & $0000\frac{\pi}{2}00\frac{\pi}{2}$ \\ \hline \hline
+ input           & $g_7$    & $g_8$    & $g_9$     & $g_{10}$ & $g_{11}$  & $g_{12}$  & $g_{13}$\\ \hline
+  \DIFaddbeginFL \DIFaddFL{$q_0$           }\DIFaddendFL & 00010111 & 00010111 & 01110010 & 01110100 & 01110100 & 01110100  & 01110100 \\
+  \DIFaddbeginFL \DIFaddFL{$q_1$           }\DIFaddendFL & 00111010 & 00111010 & 00111010 & 01010101 & 01011010 & 01011010  & 01011010  \\
+  \DIFaddbeginFL \DIFaddFL{$q_2$           }\DIFaddendFL & 01011001 & 01101100 & 01100011 & 01100011 & 01100011 & 01100011  & 01100011  \\
+  \DIFaddbeginFL \DIFaddFL{$f$             }\DIFaddendFL & 00011101 & 00011011 & 00011011 & 00011011 & 01011001 & 00111001  & 01101001 \\ \hline
+  \DIFaddbeginFL \DIFaddFL{Additional P(x) }\DIFaddendFL & $000\frac{\pi}{2}\pi\frac{\pi}{2}00$ & & & & $0\frac{\pi}{2}0\pi0\frac{3\pi}{2}0\pi$ & $0\frac{3\pi}{2}\frac{\pi}{2}\pi0000$ & $0\frac{\pi}{2}\pi\frac{3\pi}{2}0000$ \\
+ Total  \DIFaddbeginFL \DIFaddFL{P(x)      }\DIFaddendFL & $000\frac{\pi}{2}\frac{3\pi}{2}\frac{\pi}{2}0\frac{\pi}{2}$ & & & & $0\frac{\pi}{2}0\frac{3\pi}{2}\frac{3\pi}{2}00\frac{3\pi}{2}$ & $00\frac{\pi}{2}\frac{\pi}{2}\frac{3\pi}{2}00\frac{3\pi}{2}$ & $0\frac{\pi}{2}\frac{3\pi}{2}0\frac{3\pi}{2}00\frac{3\pi}{2}$                            \\
+   \\ \hline
+\end{tabular}
+\DIFaddbeginFL 
+
+  \DIFaddendFL \end{center}
+\end{table*}
+
+\begin{figure*}[t]
+ \begin{center}
+   %DIF <   \begin{minipage}[c]{1.8\linewidth}
+%DIF <     \centering
+%DIF <    \makebox[0.8\linewidth][c] {
+   %DIF <  \includegraphics[natwidth=1141,natheight=229,width=10cm]{img/sample_new.pdf
+    \scalebox{0.9}  {
+     \Qcircuit @C=0.3em @R=0.2em @!R { \\
+	 	 \nghost{\ket{{x}_{0}} :  }  &  \lstick{q_0 = \ket{x_0} :  }  &  \ctrlo{6}  & \ctrlrtofs{1} & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \ctrlrtofs{1} &  \ctrlortofs{6}  & \ctrlortofs{1} & \qw & \ctrlortofs{1} & \ctrl{1} & \ctrlrtofs{1} & \ctrlrtofs{1} & \qw & \targrtof & \ctrlrtofs{2} & \ctrlrtofs{1} & \qw & \targrtof & \ctrlrtofs{1} & \qw & \ctrlrtofs{2} & \ctrlrtofs{1}  \barrier[0em]{6}  & \qw & \ctrlrtofs{1} & \targrtof & \qw & \targrtof & \ctrlrtofs{1} & \ctrlrtofs{1} & \ctrl{1} & \qw & \qw\\
+	 	 \nghost{\ket{{x}_{1}} :  }  &  \lstick{q_1 = \ket{x_1} :  }  & \qw & \ctrlo{1} & \ctrlortofs{1} & \qw & \qw & \qw & \qw & \qw & \ctrlortofs{1} & \ctrlo{1} & \qw & \ctrlo{1} & \qw & \ctrlo{1} & \targrtof & \ctrl{1} & \targrtof & \ctrlrtofs{1} & \ctrlrtofs{-1} & \qw & \ctrl{2} & \ctrl{1} & \qw & \targrtof & \ctrlrtofs{1} & \qw &  \ctrl{1}  & \qw & \targrtof & \qw & \ctrl{1} & \ctrlrtofs{-1} & \targrtof & \ctrl{1} & \targrtof & \qw & \qw\\
+	 	 \nghost{\ket{{x}_{2}} :  }  &  \lstick{q_2 = \ket{x_2} :  }  & \qw &  \ctrl{4}  &  \ctrlo{4}  &  \ctrl{4}  & \qw & \qw & \qw &  \ctrl{4}  &  \ctrlo{4}  &  \ctrl{4}  & \qw &  \ctrl{2}  & \qw &  \ctrl{2}  & \qw & \targrtof & \ctrl{-1} & \ctrl{1} & \ctrl{-1} & \ctrl{1} & \qw & \targrtof & \ctrl{-2} & \ctrl{-1} & \ctrl{1} & \ctrl{1} & \qw & \qw & \ctrl{-1} & \ctrl{-2} & \targrtof & \ctrl{-1} & \ctrl{-1} & \targrtof & \qw & \qw & \qw\\
+	 	 \nghost{\ket{0}       :  }  &  \lstick{f   = \ket{0}   :  }  & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \targrtof & \qw & \targrtof & \targrtof & \qw & \qw & \qw & \targrtof & \targrtof & \targrtof & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw\\
+	 	 \nghost{\ket{0}   :  }       &  \lstick{p_0 = \ket{0}   :  }  & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw &  \targrtof & \gate{\mathrm{S}} & \targrtof & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw\\
+	 	 \nghost{\ket{0}   :  }       &  \lstick{p_1 = \ket{0}   :  }  & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw\\
+	 	 \nghost{\ket{0}   :  }       &  \lstick{p_2 = \ket{0}   :  }  & \targrtof & \targrtof & \targrtof & \targrtof & \gate{\mathrm{S}} & \gate{\mathrm{S}} & \gate{\mathrm{S}} & \targrtof & \targrtof & \targrtof & \targrtof & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw\\
+  }
+
+   }
+    %DIF < \includegraphics[width=14cm]{img/proposed_qc.pdf}
+%DIF <     }
+%DIF <     }
+    \caption{The  \DIFaddbeginFL \DIFaddFL{transformed }\DIFaddendFL Fig.~\ref{sample}  using the  \DIFaddbeginFL \DIFaddFL{Naive }\DIFaddendFL Method}
+    \label{sample-qc-corr}
+  %DIF <   \end{minipage}
+  \end{center}
+   %DIF < \vspace*{-0.5cm}
+\DIFaddbeginFL \vspace*{-0.5cm}
+\DIFaddendFL \end{figure*}
+
+%DIF < %% Local Variables:
+%DIF < %% mode: japanese-latex
+%DIF < %% TeX-master: "main"
+%DIF < %% End:
+ \subsection{Erasing Relative Phases}
+\label{Subsec:Erasing}
+We now present an outline of how are going to go about replacing the Toffolis with RTOFs and erasing the relative
+phases.  \DIFaddbegin \DIFadd{Because it has a lot in common with our proposed method later, we only }\DIFaddend present its rough outline and then
+illustrate in the following example how it is executed. We subsequently demonstrate what are some inherent issues
+in it that we will need to address before proposing the full algorithm.
+
+
+\begin{itemize}[noitemsep,topsep=0pt]
+ \DIFaddbegin \item[\DIFadd{1}] \DIFaddend Each Toffoli gate is replaced with  an $RTOF$ gate \DIFaddbegin \DIFadd{, unless it is uncomputation logic, in which case it is replaced with }\DIFaddend an $RTOF^{\dagger}$ gate \DIFaddbegin \DIFadd{.
+}\item[\DIFadd{2}] \DIFaddend Calculate $F_{\frac{\pi}{2}}, F_\pi, F_{\frac{3\pi}{2}}$, the phase functions for the relative phases introduced by the previous step \DIFaddbegin \DIFadd{.
+}\item[\DIFadd{3}] \DIFadd{For each gate $g_i$, calculate how the Boolean logic function $f_i$ changes at at its target bit after applying $g_i$ (where $i$ is an index we use to iterate through the gates). We then save $f_i$ for later use.
+}\item[\DIFadd{4}] \DIFadd{Once we have calculated all $f_i$, search }\DIFaddend the  circuit for any  \DIFaddbegin \DIFadd{$f_i$ }\DIFaddend that is identical to \DIFaddbegin \DIFadd{one of }\DIFaddend $F_{\frac{\pi}{2}}, F_\pi, F_{\frac{3\pi}{2}}$ \DIFaddbegin \DIFadd{.
+}\item[\DIFadd{5}] \DIFaddend For every such  \DIFaddbegin \DIFadd{$f_i$ }\DIFaddend found, the appropriate number of S gates are then applied to the location where  \DIFaddbegin \DIFadd{the $F_{\theta}$ it is associated with is }\DIFaddend realized e.g. if $f_1$ = $F_{\frac{\pi}{2}}$, then a single S gate is applied to the  \DIFaddbegin \DIFadd{target bit of $g_1$, which then drives the S gate according to $F_{\frac{\pi}{2}}$. We subsequently remove this $F_{\theta}$ from further searches.
+}\item[\DIFadd{6}] \DIFadd{Should no $f_i$ }\DIFaddend be found, a circuit implementing  \DIFaddbegin \DIFadd{the remaining }\DIFaddend $F_{\frac{\pi}{2}}, F_\pi, F_{\frac{3\pi}{2}}$  not found is synthesized to  \DIFaddbegin \DIFadd{drive the appropriate $S$-gates }\DIFaddend on an ancilla qubit and  \DIFaddbegin \DIFadd{prepended }\DIFaddend to the circuit.  \DIFaddbegin \DIFadd{These act on ancilla bits $p_0,p_1,p_2$, respectively, such that their final state values are $\ket{0}$. Collectively, these ancilla bits create the state $e^{-iP_{\theta}(x)}\ket{000}$, which, when }\DIFaddend added to the  \DIFaddbegin \DIFadd{system with the original set of qubits $e^{iP_{\theta}(x)}\ket{\psi}$, erases }\DIFaddend the relative phase \DIFaddbegin \DIFadd{$e^{-iP_{\theta}(x)}$}\DIFaddend .
+\end{itemize}
+\DIFaddbegin 
+
+\DIFaddend We illustrate the above method using an example
+\DIFaddbegin 
+
+%DIF > % \begin{example}
+
+%DIF > %   The generated circuit is shown in in Fig ~\ref{sample-qc-corr}. The T-gate cost of this is 104 compared to the 98
+%DIF > %   in the naive case, resulting in gain of 6 T gates. We can see from Table ~\ref{table-sample} that the phase
+%DIF > %   functions are complicated, and on top of that, both $F_{\frac{\pi}{2}}$ and $F_{\frac{3\pi}{2}}$,both functions
+%DIF > %   depending on 3 variables, have to be implemented. As Fig ~\ref{sample-qc-corr} shows, the correction logic can
+%DIF > %   match or even dwarf the circuit itself. In the next section, we can simplify this significantly with the
+%DIF > %   introduction of different forms of the RTOF. 
+
+%DIF > % \end{example}
+\DIFaddend \begin{example}
+  \label{ex-table}
+  %DIF > read vertically e.g. for a vertical $0000$,
+  %DIF > we have $\ket{0}_{q_1}\ket{0}_{q_2}\ket{0}_{q_3},\ket{0}_{f}$.
+  We transform the circuit in Fig~\ref{sample} using the above method.
+  Table \ref{table-sample} shows the process of calculating the  \DIFaddbegin \DIFadd{Boolean
+  }\DIFaddend and phase functions. The  \DIFaddbegin \DIFadd{Boolean functions on each of the qubits
+  are expressed in terms of their truth value, and the bits represent,
+  from left to right the value of $f_i$.
+}
+
+  %DIF > We express the Boolean and phase functions here in truth table form.
+%DIF >   We list the input qubits $q_1,q_2,q_3$ and output qubit $f$ and note the functions input into them, in order from left to right
+%DIF >   $\ket{0}_{q_0},\ket{0}_{q_1},\ket{0}_{q_2},\ket{0}_{q_0},\ket{0}_{q_1},\ket{1}_{q_2},\cdots,\ket{1}_{q_0},\ket{1}_{q_1},\ket{1}_{q_2}$.
+
+  \DIFadd{Each of the cells then shows the state of the qubits after the gate it is labeled with is applied to them, starting from $init$.
+}
+
+  \DIFadd{We additionally express the added and total phase functions as }\DIFaddend a one hot string representing
+  input states  \DIFaddbegin \DIFadd{with each digit being inside $\{0, \frac{\pi}{2}, \pi, \frac{3\pi}{2}\}$, following the same manner
+  as the Boolean functions in the previous paragraph. This means that, for example, $000\frac{\pi}{2}000\frac{\pi}{2}$, the }\DIFaddend phase function after  \DIFaddbegin \DIFadd{$g_4$ }\DIFaddend in
+  Table~\ref{table-sample}, denotes a relative phase of  \DIFaddbegin \DIFadd{$\frac{\pi}{2}$ on the $\ket{011}$ and $\ket{111}$ states, with }\DIFaddend 0 phase everywhere else.
+
+  However, there are some simplifications used here. First, only the phase function for the  \DIFaddbegin \DIFadd{output qubits ($f$ in this case) }\DIFaddend is
+  calculated. This is because we assume that any phase accumulated on the input qubits can be reversed later by
+  replacing any uncomputation logic using the opposite RTOF gate. Therefore, only  \DIFaddbegin \DIFadd{cells }\DIFaddend for Toffoli gates that
+  manipulate the  \DIFaddbegin \DIFadd{output }\DIFaddend qubit, such as $g_4$, are explicitly done. Second, the table only shows calculation up to
+  the dotted line in the circuit \DIFaddbegin \DIFadd{. The gates thereafter are only uncomputation gates, and thus there result is
+  not important to the contribution of the overall phase function because they only reverse the effects of earlier
+  compute gates}\DIFaddend .
+
+  We then search the circuit for the phase function for $\frac{\pi}{2}$, comparing it to the logic function
+  ($\ket{0}$ row) in each column of Table~\ref{table-sample}, and fail to find it there. Therefore we generate a
+  phase correction element. We repeat this again for $\frac{3\pi}{2}$, fail to find it again, and again append an
+  appropriate phase correction element, this time acting on a different ancilla qubit to effect its phase
+  correction.
+
+  The generated circuit is shown in in Fig ~\ref{sample-qc-corr}. The T-gate cost of this is 104 compared to the 98
+  in the naive case, resulting in gain of 6 T gates. We can see from Table ~\ref{table-sample} that the phase
+  functions are complicated, and on top of that, both $F_{\frac{\pi}{2}}$ and $F_{\frac{3\pi}{2}}$,both functions
+  depending on 3 variables, have to be implemented. As Fig ~\ref{sample-qc-corr} shows, the correction logic can
+  match or even dwarf the circuit itself. In the next section, we can simplify this significantly with the
+  introduction of different forms of the RTOF. 
+\end{example}
+
+
+ \DIFaddbegin \begin{figure}[t]
+  \begin{center}
+    \scalebox{1.0} {
+      \Qcircuit @C=1.0em @R=0.8em @!R { \\
+	 	\lstick{\ket{x_0}} & \qw      & \push{\rtofsctrl}\qwx[1]\qw  & \qw                &  & & \push{\rtofsctrl}\qwx[1]\qw & \qw & \qw  &\rstick{\ket{x_0}} \\
+	 	\lstick{\ket{x_1}} & \qw      & \ctrl{1}                     & \qw                & =& & \ctrl{1}                    & \qw & \qw  &\rstick{\ket{x_1}} \\
+	 	\lstick{\ket{x_2}} & \gate{S} & \push{\rtoftarg}\qw          & \gate{S^{\dagger}} &  & & \push{\rtofstarg}\qw        & \qw & \qw  &\rstick{\ket{F}} \\
+                                & \rstick{\ket{F} = e^{i\pi(x_0\overline{x_1}x_2)}\ket{(x_0 \cdot x_1) \oplus x_2}} 
+}
+\DIFaddendFL 
+
+
+
+}
+\caption{ \DIFaddbeginFL \DIFaddFL{The $RTOF_S$ }\DIFaddendFL gate }
+     \DIFaddbeginFL \label{rtofs_sym}
+  \end{center}
+\end{figure}
+\begin{figure}[t]
+  \begin{center}
+    %DIF > \includegraphics[width=0.45\linewidth]{img/rtofs_sym.pdf}
+    \scalebox{0.8} {
+       \Qcircuit @C=0.5em @R=0.2em @!R { \\
+          \lstick{\ket{x_0} (b)}  & \ctrl{2}                     & \qw & \push{=} & &  \qw               &  \qw               & \qw                       & \ctrl{2} & \qw                       & \qw      & \qw               & \ctrl{2} & \qw                         & \qw               &  \qw                         & \rstick{\ket{x_0}}\\ 
+          \lstick{\ket{x_1} (a)} & \push{\rtofsctrl}\qwx[1]\qw  & \qw &          & &  \qw               &  \qw               & \qw                       & \qw      & \qw                       & \ctrl{1} & \qw               & \qw      & \qw                         & \qw               &  \qw                         & \rstick{\ket{x_1}}\\                                                
+          \lstick{\ket{x_3}}      & \push{\rtofstarg}\qw         & \qw &          & &  \gate{\mathrm{S}} &  \gate{\mathrm{H}} & \gate{\mathrm{T^\dagger}} & \targ    & \gate{\mathrm{T^\dagger}} & \targ    & \gate{\mathrm{T}} & \targ    & \gate{\mathrm{T^{\dagger}}} & \gate{\mathrm{H}} &  \gate{\mathrm{S^{\dagger}}} & \rstick{F}\\
+                             & \rstick{\ket{F} = e^{i\pi (\overline{x_0} x_1  x_2)} \ket{(x_0 \cdot x_1) \oplus x_2}}
+}
+
+    }
+    \caption{\DIFaddFL{The $RTOF_S$ gate with inputs swapped}}
+    \label{alt-rtof}
+  \end{center}
+\end{figure}
+
+
+\section{Proposed  Algorithm}
+\label{Sec:proposed}
+
+\subsection{ \DIFaddbegin \DIFadd{Simplifying }\DIFaddend the Phase Function}
+\label{Subsec:alt-rtof}
+As we will see in Section \ref{Sec:exp}, juggling three different phase functions results in highly complicated phase correction logic. To remedy this shortcoming, in lieu of using the RTOF as a base element, the paper instead proposes the $RTOF_S$ gate, depicted in Fig~\ref{rtofs_sym}. This gate incorporates the $S$ and $S^{\dagger}$ gates into the gate itself to erase the relative phases on the $\ket{110}$ and $\ket{111}$ states, creating a version of the Margolus gate ~\cite{bib-margolus} that only has a $\pi$ relative phase on the $\ket{101}$ state (note that in this notation, $RTOF_S^{\dagger}$ is denoted by $S^{\dagger}$). This makes calculating the phase function easier and possibly reduces the cost of the logic to return the phase.
+
+We can immediately see the advantage of the $RTOF_S$ gate here as it means  \DIFaddbegin \DIFadd{each individual $RTOF_S$ gate contributes a phase of $\pi$ on }\DIFaddend the $\ket{101}$  state and subsequent phase-correcting Quantum Boolean Circuit would only need to act on the $\pi$ phase. 
+
+Another observation is that swapping the CNOT connections of the $RTOF_S$ function, as depicted in ~\ref{alt-rtof},  moves the relative phase to different states without affecting the final Boolean function. It is therefore possible to manipulate the final phase function just by an appropriate choice of $RTOF_S$ gate. With this in mind, we observe that Boolean functions over $2^n$ generally become more complex as the number of assignments that fulfill it approaches $2^n$. We therefore assign the inputs according to whichever one pushes the number of fulfilling assignments to either extreme. If both choices point in the same direction, then the input with a lower index is chosen as ``a''.
+
+We can see that the above manipulation is made much easier by using the $RTOF_S$ gate. Because there is only a phase of $\pi$ on one state to contend with, it makes it much easier to determine which assignment would optimize the function. 
+
+Finally, we observe that adding two S gates (i.e. a Z-axis negation) at arbitrary points on the output qubits can change the phase function but maintain the same Boolean mapping. We can thus search for an appropriate point to insert the S gates on the output qubits to possibly affect the final phase function. Searching for this appears to be difficult at first glance, but we observe that adding the S-gates affects the phase function thus: $F_{\theta} = F_{\theta_{g_0}} \oplus \cdots F_{\theta_{g_n}} \oplus F_{g_n} \cdots \oplus F_{\theta_{g_k}}$, for a circuit with k gates. By commutativity of Boolean addition, we can also calculate it as $F_{\theta} = F_{\theta_{g_0}} \oplus \cdots F_{\theta_{g_n}}  \cdots \oplus F_{\theta_{g_k}} \oplus F_{g_n} = F_{\theta_{init}} \oplus F_{g_n}$. So it is enough to search through the Boolean functions saved for the search step in Sec.~\ref{Subsec:Erasing} and XOR them with the \DIFaddbegin \DIFadd{total }\DIFaddend phase function, and then compare the resulting \DIFaddbegin \DIFadd{total }\DIFaddend phase function cost.
+
+
+\DIFaddbegin \begin{algorithm}[t]
+  \caption{\DIFadd{Erasing Relative Phases.}}
+  \label{algo}
+  \begin{algorithmic}[1]
+    \State \DIFadd{QC $\leftarrow$ A quantum Boolean circuit consisting of RTOFs.
+    }\State \DIFadd{$f[q_j][g_i]$ $\leftarrow$ a two dimensional array of Boolean functions, indexed by the
+    qubit $q_j$ each appears on and the gate $g_i$ it appears after.
+    }\State \DIFadd{$F[q_j]$ $\leftarrow$ the final Boolean function on every qubit.
+    }\State \DIFadd{$P$ $\leftarrow$ an array of the total added phase function for phase $\pi$
+    }\State \DIFadd{ones() : counts number of true statements in a Boolean function
+    }\For{every $g_i$ in QC}
+      \State \DIFadd{$q_j$ $\leftarrow$ the bit that $g_i$ acts on.
+      }\State \DIFadd{$f[q_j][g_i]$ $\leftarrow$ $g_i f[q_j][g_{i-1}]$
+      }\If{$q_j$ is an output qubit and $g_i$ is Toffoli}
+         \State \DIFadd{$P$ $\leftarrow$ Algorithm~\ref{pick-algo}($g_i$,$f[q_j][g_{i-1}]$)
+      }\EndIf
+    \EndFor
+    \For{every $q_j$ in $f$}
+      \For{every $g_i$ in $f[q_j]$}
+         \If{$(f[q_j][g_i] \oplus P)$.ones() < $P$.ones() such that $P \ne 0$}
+           \State \DIFadd{Apply 2 S gates after $g_i$ on $q_j$
+           }\State \DIFadd{$P$ $leftarrow$ $(f[q_j][g_i] \oplus P)$
+         }\EndIf
+      \EndFor
+    \EndFor
+    \If\DIFadd{($P \ne 0$)
+      }\State \DIFadd{$p_0$ $\leftarrow$ the ancilla qubit to drive the phase.
+      }\State \DIFadd{appQC      $\leftarrow$ Quantum Boolean Circuit that implements $P$ on $p_0$ using RTOF.
+      }\State \DIFadd{inv\_appQC $\leftarrow$ the inverse of appQC
+      }\State \DIFadd{QC         $\leftarrow$ appQC prepended to two S gates on $p_0$ prepended
+      }\State \DIFadd{to inv\_appQC prepended to QC
+    }\EndIf
+    \State \DIFadd{return (QC with no relative phases)
+  }\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[t]
+  \caption{\DIFadd{Picking Assignments}}
+  \label{pick-algo}
+  \begin{algorithmic}[1]
+    \State \DIFadd{gate $\leftarrow$ A toffoli gate
+    }\State \DIFadd{f    $\leftarrow$ A Boolean function
+    }\State \DIFadd{ones() : counts number of true statements in a Boolean function
+    }\State \DIFadd{a $\leftarrow$ Boolean function result of applying gate to f with lower index qubit as a input
+    }\State \DIFadd{b $\leftarrow$ Boolean function result of applying gate to f with lower index qubit as b input
+    }\If{b.ones() is closer to the extremes than a.ones()}
+      \State \DIFadd{return b
+    }\Else
+      \State \DIFadd{return a
+    }\EndIf
+  \end{algorithmic}
+\end{algorithm}
+\DIFaddend \subsection{Proposed Algorithm}
+
+The proposed method then replaces all Toffoli gates with $RTOF_S$ and $RTOF_S^{\dagger}$ instead of $RTOF$ and $RTOF^{\dagger}$ respectively, while assigning their inputs according to the heuristic in ~\ref{Subsec:alt-rtof}. This methodology trades overall circuit depth for simpler logic. 
+
+Our proposed algorithm is described in Algorithm~\ref{algo}. Line 1 assumes that the input QC has already gone through the process of replacement  \DIFaddbegin \DIFadd{in Step 1 of the method from Sec.~\ref{Subsec:Erasing}.
+}
+
+\DIFadd{Lines 2-7 describe the }\DIFaddend process for calculating the phase functions \DIFaddbegin \DIFadd{. Here, we first calculate how the Boolean function $f_i$ changes on the target bit $q_j$ that the gate $g_i$ acts on. We then execute Algorithm~\ref{pick-algo}, which we will explain later. Algorithm~\ref{pick-algo} returns the phase function of the correct assignment, and this is added to the total added phase function. We do this for every gate $g_i$ to get the total added phase functions $P$. }\DIFaddend Then, Lines 8-12 describe the process of finding logic inside the circuit itself that can be used to drive a phase correction. If one is found, then we simply need to place the two S gates after that gate to correct the phase. Finally, if there are none found, Lines 14-20 describe the process by which phase correction logic is generated and appended to the quantum circuit. Example~\ref{ex-table}  \DIFaddbegin \DIFadd{details }\DIFaddend an example using the figure in Fig~\ref{sample}.
+ \begin{table*}[t]
+  \begin{center}
+\caption{ \DIFaddbeginFL \DIFaddFL{Calculating the }\DIFaddendFL Phase  \DIFaddbeginFL \DIFaddFL{Function for }\DIFaddendFL Fig.~\ref{sample}. \DIFaddbeginFL \DIFaddFL{using the Proposed Method}\DIFaddendFL }
+\label{table-sample-new}
+\hspace*{-0.5cm}
+\begin{tabular}{c|c|c|c|c|c|c|c}
+  \hline
+   input                &                      & $g_1$                & $g_2$                & $g_3$                & $g_4$          & $g_5$                & $g_6$     \\ \hline
+   \DIFaddbeginFL \DIFaddFL{$q_0$                }\DIFaddendFL & 00001111             & 00001111             & 00001111 & 00001111  & 00001111             & 00011110       & 00010111                     \\
+   \DIFaddbeginFL \DIFaddFL{$q_1$                }\DIFaddendFL & 00110011             & 00111100             & 00111100 & 00110101  & 00111010             & 00111010       & 00111010                     \\
+   \DIFaddbeginFL \DIFaddFL{$q_2$                }\DIFaddendFL & 01010101             & 01010101             & 01011001 & 01011001  & 01011001             & 01011001       & 01011001                     \\
+  $F$                  & 00000000             & 00000000             & 00000000 & 00000000  & 00010001             & 00011000       & 00001001                     \\ \hline
+   \DIFaddbeginFL \DIFaddFL{Additional P(x) (}\DIFaddendFL a)  & \phantom{$00000000$} & \phantom{$00000000$} & \phantom{$00000000$} & \phantom{$00000000$} & $00000000$     & \phantom{$00000000$} & $00000000$\\
+   \DIFaddbeginFL \DIFaddFL{Additional P(x) (}\DIFaddendFL b)  & \phantom{$00000000$} & \phantom{$00000000$} & \phantom{$00000000$} & \phantom{$00000000$} & $00000000$     & \phantom{$00000000$} & $0000000\pi$\\
+  Total  \DIFaddbeginFL \DIFaddFL{P(x)           }\DIFaddendFL &                      &                      &                      &                      & $00000000$     &                      & $00000000$(a)                    \\ \hline \hline
+  input                & $g_7$                & $g_8$                & $g_9$                & $g_{10}$             & $g_{11}$       & $g_{12}$             & $g_{13}$\\ \hline
+   \DIFaddbeginFL \DIFaddFL{$q_0$                }\DIFaddendFL & 00010111             & 00010111             & 01110010             & 01110100             & 01110100       & 01110100             & 01110100 \\
+   \DIFaddbeginFL \DIFaddFL{$q_1$                }\DIFaddendFL & 00111010             & 00111010             & 00111010             & 01010101             & 01011010       & 01011010             & 01011010  \\
+   \DIFaddbeginFL \DIFaddFL{$q_2$                }\DIFaddendFL & 01011001             & 01101100             & 01100011             & 01100011             & 01100011       & 01100011             & 01100011  \\
+  $F$                  & 00011101             & 00011011             & 00011011             & 00011011             & 01011001       & 00111001             & 01101001 \\ \hline
+   \DIFaddbeginFL \DIFaddFL{Additional P(x) (}\DIFaddendFL a)  & $0000\pi000$         & \phantom{$00000000$} & \phantom{$00000000$} & \phantom{$00000000$} & $000\pi000\pi$ & $000\pi0000$         & $00\pi00000$ \\ \hline
+   \DIFaddbeginFL \DIFaddFL{Additional P(x) (}\DIFaddendFL b)  & $0000000\pi$         & \phantom{$00000000$} & \phantom{$00000000$} & \phantom{$00000000$} & $0000\pi000$   & $0000\pi000$         & $0000000\pi$ \\ \hline
+  Total  \DIFaddbeginFL \DIFaddFL{P(x)           }\DIFaddendFL & $00000000$(a)        & \phantom{$00000000$} & \phantom{$00000000$} & \phantom{$00000000$} & $0000000$(b)   & $000\pi0000$(a)      & $00\pi\pi0000$(a) \\\hline
+\end{tabular}
+\DIFaddbeginFL 
+
+  \DIFaddendFL \end{center}
+  \DIFaddbeginFL \vspace{-1cm}
+\DIFaddendFL \end{table*}
+
+\begin{figure*}[t]
+ \begin{center}
+   %DIF <   \begin{minipage}[c]{1.8\linewidth}
+%DIF <     \centering
+%DIF <    \makebox[0.8\linewidth][c] {
+   %DIF <  \includegraphics[natwidth=1141,natheight=229,width=10cm]{img/sample_new.pdf
+   \scalebox{1.0} {
+     \Qcircuit @C=0.3em @R=0.2em @!R { \\
+	 	 \DIFaddbeginFL \nghost{\ket{{x}_{0}} :  } \DIFaddendFL &  \DIFaddbeginFL \lstick{q_0 = \ket{{x}_{0}} :  } \DIFaddendFL & \qw & \qw & \qw & \qw & \barrier[0em]{4}\qw & \qw & \ctrl{1} & \push{\rtofsctrl}\qwx[1]\qw & \push{\rtofsctrl}\qwx[1]\qw & \qw & \push{\rtofstarg}\qw & \push{\rtofsctrl}\qwx[2]\qw & \push{\rtofsctrl}\qwx[1]\qw & \qw & \targ & \push{\rtofsctrl}\qwx[1]\qw & \qw & \push{\rtofsctrl}\qwx[2]\qw & \push{\rtofsctrl}\qwx[1]\qw \barrier[0em]{4} & \qw & \push{\rtofsctrl}\qwx[1]\qw & \targ & \qw & \push{\rtofsdgtarg}\qw & \push{\rtofsctrl}\qwx[1]\qw & \push{\rtofsctrl}\qwx[1]\qw & \ctrl{1} & \qw & \qw\\
+	 	 \DIFaddbeginFL \nghost{\ket{{x}_{1}} :  } \DIFaddendFL &  \DIFaddbeginFL \lstick{q_1 = \ket{{x}_{1}} :  } \DIFaddendFL & \ctrl{2} & \qw & \qw & \ctrl{2} & \qw & \qw & \targ & \ctrl{1} & \push{\rtofstarg}\qw & \push{\rtofsctrl}\qwx[1]\qw & \push{\rtofsctrl}\qwx[-1]\qw & \qw & \ctrl{2} & \ctrl{1} & \qw & \push{\rtofstarg}\qw & \ctrl{1} & \qw & \ctrl{2} & \qw & \push{\rtofsdgtarg}\qw & \qw & \ctrl{1} & \push{\rtofsctrl}\qwx[-1]\qw & \push{\rtofsdgtarg}\qw & \ctrl{1} & \targ & \qw & \qw\\
+	 	 \DIFaddbeginFL \nghost{\ket{{x}_{2}} :  } \DIFaddendFL &  \DIFaddbeginFL \lstick{q_2 = \ket{{x}_{2}} :  } \DIFaddendFL & \push{\rtofsctrlo}\qwx[2]\qw & \qw & \qw & \push{\rtofsctrlo}\qwx[2]\qw &\qw & \qw & \qw & \push{\rtofstarg}\qw & \ctrl{-1} & \ctrl{1} & \ctrl{-1} & \ctrl{1} & \qw & \targ & \ctrl{-2} & \ctrl{-1} & \push{\rtofsctrl}\qwx[1]\qw & \ctrl{1} & \qw & \qw & \ctrl{-1} & \ctrl{-2} & \targ & \ctrl{-1} & \ctrl{-1} & \push{\rtofsdgtarg}\qw & \qw & \qw & \qw\\
+	 	 \DIFaddbeginFL \nghost{\ket{0}       :  } \DIFaddendFL &  \DIFaddbeginFL \lstick{{f  = \ket{0}}      :  } \DIFaddendFL & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \push{\rtofstarg}\qw & \qw & \push{\rtofstarg}\qw & \push{\rtofstarg}\qw & \qw & \qw & \qw & \push{\rtofstarg}\qw & \push{\rtofstarg}\qw & \push{\rtofstarg}\qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw\\
+	 	 \DIFaddbeginFL \nghost{\ket{0}       :  } \DIFaddendFL &  \DIFaddbeginFL \lstick{{p} = \ket{0}       :  } \DIFaddendFL & \push{\rtofstarg}\qw & \gate{\mathrm{S}} & \gate{\mathrm{S}} & \push{\rtofsdgtarg}\qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw & \qw\\
+\\ }
+
+  } 
+   %DIF < \includegraphics[width=14cm]{img/proposed_qc.pdf}
+%DIF <     }
+%DIF <     }
+    \caption{The circuit Fig.~\ref{sample}  \DIFaddbeginFL \DIFaddFL{transformed }\DIFaddendFL using the Proposed Method}
+    \label{sample-new}
+  %DIF <   \end{minipage}
+  \end{center}
+%DIF < \vspace*{-0.5cm}
+\end{figure*}
+
+\begin{example}
+  \label{ex-table2}
+  We transform the circuit in Fig~\ref{sample} this time using the proposed method. Table \ref{table-sample-new} outlines the actions of Lines 2-7. This time there are two lines for added phase for each Toffoli: (a) denotes when the (a) input is connected to the qubit with a lower index and (b) denotes when the (b) input is connected to the qubit with a lower index. ``Total Phase'' denotes the resulting phase, with the assignment chosen for the Toffoli gate indicated in parentheses after the bit string.
+
+  Walking through the example, we can already see the advantages of our method in the first few steps. Unlike in Example~\ref{ex-table}, when we get to $g_4$, because the gates are acting on a clean ancilla, there is no phase added. When we get to $g_6$, we see that both the (a) assignment adds no phase while the (b) assignment adds a phase of $\pi$ to the $\ket{111}$ state, therefore we choose the (a) assignment and the calculation stays free of relative phases. Moving on to $g_7$, we see that both (a) and (b) assignments move the Boolean function towards $2^{n-1}$, so we choose (a).
+
+  Moving on to the next step, we take the final $F_{\pi}$ and XOR it with line 4 of each of $g_4$, $g_6$, $g_7$, $g_{11}$,$g_{12}$,$g_{13}$. We find that each of these increases the complexity of $F_{\pi}$ and so we leave the circuit as is.
+
+  Completing the example, we can see that the resulting phase function is merely $(F_{\frac{\pi}{2}} = 0, F_{\pi} =, \bar{x_2} \cdot x_1, F_{\frac{3\pi}{2}})$, which can be implemented with a single Toffoli gate. This brings down the T count from 104 in the existing method and 98 in the naive case, to 64, a savings of 40 and 34 gates respectively.
+\end{example}
+
+%% \begin{figure*}[btp]
+%%   %\begin{center}
+%%   \begin{minipage}[b]{0.45\linewidth}
+%%     \centering
+%%     \includegraphics[width=6cm]{img/decomp.pdf}
+%%     \caption{Decomposition of a MPMCT gate into multiple Toffoli gates with an ancilla}
+%%     \label{decomp}
+%%   \end{minipage}
+%%   %\end{center}
+%% \end{figure*}
+
+ %DIF < % \begin{table*}[tbp]
+%DIF < %   \center
+%DIF < %    \caption{Experimental Results}
+%DIF < %    \begin{tabular}{|c|c|c|c|c|c|}
+%DIF < %      \hline \\
+%DIF < %      {Circuit\_Name} & {All\_Toffoli} & {Conventional\_Method} & {Proposed\_Method} & {Decreased} & {Time} \\ \hline
+%DIF < %      0410184\_169  & 77           & 44                   & 44               & 0         & 25   \\\hline
+%DIF < %      add16\_174    & 224          & 224                  & 128              & -96       & 31   \\\hline
+%DIF < %      add32\_183    & 448          & 448                  & 256              & -192      & 38   \\\hline
+%DIF < %      add64\_184    & 896          & 896                  & 512              & -384      & 71   \\\hline
+%DIF < %      add8\_172     & 112          & 112                  & 64               & -48       & 23   \\\hline
+%DIF < %      c2\_181       & 441          & 252                  & 252              & 0         & 43   \\\hline
+%DIF < %      ham7\_106     & 42           & 42                   & 160              & 118       & 82  \\\hline
+%DIF < %    \end{tabular}
+%DIF < %    \center
+%DIF < %    \label{table-results}
+%DIF < %  \end{table*}
+ \section{Experimental Results}
+\label{Sec:exp}
+ \subsection{Methodology}
+ Our algorithm was implemented using Qiskit\cite{bib-qiskit} and Python. Calculations for the output logic as well as the phase functions were done by operating on BDD representations of Boolean functions in the quantum circuit using the CUDD interface in the TuLiP DD tool\cite{bib-tulip-dd}. The Qiskit classicalfunction functionality was used to generate the relative-phase correction Boolean logic circuits from the calculated BDDs by converting the latter into the appropriate Boolean function in Python. 
+
+ A selection of circuits from RevLib\cite{bib-revlib} were then read from REAL format into Qiskit QuantumCircuit
+ format\footnote{Documentation for all circuits used are available at the following URL
+ http://www.revlib.org/realizations.php}. The RevLib Circuits, however, are not set up  to uncompute the input
+ qubits as required, and so they are modified from their normal forms by appending any gates that only act on input
+ qubits and ancilla qubits in the reverse order that they appear in the circuit.
+ \begin{figure*}[ht]
+   \centering
+  \begin{minipage}{0.45\textwidth}
+   \centering
+
+   \begin{subfigure}[b]{\textwidth}
+     \begin{center}
+        \centering
+        \scalebox{1.5} {
+          \Qcircuit @C=0.5em @R=0.2em @!R {      \\
+          \lstick{a}    & \ctrl{4} & \qw      & \qw      & \ctrl{4} & \qw      & \gate{X} & \qw      & \ctrl{3} & \qw  & \\
+          \lstick{b}    & \qw      & \ctrl{2} & \ctrl{3} & \qw      & \ctrl{3} & \gate{X} & \ctrl{2} & \qw      & \qw  & \\
+          \lstick{cin}  & \ctrl{2} & \ctrl{1} & \ctrl{2} & \ctrl{2} & \ctrl{2} & \gate{X} & \ctrl{1} & \qw      & \qw  & \\
+                        & \qw      & \targ    & \qw      & \qw      & \qw      & \qw      & \targ    & \targ    & \qw  & \rstick{sum}  \\
+                        & \targ    & \qw      & \targ    & \targ    & \targ    & \qw      & \qw      & \qw      & \qw  & \rstick{cout} \\          
+}
+
+        }
+        \caption{FTR 2007}
+        \label{fig-ftr-2007}
+     \end{center}
+    \end{subfigure}
+  \end{minipage}
+   \begin{minipage}{0.45\textwidth}
+   \centering
+     \begin{subfigure}[b]{\textwidth}
+       \begin{center}
+         \centering
+
+         \scalebox{1.5} {
+           \Qcircuit @C=0.5em @R=0.2em @!R {      \\
+          \lstick{x_1} & \qw       & \qw      & \qw       & \qw       & \qw      & \ctrl{2}  & \qw  & \\
+          \lstick{1}   & \qw       & \qw      & \targ     & \ctrl{1}  & \qw      & \qw       & \qw  & \\
+          \lstick{0}   & \qw       & \qw      & \ctrl{-1} & \targ     & \ctrl{3} & \targ     & \qw  & \\
+          \lstick{x_2} & \qw       & \ctrl{2} & \qw       & \ctrl{-1} & \qw      & \qw       & \qw  & \\
+          \lstick{1}   & \targ     & \ctrl{1} & \qw       & \qw       & \qw      & \qw       & \qw  & \\
+          \lstick{0}   & \ctrl{-1} & \targ    & \qw       & \qw       & \targ    & \ctrl{-3} & \qw  & \\
+}
+
+         }
+         \caption{WD 2009}
+         \label{fig-wd-2009}
+       \end{center}
+     \end{subfigure}
+   \end{minipage}
+   \caption{Synthesis algorithms for the benchmarks}
+\end{figure*}
+
+ To have a good distribution of circuits, we take circuits generated with the methods from
+ ~\cite{bib-wd-2009} (WD:2009), ~\cite{bib-ftr-2007} (FTR:2007), and ~\cite{bib-mds-2005} (MDS:2005).
+ FTR:2007 is an  \DIFaddbegin \DIFadd{Exclusive Sum of Products (ESOP) }\DIFaddend based method that cascades the ESOP terms on the
+ output qubits,  \DIFaddbegin \DIFadd{and implements each product term as an Multiple Polarity Multiple Control Toffoli (MPMCT)
+ gate. This is }\DIFaddend shown in Fig~\ref{fig-ftr-2007}. As such, there is no uncompute logic and every single
+ gate contributes to the phase function. These are chosen to measure the contribution of the phase
+ correction logic, as well as its performance under reasonably complicated phase functions. WD:2009 is
+ a BDD-based method that cascades gates to the output using input bits and ancilla. It creates circuits
+ like Fig~\ref{fig-wd-2009} with many compute/uncompute pairs. This is chosen to demonstrate the
+ contribution of the pairwise replace logic we described in our algorithm. MDS:2005 is a database of
+ mostly hand-designed circuits. Each of them have a unique set of characteristics. Which circuit comes
+ from which collection is denoted on the graph.
+
+ Additionally, while we used examples consisting only of NOT, CNOT, and Toffoli gates (NCT), there are very
+  \DIFaddbegin \DIFadd{within our chosen benchmark set, we also see benchmarks that use MPMCT gates}\DIFaddend . To be able to use  \DIFaddbegin \DIFadd{these, }\DIFaddend we
+ implemented the decomposition method for MPMCT introduced in ~\cite{bib-rtof} to decompose
+  \DIFaddbegin \DIFadd{MPMCT gates from the benchmarks in }\DIFaddend RevLib ~\cite{bib-revlib} into a combination of multiple RTOFs. As the
+ original algorithm is formulated generally, we use a special instance of it here that utilizes the specific
+ RTOF that we have defined in Fig~\ref{rtof}.  \DIFaddbegin \DIFadd{By }\DIFaddend construction this circuit already introduces the necessary
+ gates to uncompute any effects on input or ancilla qubits, so that benchmarks such as those produced by FTR
+ will incur no additional logic. We also use the clean-ancilla version of the formulation, which has fewer
+ T-gates. Our goal here is to demonstrate what sort of ceiling our method can produce. As noted in ~\cite{bib-rtof},
+ while this method does not guarantee optimal T-gate count for a given MPMCT gate, it does nonetheless offer
+ a clear advantage. For the purposes of our comparisons, this is sufficiently effective. Additionally, as noted
+ before, the algorithm in ~\cite{bib-rtof} does not take into consideration depth or ancilla qubits, and assumes
+ that the fault-tolerant implementation cost of the T-gate will dominate the overall calculation. Therefore no
+ attempt is made to minimize either the depth or the number of ancilla qubits used in decomposing MPMCT gates
+ and their effects are not noted here. \DIFaddbegin \DIFadd{However, since we use the same decomposition for each circuit across
+ all the methods, we assert that the comparison is equivalent.
+}\DIFaddend 
+
+The numbers from the experiments in Table~\ref{table-results} are as follows:
+ \begin{itemize}[noitemsep,topsep=10pt]
+ \item {\it AllToffoli}, which describe the base T gate cost of the Clifford+T Toffoli implementation
+ \item {\it  \DIFaddbegin \DIFadd{Pairwise}\DIFaddend }, which describes a naive implementation where only the Toffoli gates that act on  \DIFaddbegin \DIFadd{non-output
+   }\DIFaddend qubits are replaced by $RTOF_S$ in the circuit (i.e., only the ones that can be canceled out by a balancing
+   $RTOF^{\dagger}$)
+ \item {\it Naive}, which is the method described in ~\ref{Subsec:Erasing}
+ \item {\it Just$RTOF_S$}, which fixes all $RTOF_S$ to use the (a) assignment in Sec.~\ref{Subsec:alt-rtof}
+ \item {\it Proposed}, which describes the methodology in this paper using the $RTOF_S$ .
+ \end{itemize}
+
+ In addition, there are four sets of comparison numbers: 
+ \begin{itemize}[noitemsep,topsep=10pt]
+ \item {\it vsToffoli} is $(AllToffoli - Proposed) / AllToffoli$ i.e. this measures the effect of doing the
+   proposed method vs. not doing anything at all.
+ \item {\it vsNaive} is $(Naive - Proposed) / Naive$ and measures the effectiveness of introducing the
+   $RTOF_S$ gate and its corresponding reassignments
+ \item {\it vsJust$RTOF_S$} is $(JustRTOF_S - Proposed) / JustRTOF_S$ and is meant to measure the effectiveness of
+   the heuristic introduced in Sec. ~\ref{Subsec:alt-rtof} by comparing the Proposed method to merely introducing
+   the $RTOF_S$ gate.
+ \item {\it  \DIFaddbegin \DIFadd{vsPairwise}\DIFaddend } is the result of the equation  \DIFaddbegin \DIFadd{$(Pairwise - Proposed) / Pairwise$}\DIFaddend . One may
+   notice that the  \DIFaddbegin \DIFadd{Pairwise }\DIFaddend method merely comprises the Toffoli replacement procedure in Algorithm \ref{algo}.
+   This means that the comparison is to measure the impact of the generated phase correction elements vs. merely
+   performing the replacement of symmetric Toffoli gates.
+ \end{itemize}
+
+ As already established in ~\cite{bib-rtof}, replacing Toffoli gates in this manner creates an advantage in the
+ majority of cases. Therefore, to understand the true impact of our phase correction method, we will be
+ scrutinizing these latter numbers more closely. 
+%%  \begin{table*}[htbp]
+%%   \center
+%%    \caption{Experimental Results}
+%%        \begin{tabular}{c|c|c|c|c|c|c|c|c|c|c}
+%%          \hline
+%%          Name & AllToffoli & Conventional & Existing & Just$RTOF_S$ & Proposed & vsAllToffoli\% & vsConventional\% & vsExisting\% & vsJust$RTOF_S$\% \\ \hline
+%%          9symml\_195 & 9065 & 5516 & 5180 & 5180 & 5180 & 42.86 & 6.09 & 0 & 0 \\ \hline
+%%          adr4\_197 & 2163 & 1476 & 12828 & 3060 & 3244 & -49.98 & -119.78 & 74.71 & 313.2 \\ \hline
+%%          alu2\_199 & 9233 & 5780 & 31628 & 7212 & 7212 & 21.89 & -24.78 & 77.2 & 338.55 \\ \hline
+%%          alu3\_200 & 5859 & 3702 & 33404 & 5804 & 5892 & -0.56 & -59.16 & 82.36 & 474.02 \\ \hline
+%%          apla\_203 & 7875 & 4854 & 4516 & 4684 & 4556 & 42.15 & 6.14 & -0.89 & -0.85 \\ \hline
+%%          clip\_206 & 12271 & 7606 & 8628 & 7156 & 7284 & 40.64 & 4.23 & 15.58 & 18.78 \\ \hline
+%%          cm85a\_209 & 5859 & 3630 & 3348 & 3460 & 3460 & 40.95 & 4.68 & -3.35 & -3.24 \\ \hline
+%%          dc2\_222 & 5089 & 3226 & 5620 & 3204 & 3268 & 35.78 & -1.3 & 41.85 & 73.41 \\ \hline
+%%          decod\_217 & 5019 & 3324 & 2980 & 2868 & 2868 & 42.86 & 13.72 & 3.76 & 3.91 \\ \hline
+%%          dk17\_224 & 3773 & 2330 & 5156 & 2244 & 2268 & 39.89 & 2.66 & 56.01 & 128.7 \\ \hline
+%%          life\_238 & 7973 & 4916 & 4556 & 4556 & 4556 & 42.86 & 7.32 & 0 & 0 \\ \hline
+%%          misex1\_241 & 2891 & 1904 & 1892 & 1676 & 1668 & 42.3 & 12.39 & 11.84 & 13.37 \\ \hline
+%%          mlp4\_245 & 9695 & 6110 & 5740 & 6092 & 6700 & 30.89 & -9.66 & -16.72 & -15.76 \\ \hline
+%%          rd73\_252 & 2835 & 1950 & 6564 & 2716 & 2716 & 4.2 & -39.28 & 58.62 & 141.68 \\ \hline
+%%          sao2\_257 & 3759 & 2274 & 2148 & 2148 & 2148 & 42.86 & 5.54 & 0 & 0 \\ \hline
+%%          sqn\_258 & 4347 & 2754 & 3332 & 3844 & 3540 & 18.56 & -28.54 & -6.24 & -5.41  \\ \hline
+%%          sym10\_262 & 11417 & 6938 & 6524 & 6524 & 6524 & 42.86 & 5.97 & 0 & 0  \\ \hline
+%%          sym9\_148 & 12509 & 8408 & 7148 & 7148 & 7148 & 42.86 & 14.99 & 0 & 0  \\ \hline
+%%          sym9\_193 & 9065 & 5516 & 5180 & 5180 & 5180 & 42.86 & 6.09 & 0 & 0 \\ \hline
+%%          z4\_268 & 1897 & 1270 & 6020 & 2020 & 1948 & -2.69 & -53.39 & 67.64 & 201.58 \\ \hline
+%%    \begin{tabular}{c|c|c|c|c|c|c|c|c}
+%%      \hline {Circuit\_Name} & All\_Toffoli & Conventional\_Method & Proposed\_Method & All Toffoli vs Proposed & {All\_Toffoli\_vs\_Proposed\%} & Decreased\% & Time \\ \hline
+%%      9symml\_195                         & 10647        & 6420                 & 6084             & 4563                    & 42.86                       & 336                        & 5.23        & 66   \\ \hline
+%%      adr4\_197                           & 2905         & 1900                 & 4204             & -1299                   & -44.72                      & -2304                      & -121.26     & 951  \\ \hline
+%%      alu2\_199                           & 11235        & 6924                 & 9204             & 2031                    & 18.08                       & -2280                      & -32.93      & 8818 \\ \hline
+%%      alu3\_200                           & 7357         & 4558                 & 7364             & -7                      & -0.1                        & -2806                      & -61.56      & 5334 \\ \hline
+%%      apla\_203                           & 9541         & 5806                 & 5652             & 3889                    & 40.76                       & 154                        & 2.65        & 420  \\ \hline
+%%      clip\_206                           & 14777        & 9038                 & 8740             & 6037                    & 40.85                       & 298                        & 3.3         & 2108 \\ \hline
+%%      cm85a\_209                          & 7189         & 4390                 & 4276             & 2913                    & 40.52                       & 114                        & 2.6         & 331  \\ \hline
+%%      dc2\_222                            & 6531         & 4050                 & 4292             & 2239                    & 34.28                       & -242                       & -5.98       & 601  \\ \hline
+%%      decod\_217                          & 6881         & 4388                 & 3932             & 2949                    & 42.86                       & 456                        & 10.39       & 85   \\ \hline
+%%      dk17\_224                           & 4515         & 2754                 & 2700             & 1815                    & 40.2                        & 54                         & 1.96        & 149  \\ \hline
+%%      life\_238                           & 9667         & 5884                 & 5524             & 4143                    & 42.86                       & 360                        & 6.12        & 66   \\ \hline
+%%      misex1\_241                         & 3969         & 2520                 & 2292             & 1677                    & 42.25                       & 228                        & 9.05        & 121  \\ \hline
+%%      mlp4\_245                           & 11921        & 7382                 & 7756             & 4165                    & 34.94                       & -374                       & -5.07       & 1758 \\ \hline
+%%      rd73\_252                           & 3633         & 2406                 & 3444             & 189                     & 5.2                         & -1038                      & -43.14      & 654  \\ \hline
+%%      sao2\_257                           & 4333         & 2602                 & 2476             & 1857                    & 42.86                       & 126                        & 4.84        & 51   \\ \hline
+%%      sqn\_258                            & 5593         & 3466                 & 4388             & 1205                    & 21.54                       & -922                       & -26.6       & 621  \\ \hline
+%%      sym10\_262                          & 13363        & 8050                 & 7636             & 5727                    & 42.86                       & 414                        & 5.14        & 84   \\ \hline
+%%      sym9\_148                           & 18403        & 11776                & 10516            & 7887                    & 42.86                       & 1260                       & 10.7        & 146  \\ \hline
+%%      sym9\_193                           & 10647        & 6420                 & 6084             & 4563                    & 42.86                       & 336                        & 5.23        & 88   \\ \hline
+%%      z4\_268                             & 2583         & 1662                 & 2756             & -173                    & -6.7                        & -1094                      & -65.82      & 428 \hline
+%%    \end{tabular}
+%%    \center
+%%    \label{table-results}
+%%  \end{table*}
+
+\begin{table*}[t]
+   \center
+   \caption{Experimental Results}
+   \label{table-results}
+    \DIFaddbeginFL \scalebox{0.8}{
+      \begin{tabular}{c|c|c|c|c|c|c|c|c|c|c|c}
+        \hline
+ Circuit\_Name & Type & AllToffoli & TGates & Naive & Just$RTOF_S$ & Pairwise & Proposed & vsJust$RTOF_S$\% & vsNaive\% & vsPairwise\% & vsAllToffoli\% \\ \hline
+        cycle10\_2\_110 & MDS:2005 & 1561 & 29 & 948 & 892 & 976 & 892 & 6.28 & 5.91 & 8.61 & 42.86 \\ \hline
+        decod24-enable\_126 & MDS:2005 & 357 & 25 & 212 & 204 & 276 & 204 & 3.92 & 3.77 & 26.09 & 42.86 \\ \hline
+        hwb6\_56 & MDS:2005 & 4039 & 215 & 2748 & 2308 & 2950 & 2692 & 2.43 & 2.04 & 8.75 & 33.35 \\ \hline
+        hwb8\_115 & MDS:2005 & 30191 & 919 & 20444 & 17252 & 20006 & 20292 & 0.88 & 0.74 & -1.43 & 32.79 \\ \hline
+        rd53\_130 & MDS:2005 & 665 & 25 & 964 & 564 & 446 & 556 & 72.34 & 42.32 & -24.66 & 16.39 \\ \hline
+        mod5adder\_127 & WD:2009 & 413 & 21 & 396 & 236 & 296 & 404 & -3.39 & -2.02 & -36.49 & 2.18 \\ \hline
+        sym9\_317 & WD:2009 & 693 & 43 & 588 & 484 & 432 & 396 & 39.67 & 32.65 & 8.33 & 42.86 \\ \hline
+        rd73\_312 & WD:2009 & 679 & 45 & 1388 & 732 & 436 & 420 & 132.24 & 69.74 & 3.67 & 38.14 \\ \hline
+        mlp4\_245 & FTR:2007 & 9695 & 191 & 10140 & 8556 & 6110 & 8692 & 16.92 & 14.28 & -42.26 & 10.35 \\ \hline
+        rd73\_252 & FTR:2007 & 2835 & 111 & 5860 & 3044 & 1950 & 2940 & 95.93 & 49.83 & -50.77 & -3.7 \\ \hline
+        sao2\_257 & FTR:2007 & 3759 & 43 & 2652 & 2148 & 2274 & 2148 & 23.46 & 19 & 5.54 & 42.86 \\ \hline
+        sqn\_258 & FTR:2007 & 4347 & 91 & 3540 & 3676 & 2754 & 3708 & -4.57 & -4.75 & -34.64 & 14.7 \\ \hline
+        sym9\_148 & FTR:2007 & 12509 & 421 & 7148 & 7148 & 8408 & 7148 & 0 & 0 & 14.99 & 42.86 \\ \hline
+      \end{tabular}
+    }
+\DIFaddendFL \end{table*}
+
+ \subsection{Analysis}
+ \label{sec:exp_an}
+ The first thing that we can see is that because of the phase correction logic, the Naive method often performs
+ worse than  \DIFaddbegin \DIFadd{Pairwise}\DIFaddend , and many times worse than leaving Toffoli gates as is. This is because phase functions
+ get overly complicated, as indicated by the giant differences between the T-counts of the Naive method and the
+  \DIFaddbegin \DIFadd{Pairwise }\DIFaddend method. This method will need significant changes such as introducing the $RTOF_S$ gate in order to
+ become implementable, and indeed vsNaive shows an overwhelming advantage in favor of the Proposed method. 
+
+ These should be considered with the vsToffoli numbers, which average an improvement of T-count of 27.57\%. While
+ the advantage of the Naive method is unclear in many cases, the Proposed method is much more unambiguous in
+ its advantage over the canonical circuit. 
+
+ That being said, while for most cases the Proposed method provides a modest advantage in T-count over the
+  \DIFaddbegin \DIFadd{Pairwise }\DIFaddend method there still remain cases where it performs much poorer than the  \DIFaddbegin \DIFadd{Pairwise }\DIFaddend method, resulting
+ in an average of 8.80\% {\it gain} in T-count in the benchmarks we tested. We can see however that the performance
+ differs greatly between WD:2009, FTR:2007, and MDS:2005. As FTR:2007 does not have any uncomputation logic and
+ every gate contributes to the overall phase function, this means that its cost is the comparison between the
+ T-gates saved by implementing them in a relative phase manner, and the cost of correcting that relative phase. We
+ see that this vastly underperforms the benchmarks taken from the other two sources.
+
+ Finally, vsJust$RTOF_S$ shows only a modest contribution by the heuristic, and is many times actually detrimental
+ to the overall cost. This could be  due to the highly complicated Boolean function being implemented, and the
+ heuristic could be failing as it gets more and more into the $2^{n-1}$ region where it is unclear which direction
+ will make it simpler. 
+ 
+ Taken all together, this means that most of the optimization is dominated by the $RTOF$ replacement procedure.
+ This makes some sense: as most of the benchmarks have significant numbers of multiple control Toffoli gates, their
+ cost will be dominated by the decomposed pairs of Toffoli. Further work needs to be done to establish more
+ analytical or heuristic ways of detecting the cases that warrant additional optimization in order to efficiently
+ decide when to apply the method.
+
+
+
+%%% Local Variables:
+%%% mode: japanese-latex
+%%% TeX-master: "main"
+%%% End:
+
+ 
+\section{Conclusion}
+\label{Sec:concl}
+This paper proposed a method to convert a quantum circuit to use RTOFs instead of Toffoli, and then take care of
+the relative phase by adding extra logic. We demonstrate that while there are cases where this could reduce
+the T-count, there are also many other cases where the correcting logic adds too much to the T-count. We propose
+several methods to mitigate this, including the $RTOF_S$ gate and a heuristic method to assign inputs in order to
+simplify the overall phase function.
+
+We find experimentally that with the mitigation we find more cases where the method shows an advantage. However,
+there remain many cases where even the simplistic  \DIFaddbegin \DIFadd{Pairwise }\DIFaddend method outperforms the Proposed method. Looking
+closer at these cases, it is apparent that cases that use uncompute logic are better suited for using this method.
+This suggests that integrating this methodology into a more top to bottom approach to synthesis merits more
+investigation.
+
+
+%DIF < % This paper proposed the use of the $RTOF_S$ gate as a way of reducing the generated logic by reducing the relative
+%DIF < % phase to one state. According to experimental results, the method described in
+%DIF < % \label{Subsec:Erasing} tends to generate highly complex correcting logic, without any intervention. However, there remain many cases where even the naive Conventional method outperforms
+%DIF < % the Proposed method. Looking closer at these cases, it is apparent that cases that use uncompute logic
+%DIF < % are better suited for using this method. This suggests that integrating this methodology into a more
+%DIF < % top to bottom approach to synthesis merits more investigation.
+ \bibliographystyle{ieicetr}%
+\begin{thebibliography}{10}
+
+\bibitem{bib-circuit}
+S.~Yamashita, S.~Minato, and D.M. Miller, ``Ddmf: An efficient decision diagram
+  structure for design verification of quantum circuits under a practical
+  restriction,'' IEICE Transactions on Fundamentals of Electronics,
+  Communications and Computer Sciences, vol.E91-A, no.2, pp.3793--3802, dec\
+  2008.
+
+\bibitem{bib-gates}
+e.a. A.Barenco, C.H.~Bennett, ``Elementary gates for quantum computation,''
+  Phys. Rev. A, no.52, 1995.
+
+\bibitem{bib-mike-and-ike}
+M.A. Nielsen and I.L. Chuang, Quantum Computation and Quantum Information: 10th
+  Anniversary Edition, Cambridge University Press, 2010.
+
+\bibitem{bib-rtof}
+D.~Maslov, ``Advantages of using relative-phase toffoli gates with an
+  application to multiple control toffoli optimization,'' Physical Review A,
+  vol.93, no.1, p.022311, 2016.
+
+\bibitem{bib-margolus}
+G.~Song and A.~Klappenecker, ``The simplified toffoli gate implementation by
+  margolus is optimal,'' 2003.
+
+\bibitem{bib-qiskit}
+``Qiskit: An open-source framework for quantum computing,'' 2021.
+
+\bibitem{bib-tulip-dd}
+``Binary decision diagrams (bdds) in pure python and cython wrappers of cudd,
+  sylvan, and buddy.'' https://github.com/tulip-control/dd, 2022.
+
+\bibitem{bib-revlib}
+R.~Wille, D.~Gro{\ss}e, L.~Teuber, G.W. Dueck, and R.~Drechsler, ``{RevLib}: An
+  online resource for reversible functions and reversible circuits,'' {Int'l
+  Symp. on Multi-Valued Logic}, pp.220--225, 2008.
+\newblock {RevLib} is available at http://www.revlib.org.
+
+\bibitem{bib-wd-2009}
+R.~Wille and R.~Drechsler, ``{BDD-based synthesis of reversible logic for large
+  functions},'' Design Automation Conf., pp.270--275, 2009.
+
+\bibitem{bib-ftr-2007}
+K.~Fazel, M.~Thornton, and J.~Rice, ``{ESOP-based Toffoli Gate Cascade
+  Generation},'' Proceedings of the IEEE Pacific Rim Conference on
+  Communications, pp.206--209, 2007.
+
+\bibitem{bib-mds-2005}
+D.~Maslov, G.W. Dueck, and N.~Scott, ``{Reversible Logic Synthesis Benchmarks
+  Page},'' 2005.
+\newblock http://webhome.cs.uvic.ca/~dmaslov.
+
+\end{thebibliography}
+%
+
+\vspace{-18mm}
+
+\profile[img/clarino.pdf]{David Clarino}{received his BS EECS and BA Physics from UC Berkeley and MS from Santa Clara University. He is currently a student at the Graduate School of Information Science and Engineering, Ritsumeikan University, Shiga, Japan. His research interests include quantum circuit design and quantum circuit verification and has previously worked on SoC design verification}
+
+\vspace{-5mm}
+
+ \DIFaddbegin \profile[kuroda.pdf]{Shohei Kuroda}{received his bachelor's and master's degree from Ritsumeikan University. His research interests include quantum circuit design. 
+}
+\DIFaddend 
+
+\vspace{-5mm}
+
+\profile[Yamashita.pdf]{Shigeru Yamashita}{is a professor at the
+Department of Computer Science, College
+of Information Science and Engineering,
+Ritsumeikan University. He received
+his B.E., M.E. and Ph.D. degrees in Information
+Science from Kyoto University,
+Kyoto, Japan, in 1993, 1995 and 2001, respectively.
+His research interests include
+new types of computation and logic synthesis for them. He received
+the 2000 IEEE Circuits and Systems Society Transactions
+on Computer-Aided Design of Integrated Circuits and Systems
+Best Paper Award, SASIMI 2010 Best Paper Award, 2010 IPSJ
+Yamashita SIG Research Award, and 2010 Marubun Academic
+Achievement Award of the Marubun Research Promotion Foundation.
+He is a senior member of IEEE, and a member of IPSJ.}
+\end{document}
