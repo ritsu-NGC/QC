@@ -8,7 +8,7 @@
  http://www.revlib.org/realizations.php}. The RevLib Circuits, however, are not set up  to uncompute the input
  qubits as required, and so they are modified from their normal forms by appending any gates that only act on input
  qubits and ancilla qubits in the reverse order that they appear in the circuit.
- \begin{figure*}[ht]
+ \begin{figure}[t]
    \centering
   \begin{minipage}{0.45\textwidth}
    \centering
@@ -16,7 +16,7 @@
    \begin{subfigure}[b]{\textwidth}
      \begin{center}
         \centering
-        \scalebox{1.5} {
+        \scalebox{1.0} {
           \input{img/fig-ftr-2007}
         }
         \caption{FTR 2007}
@@ -30,7 +30,7 @@
        \begin{center}
          \centering
 
-         \scalebox{1.5} {
+         \scalebox{1.0} {
            \input{img/fig-wd-2009}
          }
          \caption{WD 2009}
@@ -39,12 +39,12 @@
      \end{subfigure}
    \end{minipage}
    \caption{Synthesis algorithms for the benchmarks}
-\end{figure*}
+\end{figure}
 
  To have a good distribution of circuits, we take circuits generated with the methods from
  ~\cite{bib-wd-2009} (WD:2009), ~\cite{bib-ftr-2007} (FTR:2007), and ~\cite{bib-mds-2005} (MDS:2005).
  FTR:2007 is an Exclusive Sum of Products (ESOP) based method that cascades the ESOP terms on the
- output qubits, and implements each product term as an Multiple Polarity Multiple Control Toffoli (MPMCT)
+ output qubits, and implements each product term as an MPMCT
  gate. This is shown in Fig~\ref{fig-ftr-2007}. As such, there is no uncompute logic and every single
  gate contributes to the phase function. These are chosen to measure the contribution of the phase
  correction logic, as well as its performance under reasonably complicated phase functions. WD:2009 is
@@ -55,7 +55,8 @@
  from which collection is denoted on the graph.
 
  Additionally, while we used examples consisting only of NOT, CNOT, and Toffoli gates (NCT), there are very
- within our chosen benchmark set, we also see benchmarks that use MPMCT gates. To be able to use these, we
+ few of those within our chosen benchmark set. Within our benchmarks, we see many that use MPMCT gates.
+ To be able to apply our method to these circuits with MPMCT gates, we
  implemented the decomposition method for MPMCT introduced in ~\cite{bib-rtof} to decompose
  MPMCT gates from the benchmarks in RevLib ~\cite{bib-revlib} into a combination of multiple RTOFs. As the
  original algorithm is formulated generally, we use a special instance of it here that utilizes the specific
