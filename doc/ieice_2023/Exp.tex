@@ -74,11 +74,11 @@
 
 The numbers from the experiments in Table~\ref{table-results} are as follows:
  \begin{itemize}[noitemsep,topsep=10pt]
- \item {\it AllToffoli}, which describe the base T gate cost of the Clifford+T Toffoli implementation
+ \item {\it AllToffoli}, which describe the base T gate cost of the Clifford+T Toffoli implementation i.e. the All-Toffoli case
  \item {\it Pairwise}, which describes a naive implementation where only the Toffoli gates that act on non-output
    qubits are replaced by $RTOF_S$ in the circuit (i.e., only the ones that can be canceled out by a balancing
    $RTOF^{\dagger}$)
- \item {\it Naive}, which is the method described in ~\ref{Subsec:Erasing}
+ \item {\it Existing}, which is the method described in ~\ref{Subsec:Erasing}
  \item {\it Just$RTOF_S$}, which fixes all $RTOF_S$ to use the (a) assignment in Sec.~\ref{Subsec:alt-rtof}
  \item {\it Proposed}, which describes the methodology in this paper using the $RTOF_S$ .
  \end{itemize}

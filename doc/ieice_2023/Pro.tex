@@ -52,7 +52,7 @@ Hereafter, we will use the phrase ``phase function/added phase function \emph{at
 \end{figure}
 \begin{table*}[ht]
   \begin{center}
-\caption{Calculating the Phase Function for Fig.~\ref{sample}. using the Naive Method}
+\caption{Calculating the Phase Function for Fig.~\ref{sample}. using the Existing Method}
 \label{table-sample}
 \hspace*{-0.5cm}
 \input{img/table-sample}
@@ -64,7 +64,7 @@ Hereafter, we will use the phrase ``phase function/added phase function \emph{at
    \scalebox{0.9} {
      \input{img/sample_qc_corr}
    }
-    \caption{The transformed Fig.~\ref{sample} using the Naive Method}
+    \caption{The transformed Fig.~\ref{sample} using the Existing Method}
     \label{sample-qc-corr}
   \end{center}
    \vspace*{-0.5cm}
@@ -87,40 +87,20 @@ in it that we will need to address before proposing the full algorithm.
 \item[6] Should no $f_{i,j}(x)$ be found, a circuit implementing the remaining $F_{\frac{\pi}{2}}, F_\pi, F_{\frac{3\pi}{2}}$ not found is synthesized to drive the appropriate $S$-gates on an ancilla qubit and prepended to the circuit. These act on ancilla bits $p_0,p_1,p_2$, respectively, such that their final state values are $\ket{0}$. Collectively, these ancilla bits create the state $e^{-iP_{\theta}(x)}\ket{000}$, which, when added to the system with the original set of qubits $e^{iP_{\theta}(x)}\ket{\psi}$, erases the relative phase $e^{-iP_{\theta}(x)}$.
 \end{itemize}
 
-We illustrate the above method using an example
-
-%% \begin{example}
-
-%%   The generated circuit is shown in in Fig ~\ref{sample-qc-corr}. The T-gate cost of this is 104 compared to the 98
-%%   in the naive case, resulting in gain of 6 T gates. We can see from Table ~\ref{table-sample} that the phase
-%%   functions are complicated, and on top of that, both $F_{\frac{\pi}{2}}$ and $F_{\frac{3\pi}{2}}$,both functions
-%%   depending on 3 variables, have to be implemented. As Fig ~\ref{sample-qc-corr} shows, the correction logic can
-%%   match or even dwarf the circuit itself. In the next section, we can simplify this significantly with the
-%%   introduction of different forms of the RTOF. 
-
-%% \end{example}
+Hereafter we will refer to this method as the \emph{Existing method}. We illustrate it using Example~\ref{ex-table}.
 \begin{example}
   \label{ex-table}
   %read vertically e.g. for a vertical $0000$,
   %we have $\ket{0}_{q_1}\ket{0}_{q_2}\ket{0}_{q_3},\ket{0}_{f}$.
-  We transform the circuit in Fig~\ref{sample} using the above method.
+  We transform the circuit in Fig~\ref{sample} using the Existing method.
   Table \ref{table-sample} shows the process of calculating the Boolean
-  and phase functions. Each of the cells shows the truth values of the functions $f_{i,j}(x)$ at the labeled gate $g_i$, starting from $init$, where $f_{i,j}(x)=x_j$.
+  and phase functions. Each of the cells shows the truth values of the functions $f_{i,j}(x)$ at the labeled gate $g_i$, as a one hot string, denoting its value from $x=000,x=001,\cdots,x=111$, from left to right. We starting from $init$, where $f_{i,j}(x)=x_j$.
 
-  We express the total phase functions at $g_i$ as a one hot string, with values, from left to right $f_{i,j}(x=0),\cdots,f_{i,j}(x=2^n-1)$. This means that, for example,  $00010001$ expresses $f_{i,j}(x)=x_1 \cdot x_2$.
+  We start by calculating the action of $g_1$ on the phase functions. The CNOT gate acts on $q_1$ and now implements the function $f_{1,1}(x) = x_0 \oplus x_1$ such that $q_1 = \ket{x_0 \oplus x_1}$. We adjust the $q_1$ line in the $g_1$ cell to reflect this function. Note that we do not calculate the added phase here; this is because its contribution will be canceled by its corresponding uncomputation gate $g_{20}$. We do the same for $g_2$ and $g_3$.
 
-  We additionally represent the added phase functions at $g_i$ as a one hot string
-  with each digit being inside $\{0, \frac{\pi}{2}, \pi, \frac{3\pi}{2}\}$, following the same manner
-  as the Boolean functions in the previous paragraph. This means that, for example, $000\frac{\pi}{2}000\frac{\pi}{2}$, the added phase function at $g_4$ in
-  Table~\ref{table-sample}, denotes a relative phase of $\frac{\pi}{2}$ on the $\ket{011}$ and $\ket{111}$ states, with 0 phase everywhere else.
+  Now for $g_4$, we see that it acts on the output bit $f$. Just like our calculation for $g_1$, we now calculate the function $f_{4,f}(x) = x_1 x_2$, and update the $f$ line in the $g_4$ cell accordingly. Additionally, we calculate the added phase function at $g_4$, which is $P(x)=\frac{\pi}{2}(x_1 \cdot x_2)$. We depict it in an analogous one hot encoding to the Boolean functions, this time with each digit having possible values $\{0, \frac{\pi}{2}, \pi, \frac{3\pi}{2}\}$.
 
-  However, there are some simplifications used here. First, only the added phase function for gates $g_i$ acting on the output qubits is
-  added to the total added phase function. This is because we assume that any phase accumulated on the non-output qubits can be reversed later by
-  replacing any uncomputation logic using the $RTOF^{\dagger}$ gate. Therefore, only cells for Toffoli gates that
-  manipulate the output qubit, such as $g_4$, are explicitly done. Second, the table only shows calculation up to
-  the dotted line in the circuit. The gates thereafter are only uncomputation gates, and thus their result is
-  not important to the contribution of the overall phase function because they only reverse the effects of earlier
-  gates.
+  We repeat the process for all the gates until we end up with a total added phase function of $P(x)=\frac{\pi}{2}(\overline(x_0) \overline{x_1} x_2) + \frac{3\pi}{2} (\overline(x_0)  x_1  \overline{x_2} + x_0 \overline{x_1} \overline{x_2} + x_0 x_1 x_2$ for $F_{\frac{\pi}{2}}= \overline(x_0) \overline{x_1} x_2$ and $F_{\frac{3\pi}{2}}=\overline(x_0)  x_1  \overline{x_2} + x_0 \overline{x_1} \overline{x_2} + x_0 x_1 x_2$.
 
   We then search the circuit for the phase function for $\frac{\pi}{2}$, comparing it to the logic function
   ($\ket{0}$ row) in each column of Table~\ref{table-sample}, and fail to find it there. Therefore we generate a
@@ -250,10 +230,10 @@ Lines 6-12 describe the process for calculating the phase functions. Here, we fi
 
 \begin{figure*}[t]
  \begin{center}
-   \scalebox{1.0} {
+   \scalebox{0.8} {
      \input{img/proposed_qc}
   } 
-   \caption{The circuit Fig.~\ref{sample} transformed using the Proposed Method}
+   \caption{The circuit from Fig.~\ref{sample} transformed using the Proposed Method}
     \label{sample-new}
   \end{center}
 \end{figure*}
@@ -268,16 +248,6 @@ Lines 6-12 describe the process for calculating the phase functions. Here, we fi
 
   Completing the example, we can see that the resulting phase function is merely $(F_{\frac{\pi}{2}} = 0, F_{\pi} =, \bar{x_2} \cdot x_1, F_{\frac{3\pi}{2}})$, which can be implemented with a single Toffoli gate with a negated input. We thus synthesize the Toffoli gate with negated input and set its target bit to the ancilla $p_2$. We then apply two $S$ gates here and repeat the same Toffoli gate to uncompute the states.
 
-  The T count thus goes from 104 in the existing method and 98 in the naive case, to 64, a savings of 40 and 34 gates respectively.
+  The T count thus goes from 104 in the Existing method and 98 in the All-Toffoli case, to 64, a savings of 40 and 34 gates respectively.
 \end{example}
 
-%% \begin{figure*}[btp]
-%%   %\begin{center}
-%%   \begin{minipage}[b]{0.45\linewidth}
-%%     \centering
-%%     \includegraphics[width=6cm]{img/decomp.pdf}
-%%     \caption{Decomposition of a MPMCT gate into multiple Toffoli gates with an ancilla}
-%%     \label{decomp}
-%%   \end{minipage}
-%%   %\end{center}
-%% \end{figure*}

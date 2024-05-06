@@ -13,7 +13,7 @@ Clifford+T~\cite{bib-gates} basis gate set).
 As qubits are famously prone to error and perturbation, it is often useful to consider a
 {\it fault-tolerant} implementation of quantum computation, one which could detect and correct
 errors~\cite{bib-mike-and-ike}. Unfortunately, in the fault-tolerant paradigm, T-gates and their
-inverse the $T^{\dagger}$ incur much
+inverse the $T^{\dagger}$ gates incur much
 higher cost than other gate types. Therefore, decreasing the number of T-gates is a
 major design consideration when implementing physically realizable quantum computing. The number of
 these T-gates, in addition to that of their inverse $T^{\dagger}$, is called the \emph{T-count}.
@@ -29,7 +29,7 @@ Toffoli gate using pairs of RTOFs that are inverses of each other.
 
 In this work\footnote{Previous versions of this paper were presented at ISMVL 2023 and RC 2022}, we observe that
 because RTOFs introduce phases of $\{\frac{\pi}{2},\pi,\frac{3\pi}{2}\}$, their phases can be erased by applying
-Clifford $S$ and $S^{\dagger}$ gates appropriately. We propose a post-synthesis step replacing all Toffoli gates
+Clifford $S$ and $S^{\dagger}$ gates appropriately, which can drive phases without increasing the T-count. We propose a post-synthesis step replacing all Toffoli gates
 with RTOFs, and then try to erase the added relative phases by adding logic to drive appropriate $S$ and $S^{\dagger}$
 gates. We identify several cases where Toffoli gates can be replaced by RTOFs without increasing T-count in this manner, and
 extrapolate the more general principle behind this.
@@ -38,11 +38,11 @@ extrapolate the more general principle behind this.
 \noindent {\bf Our Contribution.} 
 \begin{itemize}[noitemsep,topsep=5pt]
 \item A post-synthesis framework to replace Toffoli gates with RTOF gates in quantum Boolean circuits and generate
-  logic to correct their phase.
-\item Introduction of a concept called {\it phase functions} to track the relative phase and assist in the
-  synthesis of the phase correction logic.
+  logic to correct their phase
+%% \item Introduction of a concept called {\it phase functions} to track the relative phase and assist in the
+%%   synthesis of the phase correction logic
 \item Introduction of a variant of the RTOF, which introduces only a relative phase of $\pi$ on the $\ket{101}$
-  state. This simplifies the above procedures to correct the phase.
+  state. This simplifies the above procedures to correct the phase
 \item Introduction of a heuristic method of assigning inputs to the RTOF in order to simplify the phase function
 \end{itemize}
 
@@ -51,9 +51,9 @@ to understand this paper. Then, Section~\ref{Sec:previous} explains
 our original idea how to utilize RTOFs to reduce the T-count  
 of quantum Boolean circuits~\cite{bib-sousai}. After introducing 
 our original idea, Section~\ref{Sec:proposed} proposes our new variant 
-of the RTOF with a concrete algorithm to optimize the T-count of quantum
+of the RTOF with an algorithm to optimize the T-count of quantum
 Boolean circuits. Our experimental results 
 in Section~\ref{Sec:exp} confirm that our method can indeed reduce
-the T-count of quantum Boolean circuits. Finally
+the T-count of quantum Boolean circuits in certain cases that we identify. Finally
 Section~\ref{Sec:concl} concludes the paper with our future work.  
 
