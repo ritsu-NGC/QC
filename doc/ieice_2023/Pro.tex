@@ -44,7 +44,8 @@ Hereafter, we will use the phrase ``phase function/added phase function \emph{at
 
 \begin{figure}[t]
   %\includegraphics[width=1.0\linewidth]{img/sample.eps}
-  \scalebox{1.0}{
+  \hspace{-4mm}
+  \scalebox{0.9}{
     \input{img/sample}
   }
   \captionof{figure}{Input: a circuit consisting of Toffoli gates.}
@@ -60,7 +61,7 @@ Hereafter, we will use the phrase ``phase function/added phase function \emph{at
 \end{table*}
 
 \begin{figure*}[t]
- \begin{center}
+  \begin{center}
    \scalebox{0.9} {
      \input{img/sample_qc_corr}
    }
@@ -96,7 +97,7 @@ Hereafter we will refer to this method as the \emph{Existing method}. We illustr
   Table \ref{table-sample} shows the process of calculating the Boolean
   and phase functions. Each of the cells shows the truth values of the functions $f_{i,j}(x)$ at the labeled gate $g_i$, as a one hot string, denoting its value from $x=000,x=001,\cdots,x=111$, from left to right. We starting from $init$, where $f_{i,j}(x)=x_j$.
 
-  We start by calculating the action of $g_1$ on the phase functions. The CNOT gate acts on $q_1$ and now implements the function $f_{1,1}(x) = x_0 \oplus x_1$ such that $q_1 = \ket{x_0 \oplus x_1}$. We adjust the $q_1$ line in the $g_1$ cell to reflect this function. Note that we do not calculate the added phase here; this is because its contribution will be canceled by its corresponding uncomputation gate $g_{20}$. We do the same for $g_2$ and $g_3$.
+  We start by calculating the action of $g_1$ on the phase functions. The CNOT gate acts on $q_1$ and now implements the function $f_{1,1}(x) = x_0 \oplus x_1$ such that $q_1 = \ket{x_0 \oplus x_1}$. We adjust the $q_1$ line in the $g_1$ cell to reflect this function. Note that we do not calculate the added phase here; this is because its contribution will be canceled by its corresponding uncomputation gate $g_{21}$. We do the same for $g_2$ and $g_3$.
 
   Now for $g_4$, we see that it acts on the output bit $f$. Just like our calculation for $g_1$, we now calculate the function $f_{4,f}(x) = x_1 x_2$, and update the $f$ line in the $g_4$ cell accordingly. Additionally, we calculate the added phase function at $g_4$, which is $P(x)=\frac{\pi}{2}(x_1 \cdot x_2)$. We depict it in an analogous one hot encoding to the Boolean functions, this time with each digit having possible values $\{0, \frac{\pi}{2}, \pi, \frac{3\pi}{2}\}$.
 
