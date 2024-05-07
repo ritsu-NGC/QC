@@ -10,7 +10,7 @@
  qubits and ancilla qubits in the reverse order that they appear in the circuit.
  \begin{figure}[t]
    \centering
-  \begin{minipage}{0.45\textwidth}
+  \begin{minipage}{0.22\textwidth}
    \centering
 
    \begin{subfigure}[b]{\textwidth}
@@ -24,7 +24,8 @@
      \end{center}
     \end{subfigure}
   \end{minipage}
-   \begin{minipage}{0.45\textwidth}
+  \hspace{2mm}
+  \begin{minipage}{0.22\textwidth}
    \centering
      \begin{subfigure}[b]{\textwidth}
        \begin{center}
@@ -52,20 +53,22 @@
  like Fig~\ref{fig-wd-2009} with many compute/uncompute pairs. This is chosen to demonstrate the
  contribution of the pairwise replace logic we described in our algorithm. MDS:2005 is a database of
  mostly hand-designed circuits. Each of them have a unique set of characteristics. Which circuit comes
- from which collection is denoted on the graph.
+ from which collection is denoted on in Table~\ref{table-results}.
 
  Additionally, while we used examples consisting only of NOT, CNOT, and Toffoli gates (NCT), there are very
- few of those within our chosen benchmark set. Within our benchmarks, we see many that use MPMCT gates.
+ few of those within our chosen benchmark set. Within our benchmarks, we see many that use Multi-Polarity Multiple Control (MPMCT) gates.
  To be able to apply our method to these circuits with MPMCT gates, we
  implemented the decomposition method for MPMCT introduced in ~\cite{bib-rtof} to decompose
  MPMCT gates from the benchmarks in RevLib ~\cite{bib-revlib} into a combination of multiple RTOFs. As the
  original algorithm is formulated generally, we use a special instance of it here that utilizes the specific
  RTOF that we have defined in Fig~\ref{rtof}. By construction this circuit already introduces the necessary
  gates to uncompute any effects on input or ancilla qubits, so that benchmarks such as those produced by FTR
- will incur no additional logic. We also use the clean-ancilla version of the formulation, which has fewer
+ will incur no additional logic. We also use the clean-ancilla version of the formulation, which requires an ancilla
+ initialized to the $\ket{0}$ state (we see an example of it in Example~\ref{ex-table} which used $a_0$), This has the
+ advantage of needing fewer
  T-gates. Our goal here is to demonstrate what sort of ceiling our method can produce. As noted in ~\cite{bib-rtof},
  while this method does not guarantee optimal T-gate count for a given MPMCT gate, it does nonetheless offer
- a clear advantage. For the purposes of our comparisons, this is sufficiently effective. Additionally, as noted
+ a clear advantage in T-count over an exactly implemented Toffoli in these instances. For the purposes of our comparisons, this is sufficiently effective. Additionally, as noted
  before, the algorithm in ~\cite{bib-rtof} does not take into consideration depth or ancilla qubits, and assumes
  that the fault-tolerant implementation cost of the T-gate will dominate the overall calculation. Therefore no
  attempt is made to minimize either the depth or the number of ancilla qubits used in decomposing MPMCT gates
@@ -77,7 +80,7 @@ The numbers from the experiments in Table~\ref{table-results} are as follows:
  \item {\it AllToffoli}, which describe the base T gate cost of the Clifford+T Toffoli implementation i.e. the All-Toffoli case
  \item {\it Pairwise}, which describes a naive implementation where only the Toffoli gates that act on non-output
    qubits are replaced by $RTOF_S$ in the circuit (i.e., only the ones that can be canceled out by a balancing
-   $RTOF^{\dagger}$)
+   $RTOF_S^{\dagger}$)
  \item {\it Existing}, which is the method described in ~\ref{Subsec:Erasing}
  \item {\it Just$RTOF_S$}, which fixes all $RTOF_S$ to use the (a) assignment in Sec.~\ref{Subsec:alt-rtof}
  \item {\it Proposed}, which describes the methodology in this paper using the $RTOF_S$ .
@@ -87,7 +90,7 @@ The numbers from the experiments in Table~\ref{table-results} are as follows:
  \begin{itemize}[noitemsep,topsep=10pt]
  \item {\it vsToffoli} is $(AllToffoli - Proposed) / AllToffoli$ i.e. this measures the effect of doing the
    proposed method vs. not doing anything at all.
- \item {\it vsNaive} is $(Naive - Proposed) / Naive$ and measures the effectiveness of introducing the
+ \item {\it vsExisting} is $(Existing - Proposed) / Existing$ and measures the effectiveness of introducing the
    $RTOF_S$ gate and its corresponding reassignments
  \item {\it vsJust$RTOF_S$} is $(JustRTOF_S - Proposed) / JustRTOF_S$ and is meant to measure the effectiveness of
    the heuristic introduced in Sec. ~\ref{Subsec:alt-rtof} by comparing the Proposed method to merely introducing
@@ -161,7 +164,7 @@ The numbers from the experiments in Table~\ref{table-results} are as follows:
    \scalebox{0.8}{
       \begin{tabular}{c|c|c|c|c|c|c|c|c|c|c|c}
         \hline
- Circuit\_Name & Type & AllToffoli & TGates & Naive & Just$RTOF_S$ & Pairwise & Proposed & vsJust$RTOF_S$\% & vsNaive\% & vsPairwise\% & vsAllToffoli\% \\ \hline
+ Circuit\_Name & Type & AllToffoli & TGates & Existing & Just$RTOF_S$ & Pairwise & Proposed & vsJust$RTOF_S$\% & vsExistinge\% & vsPairwise\% & vsAllToffoli\% \\ \hline
         cycle10\_2\_110 & MDS:2005 & 1561 & 29 & 948 & 892 & 976 & 892 & 6.28 & 5.91 & 8.61 & 42.86 \\ \hline
         decod24-enable\_126 & MDS:2005 & 357 & 25 & 212 & 204 & 276 & 204 & 3.92 & 3.77 & 26.09 & 42.86 \\ \hline
         hwb6\_56 & MDS:2005 & 4039 & 215 & 2748 & 2308 & 2950 & 2692 & 2.43 & 2.04 & 8.75 & 33.35 \\ \hline
@@ -181,14 +184,14 @@ The numbers from the experiments in Table~\ref{table-results} are as follows:
 
  \subsection{Analysis}
  \label{sec:exp_an}
- The first thing that we can see is that because of the phase correction logic, the Naive method often performs
+ The first thing that we can see is that because of the phase correction logic, the Existing method often performs
  worse than Pairwise, and many times worse than leaving Toffoli gates as is. This is because phase functions
- get overly complicated, as indicated by the giant differences between the T-counts of the Naive method and the
+ get overly complicated, as indicated by the giant differences between the T-counts of the Existing method and the
  Pairwise method. This method will need significant changes such as introducing the $RTOF_S$ gate in order to
- become implementable, and indeed vsNaive shows an overwhelming advantage in favor of the Proposed method. 
+ become implementable, and indeed vsExisting shows an overwhelming advantage in favor of the Proposed method. 
 
  These should be considered with the vsToffoli numbers, which average an improvement of T-count of 27.57\%. While
- the advantage of the Naive method is unclear in many cases, the Proposed method is much more unambiguous in
+ the advantage of the Existing method is unclear in many cases, the Proposed method is much more unambiguous in
  its advantage over the canonical circuit. 
  
  That being said, while for most cases the Proposed method provides a modest advantage in T-count over the

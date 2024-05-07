@@ -13,7 +13,7 @@
 \section{Reducing T-Count by Replacing with the $RTOF$}
 \label{Sec:previous}
 To explain our method, first we need to introduce some terminology
-to analyze the added phases by T (T$^{\dagger}$) and S (S$^{\dagger}$)
+to analyze the added phases by T- and S-
 gates.
 
 
@@ -30,7 +30,7 @@ We use this in the following definition that is used in our proposed method.
 \begin{displaymath}
   %   F_\theta(X)= 1 \text{ if } (P_\theta(x) = \theta), \  0 \text{ otherwise.}
   %   F_\theta(x)= \theta \mbox{ if }  (P(x) = \theta), \  0 \mbox{ otherwise.}
-      P_\theta(x)= \theta \mbox{ if }  (F(x) = 1), \  0 \mbox{ otherwise.}
+      P(x)= \theta \mbox{ if }  (F_{\theta}(x) = 1)
 \end{displaymath}
 \end{definition}
 
@@ -58,12 +58,13 @@ Hereafter, we will use the phrase ``phase function/added phase function \emph{at
 \hspace*{-0.5cm}
 \input{img/table-sample}
   \end{center}
+  \vspace{-5mm}
 \end{table*}
 
 \begin{figure*}[t]
   \begin{center}
    \scalebox{0.9} {
-     \input{img/sample_qc_corr}
+     \input{img/sample_qc_corr2}
    }
     \caption{The transformed Fig.~\ref{sample} using the Existing Method}
     \label{sample-qc-corr}
@@ -82,10 +83,10 @@ in it that we will need to address before proposing the full algorithm.
 \begin{itemize}[noitemsep,topsep=0pt]
 \item[1] Each Toffoli gate is replaced with an $RTOF$ gate, unless it is uncomputation logic, in which case it is replaced with an $RTOF^{\dagger}$ gate.
 \item[2] Calculate $F_{\frac{\pi}{2}}, F_\pi, F_{\frac{3\pi}{2}}$, the phase functions for the relative phases introduced by the previous step.
-\item[3] For each gate $g_i$, calculate the Boolean logic function $f_{i,j}(x)$ at its target bit $q_j$ after applying $g_i$, where $i$ is an index we use to iterate through the gates, $x \in {0,1}^n$, and $n$ is the number of input qubits. We then save $f_{i,j}(x)$ for later use.
+\item[3] For each gate $g_i$, calculate the Boolean logic function $f_{i,j}(x)$ at its target bit $q_j$ after applying $g_i$, where $i$ is an index we use to iterate through the gates, $x \in \{0,1\}^n$, $j$ is an index for the qubit, and $n$ is the number of input qubits. We then save $f_{i,j}(x)$ for later use.
 \item[4] Once we have calculated all $f_{i,j}(x)$, search the circuit for any $f_{i,j}(x)$ that is identical to one of $F_{\frac{\pi}{2}}, F_\pi, F_{\frac{3\pi}{2}}$.
-\item[5] For every such $f_{i,j}(x)$ found, the appropriate number of S gates are then applied to the location where the $F_{\theta}$ it is associated with is realized e.g. if $f_1$ = $F_{\frac{\pi}{2}}$, then a single S gate is applied to the target bit of $g_1$, which then drives the S gate according to $F_{\frac{\pi}{2}}$. We subsequently remove this $F_{\theta}$ from further searches.
-\item[6] Should no $f_{i,j}(x)$ be found, a circuit implementing the remaining $F_{\frac{\pi}{2}}, F_\pi, F_{\frac{3\pi}{2}}$ not found is synthesized to drive the appropriate $S$-gates on an ancilla qubit and prepended to the circuit. These act on ancilla bits $p_0,p_1,p_2$, respectively, such that their final state values are $\ket{0}$. Collectively, these ancilla bits create the state $e^{-iP_{\theta}(x)}\ket{000}$, which, when added to the system with the original set of qubits $e^{iP_{\theta}(x)}\ket{\psi}$, erases the relative phase $e^{-iP_{\theta}(x)}$.
+\item[5] For every such $f_{i,j}(x)$ found, the appropriate number of S-gates are then applied to the location where the $F_{\theta}$ it is associated with is realized e.g. if $f_1$ = $F_{\frac{\pi}{2}}$, then a single S-gate is applied to the target bit of $g_1$, which then drives the S-gate according to $F_{\frac{\pi}{2}}$. We subsequently remove this $F_{\theta}$ from further searches.
+\item[6] Should no $f_{i,j}(x)$ be found, a circuit implementing the remaining $F_{\frac{\pi}{2}}, F_\pi, F_{\frac{3\pi}{2}}$ not found is synthesized to drive the appropriate S-gates on an ancilla qubit and prepended to the circuit. These act on ancilla bits $p_0,p_1,p_2$, respectively, such that their final state values are $\ket{0}$. Collectively, these circuits create the state $e^{-i(Px)}\ket{000}$, which, when appended to the system with the original set of qubits $e^{iP(x)}\ket{\psi}$, erases the relative phase $e^{-iP(x)}$.
 \end{itemize}
 
 Hereafter we will refer to this method as the \emph{Existing method}. We illustrate it using Example~\ref{ex-table}.
@@ -95,28 +96,26 @@ Hereafter we will refer to this method as the \emph{Existing method}. We illustr
   %we have $\ket{0}_{q_1}\ket{0}_{q_2}\ket{0}_{q_3},\ket{0}_{f}$.
   We transform the circuit in Fig~\ref{sample} using the Existing method.
   Table \ref{table-sample} shows the process of calculating the Boolean
-  and phase functions. Each of the cells shows the truth values of the functions $f_{i,j}(x)$ at the labeled gate $g_i$, as a one hot string, denoting its value from $x=000,x=001,\cdots,x=111$, from left to right. We starting from $init$, where $f_{i,j}(x)=x_j$.
+  and phase functions. Each of the cells shows the truth values of the functions $f_{i,j}(x)$ at the labeled gate $g_i$, as a one hot string, denoting the value $f_{i,j}(x=000),f_{i,j}(x=001),\cdots,f_{i,j}(x=111)$, from left to right. We start from $init$, where $f_{0,j}(x)=x_j$ and $f_{0,3}=0$.
 
-  We start by calculating the action of $g_1$ on the phase functions. The CNOT gate acts on $q_1$ and now implements the function $f_{1,1}(x) = x_0 \oplus x_1$ such that $q_1 = \ket{x_0 \oplus x_1}$. We adjust the $q_1$ line in the $g_1$ cell to reflect this function. Note that we do not calculate the added phase here; this is because its contribution will be canceled by its corresponding uncomputation gate $g_{21}$. We do the same for $g_2$ and $g_3$.
+  We start by calculating the action of $g_1$. The CNOT gate acts on $q_1$ and now implements the function $f_{1,1}(x) = x_0 \oplus x_1$ such that $q_1 = \ket{x_0 \oplus x_1}$. We adjust the $q_1$ line in the $g_1$ cell to reflect this function. We do the same for $g_2$ and $g_3$, which are Toffoli gates. Note that we do not calculate the added phase here; this is because their contribution to the total added phase function will be canceled by its corresponding uncomputation gates $g_{20}$ and $g_{19}$ respectively. 
 
-  Now for $g_4$, we see that it acts on the output bit $f$. Just like our calculation for $g_1$, we now calculate the function $f_{4,f}(x) = x_1 x_2$, and update the $f$ line in the $g_4$ cell accordingly. Additionally, we calculate the added phase function at $g_4$, which is $P(x)=\frac{\pi}{2}(x_1 \cdot x_2)$. We depict it in an analogous one hot encoding to the Boolean functions, this time with each digit having possible values $\{0, \frac{\pi}{2}, \pi, \frac{3\pi}{2}\}$.
+  Now for $g_4$, we see that it acts on the output bit $q_3$. Just like our calculation for $g_1$, we now calculate the function $f_{4,3}(x) = x_1 x_2$, and update the $q_3$ line in the $g_4$ cell accordingly. Additionally, we calculate the added phase function at $g_4$, which is $P(x)=\frac{\pi}{2}(x_1 \cdot x_2)$. We depict it in an analogous one hot encoding to the Boolean functions, this time with each digit having possible values $\{0, \frac{\pi}{2}, \pi, \frac{3\pi}{2}\}$.
 
   We repeat the process for all the gates until we end up with a total added phase function of $P(x)=\frac{\pi}{2}(\overline(x_0) \overline{x_1} x_2) + \frac{3\pi}{2} (\overline(x_0)  x_1  \overline{x_2} + x_0 \overline{x_1} \overline{x_2} + x_0 x_1 x_2$ for $F_{\frac{\pi}{2}}= \overline(x_0) \overline{x_1} x_2$ and $F_{\frac{3\pi}{2}}=\overline(x_0)  x_1  \overline{x_2} + x_0 \overline{x_1} \overline{x_2} + x_0 x_1 x_2$.
 
-  We then search the circuit for the phase function for $\frac{\pi}{2}$, comparing it to the logic function
-  ($\ket{0}$ row) in each column of Table~\ref{table-sample}, and fail to find it there. Therefore we generate a
-  phase correction element. Here we use Multiple-Polarity Multiple-Control Toffoli (MPMCT) gates to implement logic, which
-  are generalized Toffoli gates that take multiple inputs, and allow the function to implement negations on the inputs.
-  The phase correction element is generated with several MPMCT gates with their target bits set to $p_1$. We then apply
-  an S-gate here and then the same set of MPMCT gates in reverse on $p_1$ in order to uncompute the output.
+  We then search the circuit for the phase function for $F_{\frac{\pi}{2}}$, comparing it $q_3$ in each column of Table~\ref{table-sample}, and fail to find it there. Therefore we generate a
+  phase correction element. The phase correction element is generated and set to act on $p_1$, while using an ancilla $a_0$. We then apply
+  an S-gate here and then the same set of gates' inverses in reverse in order to uncompute the output. 
 
-  We repeat the search again for $\frac{3\pi}{2}$, fail to find it again, and again append an
-  appropriate phase correction element, this time acting on $p_3$ and applying three S-gates.
+  We repeat the search again for $F_{\frac{3\pi}{2}}$, fail to find it again, and again prepend an
+  appropriate phase correction element, this time acting on $p_3$ and applying three S-gates. 
 
-  The generated circuit is shown in in Fig ~\ref{sample-qc-corr}. The T-gate cost of this is 104 compared to the 98
-  in the naive case, resulting in gain of 6 T gates. We can see from Table ~\ref{table-sample} that the phase
-  functions are complicated, and on top of that, both $F_{\frac{\pi}{2}}$ and $F_{\frac{3\pi}{2}}$,both functions
-  depending on 3 variables, have to be implemented. As Fig ~\ref{sample-qc-corr} shows, the correction logic can
+  The generated circuit is shown in in Fig ~\ref{sample-qc-corr}. The phase correction element for $F_{\frac{\pi}{2}}$ is denoted by the dotted box labeled $F_{\frac{\pi}{2}}$. Similarly, the phase correction element for $F_{\frac{3\pi}{2}}$ is denoted by the dashed box labeled $F_{\frac{3\pi}{2}}$. The two of them together use 12 Toffoli gates. The cost of the original circuit, with 14 Toffoli gates. Each of these takes 7 T-gates to implement, which gives us a T-count of 98. With the circuit in Figure~\ref{sample-qc-corr}, we instead have 26 RTOFs. Since it takes 4 T-gates to implement an RTOF, the transformation thus has a T-count of 104, resulting in gain of 6 T-gates.
+
+  We can see from Table ~\ref{table-sample} that the phase
+  functions are complicated, and on top of that, both $F_{\frac{\pi}{2}}$ and $F_{\frac{3\pi}{2}}$ depend on 3 variables,
+  have to be implemented using T-gates. As Fig ~\ref{sample-qc-corr} shows, the correction logic can
   match or even dwarf the circuit itself. In the next section, we can simplify this significantly with the
   introduction of different forms of the RTOF. 
 \end{example}
@@ -148,15 +147,15 @@ Hereafter we will refer to this method as the \emph{Existing method}. We illustr
 
 \subsection{Simplifying the Phase Function}
 \label{Subsec:alt-rtof}
-As we will see in Section \ref{Sec:exp}, juggling three different phase functions results in highly complicated phase correction logic. To remedy this shortcoming, in lieu of using the RTOF as a base element, the paper instead proposes the $RTOF_S$ gate, depicted in Fig~\ref{rtofs_sym}. This gate incorporates the $S$ and $S^{\dagger}$ gates into the gate itself to erase the relative phases on the $\ket{110}$ and $\ket{111}$ states, creating a version of the Margolus gate ~\cite{bib-margolus} that only has a $\pi$ relative phase on the $\ket{101}$ state (note that in this notation, $RTOF_S^{\dagger}$ is denoted by $S^{\dagger}$). This makes calculating the phase function easier and possibly reduces the cost of the logic to return the phase.
+As we will see in Section \ref{Sec:exp}, correcting for three different added phase functions results in highly complicated phase correction logic. To remedy this shortcoming, in lieu of using the RTOF as a base element, the paper instead proposes the $RTOF_S$ gate, depicted in Fig~\ref{rtofs_sym}. This gate incorporates the S and S$^{\dagger}$ gates into the gate itself to erase the relative phases on the $\ket{110}$ and $\ket{111}$ states, creating a version of the Margolus gate ~\cite{bib-margolus} that only has a $\pi$ relative phase on the $\ket{101}$ state (note that in this notation, $RTOF_S^{\dagger}$ is denoted by S$^{\dagger}$). This makes calculating the phase function easier and possibly reduces the cost of the logic to return the phase.
 
 We can immediately see the advantage of the $RTOF_S$ gate here. It means each individual $RTOF_S$ gate contributes a phase of $\pi$ on the $\ket{101}$ state and subsequent phase-correcting Quantum Boolean Circuit would only need to act on the $\pi$ phase. 
 
-Another observation is that swapping the CNOT connections of the $RTOF_S$ function, as depicted in ~\ref{alt-rtof},  moves the relative phase to different states without affecting the final Boolean function. It is therefore possible to manipulate the final phase function just by an appropriate choice of $RTOF_S$ gate. With this in mind, we observe that Boolean functions over $2^n$ generally become more complex as the number of assignments that fulfill it approaches $2^n$. We therefore assign the inputs according to whichever one pushes the number of fulfilling assignments to either extreme. If both choices point in the same direction, then the input with a lower index is chosen as ``a''. We describe this process using Algorithm~\ref{pick-algo}.
+Another observation is that swapping the CNOT connections of the $RTOF_S$ function, as depicted in ~\ref{alt-rtof},  moves the relative phase to different states without affecting the final Boolean function. It is therefore possible to manipulate the final phase function just by an appropriate choice of $RTOF_S$ gate. With this in mind, we observe that Boolean functions $n$ inputs generally become more complex as the number of assignments that fulfill it approaches $2^n$. We therefore assign the inputs according to whichever one pushes the number of fulfilling assignments to either extreme. If both choices point in the same direction, then the input with a lower index is chosen as ``a''. We describe this process using Algorithm~\ref{pick-algo}.
 
 We can see that the above manipulation is made much easier by using the $RTOF_S$ gate. Because there is only a phase of $\pi$ on one state to contend with, it makes it much easier to determine which assignment would optimize the function. 
 
-Finally, we observe that adding two S gates (i.e. a Z-axis negation) at arbitrary points on the output qubits can change the phase function but maintain the same Boolean mapping. We can thus search for an appropriate point to insert the S gates on the output qubits to possibly affect the final phase function. Searching for this appears to be difficult at first glance, but we observe that adding the S-gates affects the phase function thus: $F_{\theta} = F_{\theta_{g_0}} \oplus \cdots F_{\theta_{g_n}} \oplus F_{g_n} \cdots \oplus F_{\theta_{g_k}}$, for a circuit with k gates. By commutativity of Boolean addition, we can also calculate it as $F_{\theta} = F_{\theta_{g_0}} \oplus \cdots F_{\theta_{g_n}}  \cdots \oplus F_{\theta_{g_k}} \oplus F_{g_n} = F_{\theta_{init}} \oplus F_{g_n}$. So it is enough to search through the Boolean functions saved for the search step in Section~\ref{Subsec:Erasing}, XOR them with the total phase function, and then compare the resulting total phase function cost. For any such $f_{i,j}(x)$ where the circuit's phase function has a lower cost, we add an S-gate after the associated gate $g_i$. Here, we use the same number of fulfilling assignments heuristic that we use for the input assignments earlier. 
+Finally, we observe that adding two S-gates (i.e. a Z-axis negation) at arbitrary points on the output qubits can change the phase function but maintain the same Boolean mapping. We can thus search for an appropriate point to insert the S-gates on the output qubits to possibly affect the final phase function. Searching for this appears to be difficult at first glance, but we observe that adding the S-gates affects the phase function thus: $F_{\theta} = F_{\theta_{g_0}} \oplus \cdots F_{\theta_{g_n}} \oplus F_{g_n} \cdots \oplus F_{\theta_{g_k}}$, for a circuit with k gates. By commutativity of the XOR, we can also calculate it as $F_{\theta} = F_{\theta_{g_0}} \oplus \cdots F_{\theta_{g_n}}  \cdots \oplus F_{\theta_{g_k}} \oplus F_{g_n} = F_{\theta_{init}} \oplus F_{g_n}$. So it is enough to search through the Boolean functions saved for the search step in Section~\ref{Subsec:Erasing}, XOR them with the total phase function, and then compare the resulting total phase function cost. For any such $f_{i,j}(x)$ where the circuit's phase function has a lower cost, we add an S-gate after the associated gate $g_i$. Here, we use the same number of fulfilling assignments heuristic that we use for the input assignments earlier. 
 
 
 \begin{algorithm}[t]
@@ -181,31 +180,29 @@ Finally, we observe that adding two S gates (i.e. a Z-axis negation) at arbitrar
   \label{algo}
   \begin{algorithmic}[1]
     \State QC $\leftarrow$ A quantum Boolean circuit consisting of RTOFs.
-    \State $f[q_j][g_i]$ $\leftarrow$ a two dimensional array of Boolean functions, indexed by the
+    \State $f_{i,j}$ $\leftarrow$ a two dimensional array of Boolean functions, indexed by the
     qubit $q_j$ each appears on and the gate $g_i$ it appears after.
-    \State $F[q_j]$ $\leftarrow$ the final Boolean function on every qubit.
-    \State $P$ $\leftarrow$ an array of the total added phase function for phase $\pi$
+    \State $F[j]$ $\leftarrow$ the final Boolean function on every qubit $q_j$
+    \State $P$ $\leftarrow$ the total added phase function for phase $\pi$
     \State ones() : counts number of true statements in a Boolean function
     \For{every $g_i$ in QC}
       \State $q_j$ $\leftarrow$ the bit that $g_i$ acts on.
-      \State $f[q_j][g_i]$ $\leftarrow$ $g_i f[q_j][g_{i-1}]$
+      \State $f_{i,j}$ $\leftarrow$ $g_i f_{i-1,j}$
       \If{$q_j$ is an output qubit and $g_i$ is Toffoli}
-         \State $P$ $\leftarrow$ Algorithm~\ref{pick-algo}(gate=$g_i$,f=$f[q_j][g_{i-1}]$)
+         \State $P$ $\leftarrow$ Algorithm~\ref{pick-algo}(gate=$g_i$,f=$f_{i-1,j}$)
       \EndIf
     \EndFor
-    \For{every $q_j$ in $f$}
-      \For{every $g_i$ in $f[q_j]$}
-         \If{$(f[q_j][g_i] \oplus P)$.ones() < $P$.ones() such that $P \ne 0$}
-           \State Apply 2 S gates after $g_i$ on $q_j$
-           \State $P$ $\leftarrow$ $(f[q_j][g_i] \oplus P)$
+    \For{every $f_{i,j}$}
+         \If{$(f_{i,j} \oplus P)$.ones() < $P$.ones() such that $P \ne 0$}
+           \State Apply 2 S-gates after $g_i$ on $q_j$
+           \State $P$ $\leftarrow$ $(f_{i,j} \oplus P)$
          \EndIf
-      \EndFor
     \EndFor
-    \If($P \ne 0$)
+    \If{$P \ne 0$}
       \State $p_0$ $\leftarrow$ the ancilla qubit to drive the phase.
       \State appQC      $\leftarrow$ Quantum Boolean Circuit that implements $P$ on $p_0$ using RTOF.
       \State inv\_appQC $\leftarrow$ the inverse of appQC
-      \State QC         $\leftarrow$ appQC prepended to two S gates on $p_0$ prepended
+      \State QC         $\leftarrow$ appQC prepended to two S-gates on $p_0$ prepended
       \State to inv\_appQC prepended to QC
     \EndIf
     \State return (QC with no relative phases)
@@ -218,7 +215,8 @@ The proposed method then replaces all Toffoli gates with $RTOF_S$ and $RTOF_S^{\
 
 Our proposed algorithm is described in Algorithm~\ref{algo}. Line 1 assumes that the input QC has already gone through the process of replacement in Step 1 of the method from Section~\ref{Subsec:Erasing}.
 
-Lines 6-12 describe the process for calculating the phase functions. Here, we first calculate the Boolean function $f_{i,j}(x)$ implemented on the target bit $q_j$ by the gate $g_i$. We then execute Algorithm~\ref{pick-algo}, which we will explain later. Algorithm~\ref{pick-algo} returns the phase function of the correct assignment, and this is added to the total phase function. We do this for every gate $g_i$ to get the total added phase functions $P$. Then, Lines 13-19 describe the process of finding logic inside the circuit itself that can be used to drive a phase correction described in Section~\ref{Subsec:alt-rtof}. Finally, if there are none found, Lines 14-20 describe the process by which phase correction logic is generated and appended to the quantum circuit. Example~\ref{ex-table} details an example using the figure in Fig~\ref{sample}.
+Lines 6-12 describe the process for calculating the phase functions. Here, we first calculate the Boolean function $f_{i,j}(x)$ implemented on the target bit $q_j$ by the gate $g_i$. We then execute Algorithm~\ref{pick-algo}, was explained in Section~\ref{Subsec:alt-rtof}. Algorithm~\ref{pick-algo} returns the phase function of the correct assignment, and this is added to the total phase function. We do this for every gate $g_i$ to get the total added phase functions $P$. Then, Lines 13-20 describe the process of finding logic inside the circuit itself that can be used to drive a phase correction described in Section~\ref{Subsec:alt-rtof}. Finally, if there are none found, Lines 21-27 describe the process by which phase correction logic is generated and appended to the quantum circuit, which is a simplified version of Step 6 in Section~\ref{Subsec:Erasing}. We demonstrate this using Example~\ref{ex-table2}.
+
 \begin{table*}[t]
   \begin{center}
 \caption{Calculating the Phase Function for Fig.~\ref{sample}. using the Proposed Method}
@@ -237,17 +235,18 @@ Lines 6-12 describe the process for calculating the phase functions. Here, we fi
    \caption{The circuit from Fig.~\ref{sample} transformed using the Proposed Method}
     \label{sample-new}
   \end{center}
+ \vspace{-5mm}
 \end{figure*}
 
 \begin{example}
   \label{ex-table2}
   We transform the circuit in Fig~\ref{sample} this time using the proposed method. Table \ref{table-sample-new} outlines the actions of Lines 2-7. This time there are two lines for added phase for each Toffoli: (a) denotes when the (a) input is connected to the qubit with a lower index and (b) denotes when the (b) input is connected to the qubit with a lower index. ``Total Phase'' denotes the resulting phase, with the assignment chosen for the Toffoli gate indicated in parentheses after the bit string.
 
-  Walking through the example, we can already see the advantages of our method in the first few steps. Unlike in Example~\ref{ex-table}, when we get to $g_4$, because the gates are acting on a clean ancilla, there is no phase added. When we get to $g_6$, we see that both the (a) assignment adds no phase while the (b) assignment adds a phase of $\pi$ to the $\ket{111}$ state, therefore we choose the (a) assignment and the calculation stays free of relative phases. Moving on to $g_7$, we see that both (a) and (b) assignments move the Boolean function towards $2^{n-1}$, so we choose (a).
+  Walking through the example, we can already see the advantages of our method in the first few steps. Unlike in Example~\ref{ex-table}, when we get to $g_4$, because the gates are acting on the state $\ket{0}$ there is no phase added. When we get to $g_6$, we see that both the (a) assignment adds no phase while the (b) assignment adds a phase of $\pi$ to the $\ket{111}$ state, therefore we choose the (a) assignment and the calculation stays free of relative phases. Moving on to $g_7$, we see that both (a) and (b) assignments move the Boolean function's number of true statements towards $2^{n-1}$, so we choose (a).
 
   Moving on to the next step, we take the final $F_{\pi}$ and XOR it with line 4 of each of $g_4$, $g_6$, $g_7$, $g_{11}$,$g_{12}$,$g_{13}$. We find that each of these increases the complexity of $F_{\pi}$ and so we leave the circuit as is.
 
-  Completing the example, we can see that the resulting phase function is merely $(F_{\frac{\pi}{2}} = 0, F_{\pi} =, \bar{x_2} \cdot x_1, F_{\frac{3\pi}{2}})$, which can be implemented with a single Toffoli gate with a negated input. We thus synthesize the Toffoli gate with negated input and set its target bit to the ancilla $p_2$. We then apply two $S$ gates here and repeat the same Toffoli gate to uncompute the states.
+  Completing the example, we can see that the resulting phase function is merely $(F_{\frac{\pi}{2}} = 0, F_{\pi} =, \bar{x_2} \cdot x_1, F_{\frac{3\pi}{2}})$, which can be implemented with a single Toffoli gate with a negated input. We thus synthesize the Toffoli gate with negated input and set its target bit to the ancilla $p_2$. We then apply two S gates here and repeat the same Toffoli gate to uncompute the states.
 
   The T count thus goes from 104 in the Existing method and 98 in the All-Toffoli case, to 64, a savings of 40 and 34 gates respectively.
 \end{example}

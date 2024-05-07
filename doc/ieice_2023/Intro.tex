@@ -4,7 +4,8 @@
 
 Boolean functions are often used as essential components in quantum algorithms, such as oracles
 and cost functions; these are calculated using the circuit model called
-{\it quantum Boolean circuits}~\cite{bib-circuit}. To realize such quantum Boolean circuits, a
+{\it quantum Boolean circuits}~\cite{bib-circuit}, which are quantum circuits that realize Boolean functions.
+To realize such quantum Boolean circuits, a
 Toffoli gate is often used as a logic primitive. However, as three qubit operations do not occur
 naturally in the two level systems that modern quantum computers are made of, these Toffoli gates
 have to be in turn, composed of physically realizable gates, such as NOT, CNOT, and T. (e.g., the
@@ -29,10 +30,9 @@ Toffoli gate using pairs of RTOFs that are inverses of each other.
 
 In this work\footnote{Previous versions of this paper were presented at ISMVL 2023 and RC 2022}, we observe that
 because RTOFs introduce phases of $\{\frac{\pi}{2},\pi,\frac{3\pi}{2}\}$, their phases can be erased by applying
-Clifford $S$ and $S^{\dagger}$ gates appropriately, which can drive phases without increasing the T-count. We propose a post-synthesis step replacing all Toffoli gates
-with RTOFs, and then try to erase the added relative phases by adding logic to drive appropriate $S$ and $S^{\dagger}$
-gates. We identify several cases where Toffoli gates can be replaced by RTOFs without increasing T-count in this manner, and
-extrapolate the more general principle behind this.
+$S$- and $S^{\dagger}$-gates appropriately, which can drive phases without increasing the T-count. We propose a post-synthesis step replacing all Toffoli gates
+with RTOFs, and then try to erase the added relative phases by adding logic to drive appropriate $S$- and $S^{\dagger}$-
+gates. We identify several cases where Toffoli gates can be replaced by RTOFs without increasing T-count in this manner.
 
 
 \noindent {\bf Our Contribution.} 
