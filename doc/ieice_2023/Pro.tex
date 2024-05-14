@@ -4,7 +4,7 @@
 %%    \scalebox{0.9} {
 %%      \input{img/sample_qc_corr}
 %%    }
-%%     \caption{The circuit Fig.~\ref{sample} after erasing relative phase errors using the Existing Method}
+%%     \caption{The circuit Fig.~\ref{sample} after erasing relative phase errors using the Naive Method}
 %%     \label{sample-qc-corr}
 %%   \end{center}
 %%    %\vspace*{-0.5cm}
@@ -53,7 +53,7 @@ Hereafter, we will use the phrase ``phase function/added phase function \emph{at
 \end{figure}
 \begin{table*}[ht]
   \begin{center}
-\caption{Calculating the Phase Function for Fig.~\ref{sample}. using the Existing Method}
+\caption{Calculating the Phase Function for Fig.~\ref{sample}. using the Naive Method}
 \label{table-sample}
 \hspace*{-0.5cm}
 \input{img/table-sample}
@@ -66,7 +66,7 @@ Hereafter, we will use the phrase ``phase function/added phase function \emph{at
    \scalebox{0.9} {
      \input{img/sample_qc_corr2}
    }
-    \caption{The transformed Fig.~\ref{sample} using the Existing Method}
+    \caption{The transformed Fig.~\ref{sample} using the Naive Method}
     \label{sample-qc-corr}
   \end{center}
    \vspace*{-0.5cm}
@@ -89,12 +89,12 @@ in it that we will need to address before proposing the full algorithm.
 \item[6] Should no $f_{i,j}(x)$ be found, a circuit implementing the remaining $F_{\frac{\pi}{2}}, F_\pi, F_{\frac{3\pi}{2}}$ not found is synthesized to drive the appropriate S-gates on an ancilla qubit and prepended to the circuit. These act on ancilla bits $p_0,p_1,p_2$, respectively, such that their final state values are $\ket{0}$. Collectively, these circuits create the state $e^{-i(Px)}\ket{000}$, which, when appended to the system with the original set of qubits $e^{iP(x)}\ket{\psi}$, erases the relative phase $e^{-iP(x)}$.
 \end{itemize}
 
-Hereafter we will refer to this method as the \emph{Existing method}. We illustrate it using Example~\ref{ex-table}.
+Hereafter we will refer to this method as the \emph{Naive method}. We illustrate it using Example~\ref{ex-table}.
 \begin{example}
   \label{ex-table}
   %read vertically e.g. for a vertical $0000$,
   %we have $\ket{0}_{q_1}\ket{0}_{q_2}\ket{0}_{q_3},\ket{0}_{f}$.
-  We transform the circuit in Fig~\ref{sample} using the Existing method.
+  We transform the circuit in Fig~\ref{sample} using the Naive method.
   Table \ref{table-sample} shows the process of calculating the Boolean
   and phase functions. Each of the cells shows the truth values of the functions $f_{i,j}(x)$ at the labeled gate $g_i$, as a one hot string, denoting the value $f_{i,j}(x=000),f_{i,j}(x=001),\cdots,f_{i,j}(x=111)$, from left to right. We start from $init$, where $f_{0,j}(x)=x_j$ and $f_{0,3}=0$.
 
@@ -155,7 +155,7 @@ Another observation is that swapping the CNOT connections of the $RTOF_S$ functi
 
 We can see that the above manipulation is made much easier by using the $RTOF_S$ gate. Because there is only a phase of $\pi$ on one state to contend with, it makes it much easier to determine which assignment would optimize the function. 
 
-Finally, we observe that adding two S-gates (i.e. a Z-axis negation) at arbitrary points on the output qubits can change the phase function but maintain the same Boolean mapping. We can thus search for an appropriate point to insert the S-gates on the output qubits to possibly affect the final phase function. Searching for this appears to be difficult at first glance, but we observe that adding the S-gates affects the phase function thus: $F_{\theta} = F_{\theta_{g_0}} \oplus \cdots F_{\theta_{g_n}} \oplus F_{g_n} \cdots \oplus F_{\theta_{g_k}}$, for a circuit with k gates. By commutativity of the XOR, we can also calculate it as $F_{\theta} = F_{\theta_{g_0}} \oplus \cdots F_{\theta_{g_n}}  \cdots \oplus F_{\theta_{g_k}} \oplus F_{g_n} = F_{\theta_{init}} \oplus F_{g_n}$. So it is enough to search through the Boolean functions saved for the search step in Section~\ref{Subsec:Erasing}, XOR them with the total phase function, and then compare the resulting total phase function cost. For any such $f_{i,j}(x)$ where the circuit's phase function has a lower cost, we add an S-gate after the associated gate $g_i$. Here, we use the same number of fulfilling assignments heuristic that we use for the input assignments earlier. 
+Finally, we observe that adding two S-gates at arbitrary points on the output qubits can change the phase function but maintain the same Boolean mapping. We can thus search for an appropriate point to insert the S-gates on the output qubits to possibly affect the final phase function. Searching for this appears to be difficult at first glance. However suppose a circuit has a set of gates $g_0,\cdots,g_n$ and the associated functions $f_0,\cdots,f_n$, defined as in Section~\ref{Subsec:Erasing}. The original added phase function of the circuit is $F_{\theta} = F_{\theta_{g_0}} \oplus \cdots F_{\theta_{g_{i-1}}} \oplus F_{g_i} \cdots \oplus F_{\theta_{g_n}}$, where each $F_{\theta_{g_i}}$ denotes the added phase function of the RTOF gate $g_i$. If we select a gate $g_i$ that implements the function $f_{i,j}$ from that set and apply two S-gates after its target bit $q_j$, the added phase function of the whole circuit thus becomes $F_{\theta} = F_{\theta_{g_0}} \oplus \cdots F_{\theta_{g_{i-1}}} \oplus F_{g_i} \oplus f_k \oplus \cdots \oplus F_{\theta_{g_n}}$. By commutativity of the XOR, we can also calculate it as $F_{\theta} = F_{\theta_{g_0}} \oplus \cdots F_{\theta_{g_n}}  \cdots \oplus f_{i,j} \oplus F_{g_n} = F_{\theta_{init}} \oplus F_{g_n}$. So it is enough to search through the Boolean functions saved for the search step in Section~\ref{Subsec:Erasing}, XOR them with the total phase function, and then compare the resulting total phase function cost. For any such $f_{i,j}(x)$ where the circuit's phase function has a lower cost, we add an S-gate after the associated gate $g_i$. Here, we use the same number of fulfilling assignments heuristic that we use for the input assignments earlier. 
 
 
 \begin{algorithm}[t]
@@ -248,6 +248,6 @@ Lines 6-12 describe the process for calculating the phase functions. Here, we fi
 
   Completing the example, we can see that the resulting phase function is merely $(F_{\frac{\pi}{2}} = 0, F_{\pi} =, \bar{x_2} \cdot x_1, F_{\frac{3\pi}{2}})$, which can be implemented with a single Toffoli gate with a negated input. We thus synthesize the Toffoli gate with negated input and set its target bit to the ancilla $p_2$. We then apply two S gates here and repeat the same Toffoli gate to uncompute the states.
 
-  The T count thus goes from 104 in the Existing method and 98 in the All-Toffoli case, to 64, a savings of 40 and 34 gates respectively.
+  The T count thus goes from 104 in the Naive method and 98 in the All-Toffoli case, to 64, a savings of 40 and 34 gates respectively.
 \end{example}
 
