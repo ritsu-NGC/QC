@@ -1,12 +1,17 @@
  \section{Experimental Results}
 \label{Sec:exp}
  \subsection{Methodology}
- Our algorithm was implemented using Qiskit\cite{bib-qiskit} and Python. Calculations for the output logic as well as the phase functions were done by operating on Binary Decision Diagram (BDD) representations of Boolean functions in the quantum circuit using the CUDD interface in the TuLiP DD tool\cite{bib-tulip-dd}. The Qiskit classicalfunction functionality was used to generate the relative-phase correction Boolean logic circuits from the calculated BDDs by converting the latter into the appropriate Boolean function in Python. 
 
+ \blueout{
+ Our algorithm was implemented using Qiskit\cite{bib-qiskit} and Python. Calculations for the output logic as well as the phase functions were done by operating on Binary Decision Diagram (BDD) representations of Boolean functions in the quantum circuit using the CUDD interface in the TuLiP DD tool\cite{bib-tulip-dd}. The Qiskit classicalfunction functionality was used to generate the relative-phase correction Boolean logic circuits from the calculated BDDs by converting the latter into the appropriate Boolean function in Python. 
+}
+
+ \blueout{
  A selection of circuits from RevLib\cite{bib-revlib} were then read from REAL format into Qiskit QuantumCircuit
  format\footnote{Documentation for all benchmarks used are available at the following URL
  http://www.revlib.org/realizations.php}. However, some benchmarks do not contain uncomputation gates as required by quantum computation. We can see this in as we can see from Fig.~\ref{fig-wd-2009} with the garbage state $\ket{g}$, which are different from their initial states. We therefore modify them from their normal forms by appending any gates that only act on input
  qubits and ancilla qubits in the reverse order that they appear in the circuit.
+}
 
  To have a good distribution of circuits, we take circuits generated with the methods from
  ~\cite{bib-wd-2009} (WD:2009), ~\cite{bib-ftr-2007} (FTR:2007), and ~\cite{bib-mds-2005} (MDS:2005).
@@ -53,12 +58,37 @@
    \end{minipage}
    \caption{Synthesis algorithms for the benchmarks}
 \end{figure}
+\begin{table*}[t]
+   \center
+   \caption{Experimental Results}
+   \label{table-results}
+   \scalebox{0.8}{
+      \begin{tabular}{c|c|c|c|c|c|c|c|c|c|c|c}
+        \hline
+ Circuit\_Name & Type & AllToffoli & TGates & Naive & Just$RTOF_S$ & Pairwise & Proposed & vsJust$RTOF_S$\% & vsNaivee\% & vsPairwise\% & vsAllToffoli\% \\ \hline
+        cycle10\_2\_110 & MDS:2005 & 1561 & 29 & 948 & 892 & 976 & 892 & 6.28 & 5.91 & 8.61 & 42.86 \\ \hline
+        decod24-enable\_126 & MDS:2005 & 357 & 25 & 212 & 204 & 276 & 204 & 3.92 & 3.77 & 26.09 & 42.86 \\ \hline
+        hwb6\_56 & MDS:2005 & 4039 & 215 & 2748 & 2308 & 2950 & 2692 & 2.43 & 2.04 & 8.75 & 33.35 \\ \hline
+        hwb8\_115 & MDS:2005 & 30191 & 919 & 20444 & 17252 & 20006 & 20292 & 0.88 & 0.74 & -1.43 & 32.79 \\ \hline
+        rd53\_130 & MDS:2005 & 665 & 25 & 964 & 564 & 446 & 556 & 72.34 & 42.32 & -24.66 & 16.39 \\ \hline
+        mod5adder\_127 & WD:2009 & 413 & 21 & 396 & 236 & 296 & 404 & -3.39 & -2.02 & -36.49 & 2.18 \\ \hline
+        sym9\_317 & WD:2009 & 693 & 43 & 588 & 484 & 432 & 396 & 39.67 & 32.65 & 8.33 & 42.86 \\ \hline
+        rd73\_312 & WD:2009 & 679 & 45 & 1388 & 732 & 436 & 420 & 132.24 & 69.74 & 3.67 & 38.14 \\ \hline
+        mlp4\_245 & FTR:2007 & 9695 & 191 & 10140 & 8556 & 6110 & 8692 & 16.92 & 14.28 & -42.26 & 10.35 \\ \hline
+        rd73\_252 & FTR:2007 & 2835 & 111 & 5860 & 3044 & 1950 & 2940 & 95.93 & 49.83 & -50.77 & -3.7 \\ \hline
+        sao2\_257 & FTR:2007 & 3759 & 43 & 2652 & 2148 & 2274 & 2148 & 23.46 & 19 & 5.54 & 42.86 \\ \hline
+        sqn\_258 & FTR:2007 & 4347 & 91 & 3540 & 3676 & 2754 & 3708 & -4.57 & -4.75 & -34.64 & 14.7 \\ \hline
+        sym9\_148 & FTR:2007 & 12509 & 421 & 7148 & 7148 & 8408 & 7148 & 0 & 0 & 14.99 & 42.86 \\ \hline
+      \end{tabular}
+    }
+\end{table*}
 
- 
+ \blueout{
  Additionally, while we used examples in this paper consisting only of NOT, CNOT,
  and Toffoli gates (NCT), very few circuits in our benchmark set limit themselves to this
- set of gates. Within our benchmarks, we see many that use Multi-Polarity Multiple Control (MPMCT) gates. While these are not in our original set, we can nonetheless get a T-count for them by using the clean-ancilla MPMCT decomposition method in~\cite{bib-rtof}. For exactly implemented MPMCTs, we get a T-count of $8n-17$ for inputs $n \geq 4$ (note that the three-input case is the Toffoli that we have already studied here). For MPMCT gates implemented up to a relative phase, we get a T-count of $8n-14$.
-
+ set of gates. Within our benchmarks, we see many that use Multi-Polarity Multiple Control (MPMCT) gates. While these are not in our original set, we can nonetheless get a T-count for them by using the clean-ancilla MPMCT decomposition method in~\cite{bib-rtof}. For MPMCTs implemented without a relative phase, we get a T-count of $8n-17$ for inputs $n \geq 4$ (note that the three-input case is the Toffoli that we have already studied here). For MPMCT gates implemented up to a relative phase, we get a T-count of $8n-14$.
+ }
+ 
  %% To be able to use these benchmarks with our method,
 %%  which only works with Toffoli gates, we implement the decomposition method in \ref{bib-gates}.
 %%  By construction this circuit already introduces the necessary
@@ -86,7 +116,7 @@ The numbers from the experiments in Table~\ref{table-results} are as follows:
  \item {\it Pairwise}, which describes a naive implementation where only the Toffoli gates that act on non-output
    qubits are replaced by $RTOF_S$ in the circuit (i.e., only the ones that can be canceled out by a balancing
    $RTOF_S^{\dagger}$)
- \item {\it Naive}, which is the method described in ~\ref{Subsec:Erasing}
+ \item {\it Naive}, which is the method described in Sec.~\ref{Subsec:Erasing}
  \item {\it Just$RTOF_S$}, which fixes all $RTOF_S$ to use the (a) assignment in Sec.~\ref{Subsec:alt-rtof}
  \item {\it Proposed}, which describes the methodology in this paper using the $RTOF_S$ .
  \end{itemize}
@@ -162,30 +192,6 @@ The numbers from the experiments in Table~\ref{table-results} are as follows:
 %%    \label{table-results}
 %%  \end{table*}
 
-\begin{table*}[t]
-   \center
-   \caption{Experimental Results}
-   \label{table-results}
-   \scalebox{0.8}{
-      \begin{tabular}{c|c|c|c|c|c|c|c|c|c|c|c}
-        \hline
- Circuit\_Name & Type & AllToffoli & TGates & Naive & Just$RTOF_S$ & Pairwise & Proposed & vsJust$RTOF_S$\% & vsNaivee\% & vsPairwise\% & vsAllToffoli\% \\ \hline
-        cycle10\_2\_110 & MDS:2005 & 1561 & 29 & 948 & 892 & 976 & 892 & 6.28 & 5.91 & 8.61 & 42.86 \\ \hline
-        decod24-enable\_126 & MDS:2005 & 357 & 25 & 212 & 204 & 276 & 204 & 3.92 & 3.77 & 26.09 & 42.86 \\ \hline
-        hwb6\_56 & MDS:2005 & 4039 & 215 & 2748 & 2308 & 2950 & 2692 & 2.43 & 2.04 & 8.75 & 33.35 \\ \hline
-        hwb8\_115 & MDS:2005 & 30191 & 919 & 20444 & 17252 & 20006 & 20292 & 0.88 & 0.74 & -1.43 & 32.79 \\ \hline
-        rd53\_130 & MDS:2005 & 665 & 25 & 964 & 564 & 446 & 556 & 72.34 & 42.32 & -24.66 & 16.39 \\ \hline
-        mod5adder\_127 & WD:2009 & 413 & 21 & 396 & 236 & 296 & 404 & -3.39 & -2.02 & -36.49 & 2.18 \\ \hline
-        sym9\_317 & WD:2009 & 693 & 43 & 588 & 484 & 432 & 396 & 39.67 & 32.65 & 8.33 & 42.86 \\ \hline
-        rd73\_312 & WD:2009 & 679 & 45 & 1388 & 732 & 436 & 420 & 132.24 & 69.74 & 3.67 & 38.14 \\ \hline
-        mlp4\_245 & FTR:2007 & 9695 & 191 & 10140 & 8556 & 6110 & 8692 & 16.92 & 14.28 & -42.26 & 10.35 \\ \hline
-        rd73\_252 & FTR:2007 & 2835 & 111 & 5860 & 3044 & 1950 & 2940 & 95.93 & 49.83 & -50.77 & -3.7 \\ \hline
-        sao2\_257 & FTR:2007 & 3759 & 43 & 2652 & 2148 & 2274 & 2148 & 23.46 & 19 & 5.54 & 42.86 \\ \hline
-        sqn\_258 & FTR:2007 & 4347 & 91 & 3540 & 3676 & 2754 & 3708 & -4.57 & -4.75 & -34.64 & 14.7 \\ \hline
-        sym9\_148 & FTR:2007 & 12509 & 421 & 7148 & 7148 & 8408 & 7148 & 0 & 0 & 14.99 & 42.86 \\ \hline
-      \end{tabular}
-    }
-\end{table*}
 
  \subsection{Analysis}
  \label{sec:exp_an}
@@ -195,9 +201,12 @@ The numbers from the experiments in Table~\ref{table-results} are as follows:
  Pairwise method. The Naive method will need significant changes such as introducing the $RTOF_S$ gate in order to
  become practicale, and indeed the vsNaive numbers show an overwhelming advantage in favor of the Proposed method. 
 
+ \blueout{
  The numbers for vsNaive should be considered against the vsToffoli numbers, which show that the Proposed method has, on average, 27.57\% lower T-count than the AllToffoli case.
  While the advantage of the Naive method is unclear in many cases, the Proposed method is much more unambiguous in its advantage over the AllToffoli.
- 
+ }
+
+ \blueout{
  That being said, while for most cases the Proposed method provides a modest advantage in T-count over the
  Pairwise method, there still remain cases where it performs much poorer than the Pairwise method. This means the Proposed method has on average 8.80\% {\it higher} T-count in the benchmarks we tested than the Pairwise method. We can see however that the performance
  differs greatly between WD:2009, FTR:2007, and MDS:2005. Because FTR:2007 does not have any uncomputation logic and
@@ -205,7 +214,8 @@ The numbers from the experiments in Table~\ref{table-results} are as follows:
  the Toffoli gates that comprise each MPMCT in a relative phase manner. However, this is balanced out by the
  T-count of the phase correction logic. We see that the benchmarks for FTR:2007 vastly underperform, on average, the
  benchmarks taken from the other two sources.
-
+ }
+ 
  Finally, vsJust$RTOF_S$ shows only a modest contribution by the heuristic input reassignment, and is many times actually detrimental
  to the overall T-count. This could be due to the highly complicated Boolean function being implemented, and the
  heuristic could be failing as the Boolean functions' ON-set get closer to the $2^{n-1}$ region where it is unclear whether making the ON-set closer to 0 or $2^n$ will make it simpler.
