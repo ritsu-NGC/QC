@@ -152,7 +152,7 @@ Recall that to implement arbitrary Boolean functions, we need both a NOT and eit
     \scalebox{0.9} {
         \input{img/rtof}
       }
-      \caption{An RTOF gate in Clifford+T basis gate set}
+      \caption{An $RTOF$ gate in Clifford+T basis gate set}
       \label{rtof}
   \end{minipage}
 \end{figure}
@@ -175,19 +175,19 @@ Recall that to implement arbitrary Boolean functions, we need both a NOT and eit
         \end{tabular}
        }
     \end{center}
-        \captionof{table}{Added phases by an RTOF.}
+        \captionof{table}{Added phases by an $RTOF$.}
         \label{table-rtof}
   \end{minipage}
 \end{figure}
 
-\subsection{Relative-Phase Toffoli Gates (RTOFs)}
+\subsection{Relative-Phase Toffoli Gates ($RTOFs$)}
  % \label{sec-rtof}
  % RTOFの論理，位相，コスト
 \blueout{
-The Relative-Phase Toffoli gate (RTOF)~\cite{bib-rtof} is a relative phase version of the Toffoli gate, depicted in Fig.~\ref{rtof}. Just like the Toffoli gate, it also realizes the Boolean function $(x_0 \cdot x_1) \oplus x_2$. However, it does this at the expense of a relative phase, such that the whole map is $\ket{x_0}\ket{x_1}\ket{x_2} \rightarrow e^{i\theta(x_0,x_1,x_2)} \ket{x_0}\ket{x_1}\ket{(x_0 \cdot x_1) \oplus x_2}$ where $\theta(x_0,x_1,x_2) = \frac{\pi}{2}(x_0 x_1 \overline{x_2}) + \pi (x_0 \overline{x_1}  x_2) + \frac{3\pi}{2} (x_0 x_1 x_2)$. We express $\theta(x_0,x_1,x_2)$ in truth table form in Fig.~\ref{table-rtof}. In exchange for this relative phase, the same Boolean mapping that cost 7 T-gates in Fig.~\ref{rtof} can now be implemented in 4 T-gates in Fig.~\ref{rtof}. Similarly, we can also imagine that the RTOF's inverse, the RTOF$^{\dagger}$, may be implemented using the inverse of the gates in Fig.~\ref{rtof}, applied in reverse order. Throughout this work, when we talk about RTOFs, we also include RTOF$^{\dagger}$s, unless noted otherwise. Note the double circle control on the input $\ket{x_0}$. This denotes which input is connected to the center CNOT gate. We will come back to this in Section~\ref{Sec:proposed} later. 
+The Relative-Phase Toffoli gate ($RTOF$)~\cite{bib-rtof} is a relative phase version of the Toffoli gate, depicted in Fig.~\ref{rtof}. Just like the Toffoli gate, it also realizes the Boolean function $(x_0 \cdot x_1) \oplus x_2$. However, it does this at the expense of a relative phase, such that the whole map is $\ket{x_0}\ket{x_1}\ket{x_2} \rightarrow e^{i\theta(x_0,x_1,x_2)} \ket{x_0}\ket{x_1}\ket{(x_0 \cdot x_1) \oplus x_2}$ where $\theta(x_0,x_1,x_2) = \frac{\pi}{2}(x_0 x_1 \overline{x_2}) + \pi (x_0 \overline{x_1}  x_2) + \frac{3\pi}{2} (x_0 x_1 x_2)$. We express $\theta(x_0,x_1,x_2)$ in truth table form in Fig.~\ref{table-rtof}. In exchange for this relative phase, the same Boolean mapping that cost 7 T-gates in Fig.~\ref{rtof} can now be implemented in 4 T-gates in Fig.~\ref{rtof}. Similarly, we can also imagine that the $RTOF$'s inverse, the $RTOF^{\dagger}$, may be implemented using the inverse of the gates in Fig.~\ref{rtof}, applied in reverse order. Throughout this work, when we talk about RTOFs, we also include RTOF$^{\dagger}$s, unless noted otherwise. Note the double circle control on the input $\ket{x_0}$. This denotes which input is connected to the center CNOT gate. We will come back to this in Section~\ref{Sec:proposed} later. 
 }
 
-Because of this added phase, RTOFs cannot be used naively in place of Toffoli gates. In the next section, we propose a method to erase the relative phase that accumulates from using these gates.
+Because of this added phase, $RTOF$s cannot be used naively in place of Toffoli gates. In the next section, we propose a method to erase the relative phase that accumulates from using these gates.
 
 %%% Local Variables:
 %%% mode: japanese-latex

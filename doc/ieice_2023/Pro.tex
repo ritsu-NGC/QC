@@ -51,7 +51,7 @@ gates.
 \end{definition}
 
 \blueout{
-For example, recall again the function for the relative phase for the RTOF $\theta(\mathbf{x})$, which is illustrated in Table~\ref{table-rtof}. This is the phase as a function of its inputs, and so we can consider this the added phase function of the RTOF. We can also express it as $\theta(\mathbf{x})= \frac{\pi}{2}(x_0 x_1 \overline{x_2}) + \pi (x_0 \overline{x_1}  x_2) + \frac{3\pi}{2} (x_0 x_1 x_2)$, which will be useful in our next definition. We see it outlined in truth table form in Table~\ref{fig-rtof}. Here we can see that, for example, the input $\ket{101}$ will map to $e^{i(3\pi/2)}\ket{101}$ (that is, an identity for the state, with a relative phase of $3\pi/2$). 
+For example, recall again the function for the relative phase for the $RTOF$ $\theta(\mathbf{x})$, which is illustrated in Table~\ref{table-rtof}. This is the phase as a function of its inputs, and so we can consider this the added phase function of the RTOF. We can also express it as $\theta(\mathbf{x})= \frac{\pi}{2}(x_0 x_1 \overline{x_2}) + \pi (x_0 \overline{x_1}  x_2) + \frac{3\pi}{2} (x_0 x_1 x_2)$, which will be useful in our next definition. We see it outlined in truth table form in Table~\ref{fig-rtof}. Here we can see that, for example, the input $\ket{101}$ will map to $e^{i(3\pi/2)}\ket{101}$ (that is, an identity for the state, with a relative phase of $3\pi/2$). 
 }
 We use this in the following definition that is used in our proposed method.
 \begin{definition}
@@ -63,7 +63,7 @@ We use this in the following definition that is used in our proposed method.
 \end{displaymath}
 \end{definition}
 
-As an example, recall the added phase function for the RTOF $\theta(\mathbf{x})= \frac{\pi}{2}(x_0 x_1 \overline{x_2}) + \pi (x_0 \overline{x_1}  x_2) + \frac{3\pi}{2} (x_0 x_1 x_2)$. We can take $F_{\frac{\pi}{2}} = x_0 x_1 \overline{x_2}$, $F_{\pi} = x_0 \overline{x_1}  x_2$, and $F_{\frac{3\pi}{2}} = x_0 x_1 x_2$. These $F_{\frac{\pi}{2}},F_{\pi},F_{\frac{3\pi}{2}}$, then we can express the added phase function as $\theta(\mathbf{x}) = (\pi / 2) F_{\frac{\pi}{2}} + \pi F_{\pi} + (3\pi / 2) F_{\frac{3\pi}{2}}$. These $F_{\frac{\pi}{2}},F_{\pi},F_{\frac{3\pi}{2}}$ are thus phase functions that will be used to calculate our corrections later. We show these values in truth table form in Table~\ref{table-F}. As in the example in Definition 1, we can see that for input $\ket{101}$, $F_{3\pi/2} = 1$, which means that $P(\textbf{x})=3\pi/2$, in turn meaning that $\ket{101} \rightarrow e^{i3\pi/2}\ket{101}$.
+As an example, recall the added phase function for the $RTOF$ $\theta(\mathbf{x})= \frac{\pi}{2}(x_0 x_1 \overline{x_2}) + \pi (x_0 \overline{x_1}  x_2) + \frac{3\pi}{2} (x_0 x_1 x_2)$. We can take $F_{\frac{\pi}{2}} = x_0 x_1 \overline{x_2}$, $F_{\pi} = x_0 \overline{x_1}  x_2$, and $F_{\frac{3\pi}{2}} = x_0 x_1 x_2$. These $F_{\frac{\pi}{2}},F_{\pi},F_{\frac{3\pi}{2}}$, then we can express the added phase function as $\theta(\mathbf{x}) = (\pi / 2) F_{\frac{\pi}{2}} + \pi F_{\pi} + (3\pi / 2) F_{\frac{3\pi}{2}}$. These $F_{\frac{\pi}{2}},F_{\pi},F_{\frac{3\pi}{2}}$ are thus phase functions that will be used to calculate our corrections later. We show these values in truth table form in Table~\ref{table-F}. As in the example in Definition 1, we can see that for input $\ket{101}$, $F_{3\pi/2} = 1$, which means that $P(\textbf{x})=3\pi/2$, in turn meaning that $\ket{101} \rightarrow e^{i3\pi/2}\ket{101}$.
 
 %% \begin{equation}
 %%   \theta(x_0,x_1,x_2) = \frac{\pi}{2} F_{\frac{\pi}{2}} + \pi F_{\pi} + \frac{3\pi}{2} F_{\frac{3\pi}{2}} \nonumber
@@ -197,7 +197,7 @@ Hereafter we will refer to this method as the \emph{Naive method}. We illustrate
         111   & 0 \\ \hline
       \end{tabular}
     \end{center}
-    \captionof{table}{Added phases by an RTOF.}
+    \captionof{table}{Added phases by an $RTOF_S$.}
     \label{table-rtofs}
   \end{minipage}
 \end{figure}
@@ -207,7 +207,7 @@ Hereafter we will refer to this method as the \emph{Naive method}. We illustrate
 
 \subsection{Simplifying the Phase Function}
 \label{Subsec:alt-rtof}
-As we will see in Section \ref{Sec:exp}, correcting for three different added phase functions results in highly complicated phase correction logic. To remedy this shortcoming, in lieu of using the RTOF as a base element, we instead propose the use of the $RTOF_S$, depicted in Fig~\ref{rtofs_sym}. This gate incorporates the S and S$^{\dagger}$ gates into the gate itself to erase the relative phases on the $\ket{110}$ and $\ket{111}$ states, creating a version of the Margolus gate ~\cite{bib-margolus} that only has a $\pi$ relative phase on the $\ket{101}$ state (note that in this notation, $RTOF_S^{\dagger}$ is denoted by S$^{\dagger}$). This makes calculating the phase function easier and possibly reduces the cost of the logic to return the phase.
+As we will see in Section \ref{Sec:exp}, correcting for three different added phase functions results in highly complicated phase correction logic. To remedy this shortcoming, in lieu of using the $RTOF$ as a base element, we instead propose the use of the $RTOF_S$, depicted in Fig~\ref{rtofs_sym}. This gate incorporates the S and S$^{\dagger}$ gates into the gate itself to erase the relative phases on the $\ket{110}$ and $\ket{111}$ states, creating a version of the Margolus gate ~\cite{bib-margolus} that only has a $\pi$ relative phase on the $\ket{101}$ state (note that in this notation, $RTOF_S^{\dagger}$ is denoted by S$^{\dagger}$). This makes calculating the phase function easier and possibly reduces the cost of the logic to return the phase.
 
 We can immediately see the advantage of the $RTOF_S$ here. It means each individual $RTOF_S$ contributes a phase of $\pi$ on the $\ket{101}$ state and subsequent phase-correcting quantum Boolean circuit would only need to act on the $\pi$ phase. 
 
@@ -251,7 +251,7 @@ Finally, we observe that adding two S-gates at arbitrary points on the input qub
   \begin{algorithmic}[1]
     \Function{EraseRelativePhase}{QC, $\boldmath{x}$}
       \State /*\textit{QC : A quantum Boolean circuit of gates $g_1,\cdots,g_m$ }
-      \State \textit{containing RTOF gates in place of Toffoli gates.}
+      \State \textit{containing $RTOF$ gates in place of Toffoli gates.}
       \State \textit{$\boldmath{x}$ : an n-bit string $x_{n}x_{n-1}\cdots x_1$}*/
       \For{every $f_{0,j}$}
          \State $f_{0,j}$ $\leftarrow$ $x_j$
@@ -334,7 +334,7 @@ Lines 16-22 describe the process for calculating the phase functions. Here, we f
 
   Moving on to the next step, we take the final $F_{\pi}$ and XOR it with each line of columns $g_1 - g_{13}$. We find that each of these moves the ON-set in $F_{\pi}$ closer to $2^{n-1}$ and so we leave the circuit as is.
 
-  Completing the example, we can see that the resulting phase functions $(F_{\frac{\pi}{2}} = 0, F_{\pi} =, \overline{x_2} \cdot x_1, F_{\frac{3\pi}{2}}=0)$ can be implemented with an RTOF/RTOF$^{\dagger}$ pair with a negated input acting on $p_2$. We thus synthesize the RTOF with negated $\overline{x_2}$ input and set its target bit to the ancilla $p_2$. We then apply two S gates on $p_2$ and repeat the same RTOF's inverse RTOF$^{\dagger}$ to uncompute the states.
+  Completing the example, we can see that the resulting phase functions $(F_{\frac{\pi}{2}} = 0, F_{\pi} =, \overline{x_2} \cdot x_1, F_{\frac{3\pi}{2}}=0)$ can be implemented with an RTOF/RTOF$^{\dagger}$ pair with a negated input acting on $p_2$. We thus synthesize the $RTOF$ with negated $\overline{x_2}$ input and set its target bit to the ancilla $p_2$. We then apply two S gates on $p_2$ and repeat the same RTOF's inverse RTOF$^{\dagger}$ to uncompute the states.
 
   %  With 16 total RTOF, the T-count is 64. With a T-count of 104 in the Naive method, we get a T-count savings of 40 gates against the Naive method, and with a T-count of 64 in the All-Toffoli case, we get a T-count savings of 34 against the All-Toffoli case.
     With 16 total RTOF, the T-count is 64. This is 40 less than the Naive method's T-count of 104, and 34 less than the All-Toffoli case's T-count of 98.
