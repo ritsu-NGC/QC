@@ -13,7 +13,7 @@
  qubits and ancilla qubits in the reverse order that they appear in the circuit.
 }
 
- To have a good distribution of circuits, we take circuits generated with the methods from
+ To have a good distribution of circuits, we take benchmarks from RevLib generated with the methods from
  ~\cite{bib-wd-2009} (WD:2009), ~\cite{bib-ftr-2007} (FTR:2007), and ~\cite{bib-mds-2005} (MDS:2005).
  FTR:2007 is an Exclusive Sum of Products (ESOP) based method that cascades the ESOP terms on the
  output qubits, and implements each product term as an MPMCT
@@ -117,8 +117,9 @@ The numbers from the experiments in Table~\ref{table-results} are as follows:
    qubits are replaced by $RTOF_S$ in the circuit (i.e., only the ones that can be canceled out by a balancing
    $RTOF_S^{\dagger}$)
  \item {\it Naive}, which is the method described in Sec.~\ref{Subsec:Erasing}
- \item {\it Just$RTOF_S$}, which fixes all $RTOF_S$ to use the (a) assignment in Sec.~\ref{Subsec:alt-rtof}
- \item {\it Proposed}, which describes the methodology in this paper using the $RTOF_S$ .
+ \item {\it Just$RTOF_S$}, is the method described in Algorithm~\ref{algo}, except instead of calling the PickAssign method from
+   Algorithm~\ref{pick-algo}, it fixes the input assignments to use the lower indexed input as (a).
+ \item {\it Proposed}, which uses the method described in Algorithm~\ref{algo} in full.
  \end{itemize}
  
  In addition, there are four sets of comparison numbers: 
@@ -126,80 +127,27 @@ The numbers from the experiments in Table~\ref{table-results} are as follows:
  \item {\it vsToffoli} is $(AllToffoli - Proposed) / AllToffoli$ i.e. this measures the effect of doing the
    Proposed method vs. not doing anything at all.
  \item {\it vsNaive} is $(Naive - Proposed) / Naive$ and measures the effectiveness of introducing the
-   $RTOF_S$ gate and its corresponding input reassignments to the Naive method described in Sec.~\ref{Subsec:Erasing}.
+   $RTOF_S$ and its corresponding input reassignments to the Naive method described in Sec.~\ref{Subsec:Erasing}.
  \item {\it vsJust$RTOF_S$} is $(JustRTOF_S - Proposed) / JustRTOF_S$ and is meant to measure the effectiveness of
    the heuristic introduced in Sec.~\ref{Subsec:alt-rtof} by comparing the Proposed method to merely introducing
-   the $RTOF_S$ gate.
+   the $RTOF_S$.
  \item {\it vsPairwise} is the result of the equation $(Pairwise - Proposed) / Pairwise$. One may
    notice that the Pairwise method merely comprises the Toffoli replacement procedure in Algorithm \ref{algo}.
    This means that the comparison is to measure the impact of the generated phase correction elements vs. merely
    performing the replacement of symmetric Toffoli gates.
  \end{itemize}
  
- As already established in ~\cite{bib-rtof}, replacing Toffoli gates in this manner creates an advantage in the
- majority of cases. Therefore, to understand the true impact of our phase correction method, we scrutinize
- these latter numbers more closely. 
-%%  \begin{table*}[htbp]
-%%   \center
-%%    \caption{Experimental Results}
-%%        \begin{tabular}{c|c|c|c|c|c|c|c|c|c|c}
-%%          \hline
-%%          Name & AllToffoli & Conventional & Naive & Just$RTOF_S$ & Proposed & vsAllToffoli\% & vsConventional\% & vsNaive\% & vsJust$RTOF_S$\% \\ \hline
-%%          9symml\_195 & 9065 & 5516 & 5180 & 5180 & 5180 & 42.86 & 6.09 & 0 & 0 \\ \hline
-%%          adr4\_197 & 2163 & 1476 & 12828 & 3060 & 3244 & -49.98 & -119.78 & 74.71 & 313.2 \\ \hline
-%%          alu2\_199 & 9233 & 5780 & 31628 & 7212 & 7212 & 21.89 & -24.78 & 77.2 & 338.55 \\ \hline
-%%          alu3\_200 & 5859 & 3702 & 33404 & 5804 & 5892 & -0.56 & -59.16 & 82.36 & 474.02 \\ \hline
-%%          apla\_203 & 7875 & 4854 & 4516 & 4684 & 4556 & 42.15 & 6.14 & -0.89 & -0.85 \\ \hline
-%%          clip\_206 & 12271 & 7606 & 8628 & 7156 & 7284 & 40.64 & 4.23 & 15.58 & 18.78 \\ \hline
-%%          cm85a\_209 & 5859 & 3630 & 3348 & 3460 & 3460 & 40.95 & 4.68 & -3.35 & -3.24 \\ \hline
-%%          dc2\_222 & 5089 & 3226 & 5620 & 3204 & 3268 & 35.78 & -1.3 & 41.85 & 73.41 \\ \hline
-%%          decod\_217 & 5019 & 3324 & 2980 & 2868 & 2868 & 42.86 & 13.72 & 3.76 & 3.91 \\ \hline
-%%          dk17\_224 & 3773 & 2330 & 5156 & 2244 & 2268 & 39.89 & 2.66 & 56.01 & 128.7 \\ \hline
-%%          life\_238 & 7973 & 4916 & 4556 & 4556 & 4556 & 42.86 & 7.32 & 0 & 0 \\ \hline
-%%          misex1\_241 & 2891 & 1904 & 1892 & 1676 & 1668 & 42.3 & 12.39 & 11.84 & 13.37 \\ \hline
-%%          mlp4\_245 & 9695 & 6110 & 5740 & 6092 & 6700 & 30.89 & -9.66 & -16.72 & -15.76 \\ \hline
-%%          rd73\_252 & 2835 & 1950 & 6564 & 2716 & 2716 & 4.2 & -39.28 & 58.62 & 141.68 \\ \hline
-%%          sao2\_257 & 3759 & 2274 & 2148 & 2148 & 2148 & 42.86 & 5.54 & 0 & 0 \\ \hline
-%%          sqn\_258 & 4347 & 2754 & 3332 & 3844 & 3540 & 18.56 & -28.54 & -6.24 & -5.41  \\ \hline
-%%          sym10\_262 & 11417 & 6938 & 6524 & 6524 & 6524 & 42.86 & 5.97 & 0 & 0  \\ \hline
-%%          sym9\_148 & 12509 & 8408 & 7148 & 7148 & 7148 & 42.86 & 14.99 & 0 & 0  \\ \hline
-%%          sym9\_193 & 9065 & 5516 & 5180 & 5180 & 5180 & 42.86 & 6.09 & 0 & 0 \\ \hline
-%%          z4\_268 & 1897 & 1270 & 6020 & 2020 & 1948 & -2.69 & -53.39 & 67.64 & 201.58 \\ \hline
-%%    \begin{tabular}{c|c|c|c|c|c|c|c|c}
-%%      \hline {Circuit\_Name} & All\_Toffoli & Conventional\_Method & Proposed\_Method & All Toffoli vs Proposed & {All\_Toffoli\_vs\_Proposed\%} & Decreased\% & Time \\ \hline
-%%      9symml\_195                         & 10647        & 6420                 & 6084             & 4563                    & 42.86                       & 336                        & 5.23        & 66   \\ \hline
-%%      adr4\_197                           & 2905         & 1900                 & 4204             & -1299                   & -44.72                      & -2304                      & -121.26     & 951  \\ \hline
-%%      alu2\_199                           & 11235        & 6924                 & 9204             & 2031                    & 18.08                       & -2280                      & -32.93      & 8818 \\ \hline
-%%      alu3\_200                           & 7357         & 4558                 & 7364             & -7                      & -0.1                        & -2806                      & -61.56      & 5334 \\ \hline
-%%      apla\_203                           & 9541         & 5806                 & 5652             & 3889                    & 40.76                       & 154                        & 2.65        & 420  \\ \hline
-%%      clip\_206                           & 14777        & 9038                 & 8740             & 6037                    & 40.85                       & 298                        & 3.3         & 2108 \\ \hline
-%%      cm85a\_209                          & 7189         & 4390                 & 4276             & 2913                    & 40.52                       & 114                        & 2.6         & 331  \\ \hline
-%%      dc2\_222                            & 6531         & 4050                 & 4292             & 2239                    & 34.28                       & -242                       & -5.98       & 601  \\ \hline
-%%      decod\_217                          & 6881         & 4388                 & 3932             & 2949                    & 42.86                       & 456                        & 10.39       & 85   \\ \hline
-%%      dk17\_224                           & 4515         & 2754                 & 2700             & 1815                    & 40.2                        & 54                         & 1.96        & 149  \\ \hline
-%%      life\_238                           & 9667         & 5884                 & 5524             & 4143                    & 42.86                       & 360                        & 6.12        & 66   \\ \hline
-%%      misex1\_241                         & 3969         & 2520                 & 2292             & 1677                    & 42.25                       & 228                        & 9.05        & 121  \\ \hline
-%%      mlp4\_245                           & 11921        & 7382                 & 7756             & 4165                    & 34.94                       & -374                       & -5.07       & 1758 \\ \hline
-%%      rd73\_252                           & 3633         & 2406                 & 3444             & 189                     & 5.2                         & -1038                      & -43.14      & 654  \\ \hline
-%%      sao2\_257                           & 4333         & 2602                 & 2476             & 1857                    & 42.86                       & 126                        & 4.84        & 51   \\ \hline
-%%      sqn\_258                            & 5593         & 3466                 & 4388             & 1205                    & 21.54                       & -922                       & -26.6       & 621  \\ \hline
-%%      sym10\_262                          & 13363        & 8050                 & 7636             & 5727                    & 42.86                       & 414                        & 5.14        & 84   \\ \hline
-%%      sym9\_148                           & 18403        & 11776                & 10516            & 7887                    & 42.86                       & 1260                       & 10.7        & 146  \\ \hline
-%%      sym9\_193                           & 10647        & 6420                 & 6084             & 4563                    & 42.86                       & 336                        & 5.23        & 88   \\ \hline
-%%      z4\_268                             & 2583         & 1662                 & 2756             & -173                    & -6.7                        & -1094                      & -65.82      & 428 \hline
-%%    \end{tabular}
-%%    \center
-%%    \label{table-results}
-%%  \end{table*}
-
+ %% As already established in ~\cite{bib-rtof}, replacing Toffoli gates in this manner creates an advantage in the
+ %% majority of cases. Therefore, to understand the true impact of our phase correction method, we scrutinize
+ %% these latter numbers more closely. 
 
  \subsection{Analysis}
  \label{sec:exp_an}
  The first thing that we can see is that because of the phase correction logic, the Naive method often performs
- worse than Pairwise, and many times worse than leaving Toffoli gates as is. This is because phase functions
- get overly complicated, as indicated by the giant differences between the T-counts of the Naive method and the
- Pairwise method. The Naive method will need significant changes such as introducing the $RTOF_S$ gate in order to
- become practicale, and indeed the vsNaive numbers show an overwhelming advantage in favor of the Proposed method. 
+ worse than Pairwise. Mmany times it performs worse than the AllToffoli method. This is because phase functions
+ get overly complicated. This is seen in the substantial differences between the T-counts of the Naive method and the
+ Pairwise method. The Naive method will need significant improvements such as introducing the $RTOF_S$ in order to
+ become practical. Indeed the vsNaive numbers show an overwhelming advantage in favor of the Proposed method. 
 
  \blueout{
  The numbers for vsNaive should be considered against the vsToffoli numbers, which show that the Proposed method has, on average, 27.57\% lower T-count than the AllToffoli case.

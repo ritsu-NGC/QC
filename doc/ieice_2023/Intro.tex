@@ -2,13 +2,12 @@
    \kern-3pt\hrule width 2truein \kern 2.6pt} % the \hrule is .4pt high
 \section{Introduction}
 
-Boolean functions are often used as essential components in quantum algorithms, such as oracles
-and cost functions; these are calculated using the circuit model called
+Boolean functions are often used as essential components in quantum algorithms. These are calculated using the circuit model called
 {\it quantum Boolean circuits}~\cite{bib-circuit}, which are quantum circuits that realize Boolean functions.
 To realize such quantum Boolean circuits, a
 Toffoli gate is often used as a logic primitive. However, as three qubit operations do not occur
-naturally in the two level systems that modern quantum computers are made of, these Toffoli gates
-have to be in turn, composed of physically realizable gates, such as the S-, CNOT, and T-gates. (e.g., the
+naturally in the two level systems that enable modern quantum computers, these Toffoli gates
+have to be in turn, composed of physically realizable gates, such as the S-gate, CNOT gate, and T-gate. (e.g., the
 Clifford+T~\cite{bib-gates} basis gate set).
 
 As qubits are famously prone to error and perturbation, it is often useful to consider a
@@ -25,7 +24,7 @@ calculate the same logic function as a Toffoli gate but with a lower T-count by 
 {\it relative phase} among its output quantum states, which means
 that the phase introduced is dependent on the component of the quantum state it acts on. Because of the relative
 phase, we cannot simply replace a Toffoli gate with an RTOF in general. In~\cite{bib-rtof},
-we see an application of this in the decomposition of multiple-control
+we see an application of this principle in the decomposition of multiple-control
 Toffoli gate using pairs of RTOFs that are inverses of each other.
 
 
@@ -51,11 +50,10 @@ can be replaced by RTOFs without increasing T-count in this manner. We list the 
 The paper is structured as follows. Section~\ref{Sec:prelim} provides necessary information
 to understand this paper. Then, Section~\ref{Sec:previous} explains
 our idea on how to utilize RTOFs to reduce the T-count  
-of quantum Boolean circuits~\cite{bib-sousai} and subsequently correct the phase. After introducing 
-our original idea, Section~\ref{Sec:proposed} proposes our new variant 
-of the RTOF with an algorithm to reduce the T-count of quantum
-Boolean circuits by simplifying the phase correction. Our experimental results 
-in Section~\ref{Sec:exp} confirm that our method can indeed reduce
-the T-count of quantum Boolean circuits in certain cases that we identify. Finally
+of quantum Boolean circuits~\cite{bib-sousai} and subsequently correct the phase. Section~\ref{Sec:proposed}
+proposes our enhancements, including a new variant
+of the RTOF as well as an algorithm to reduce the T-count of quantum
+Boolean circuits by simplifying the phase correction logic. We explain our experimental methodology
+and detail our experimental results in Section~\ref{Sec:exp}. Finally
 Section~\ref{Sec:concl} concludes the paper with our future work.  
 
