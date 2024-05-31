@@ -127,10 +127,10 @@ The numbers from the experiments in Table~\ref{table-results} are as follows:
  \item {\it vsToffoli} is $(AllToffoli - Proposed) / AllToffoli$ i.e. this measures the effect of doing the
    Proposed method vs. not doing anything at all.
  \item {\it vsNaive} is $(Naive - Proposed) / Naive$ and measures the effectiveness of introducing the
-   $RTOF_S$ gate and its corresponding input reassignments to the Naive method described in Sec.~\ref{Subsec:Erasing}.
+   $RTOF_S$ and its corresponding input reassignments to the Naive method described in Sec.~\ref{Subsec:Erasing}.
  \item {\it vsJust$RTOF_S$} is $(JustRTOF_S - Proposed) / JustRTOF_S$ and is meant to measure the effectiveness of
    the heuristic introduced in Sec.~\ref{Subsec:alt-rtof} by comparing the Proposed method to merely introducing
-   the $RTOF_S$ gate.
+   the $RTOF_S$.
  \item {\it vsPairwise} is the result of the equation $(Pairwise - Proposed) / Pairwise$. One may
    notice that the Pairwise method merely comprises the Toffoli replacement procedure in Algorithm \ref{algo}.
    This means that the comparison is to measure the impact of the generated phase correction elements vs. merely
@@ -146,7 +146,7 @@ The numbers from the experiments in Table~\ref{table-results} are as follows:
  The first thing that we can see is that because of the phase correction logic, the Naive method often performs
  worse than Pairwise. Mmany times it performs worse than the AllToffoli method. This is because phase functions
  get overly complicated. This is seen in the substantial differences between the T-counts of the Naive method and the
- Pairwise method. The Naive method will need significant improvements such as introducing the $RTOF_S$ gate in order to
+ Pairwise method. The Naive method will need significant improvements such as introducing the $RTOF_S$ in order to
  become practical. Indeed the vsNaive numbers show an overwhelming advantage in favor of the Proposed method. 
 
  \blueout{

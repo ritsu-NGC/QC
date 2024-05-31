@@ -94,29 +94,25 @@
 Quantum computers internally represent data as \emph{qubits}, which are quantum systems that can
 take on the states $\ket{0}$ and $\ket{1}$.  We can combine these qubits into bit strings to
 create multi-qubit states. In particular there exists a specific set of these called the
-\emph{computational basis states} which are of the form $\ket{x_0}\ket{x_1}\cdots\ket{x_{n-1}}=\ket{\mathbf{x}}, x_{0}x_{1}\cdots{x_{n-1}}=x,x \in \{0,1\}^n$,
+\emph{computational basis states} which are of the form $\ket{x_0}\ket{x_1}\cdots\ket{x_{n-1}}=\ket{\mathbf{x}}, x_{0}x_{1}\cdots{x_{n-1}}=\mathbf{x},\mathbf{x} \in \{0,1\}^n$,
 where $n$ is the number of qubits in the system. These computational basis states
 can in turn be used in linear combination to express a generalized quantum state
-$\ket{\psi} = \sum_{k \in [0,1]^n} e^{i {\theta}(k)} \ket{k}, k \in \{0,1\}^n$, where ${\theta}(k)\in [-\pi,\pi]$ is
+$\ket{\psi} = \sum_{k \in [0,1]^n} e^{i {\theta}(\mathbf{k})} \ket{\mathbf{k}}, \mathbf{k} \in \{0,1\}^n$, where ${\theta}(\mathbf{k})\in [-\pi,\pi]$ is
 an arbitrary phase that is a function of $k$. 
 
 \emph{Quantum gates} map quantum states $\ket{\psi} = \sum_{k \in [0,1]^n} e^{i {\theta}(k)} \ket{k}$ to
 other quantum states $\ket{\phi} = \sum_{j \in [0,1]^n} e^{i {\theta}(j)} \ket{j}$.
 
-In this paper, we consider the elementary gate set consisting of the $H$-, $CNOT$, $T$-, $T^{\dagger}$-  (the inverse of $T$), $S$-, and $S^{\dagger}$-gates (the inverse of $S$), known as the \emph{Clifford+T basis gate set}. We describe
-their behavior in Fig. \ref{fig-basis}. In the fault-tolerant paradigm, $T$/$T^{\dagger}$-gates are much more expensive to implement than
-the $H$-, $CNOT$, and $S$-/$S^{\dagger}$-gates. This means that the number of T-gates is key to lowering the cost of
+In this paper, we consider the elementary gate set consisting of the $H$-gate, $CNOT$, $T$-gate, $T^{\dagger}$-gate  (the inverse of the $T$-gate), $S$-gate, and $S^{\dagger}$-gate (the inverse of the $S$-gate), known as the \emph{Clifford+T basis gate set}. We describe
+their behavior in Fig. \ref{fig-basis}. In the fault-tolerant paradigm, $T$-gates and $T^{\dagger}$-gates are much more expensive to implement than
+$H$-gate, $CNOT$, $S$-gate, and $S^{\dagger}$-gates. This means that the number of T-gates is key to lowering the cost of
 the implementation. Hereafter, we will refer to the set of the T-gate and the T$^{\dagger}$-gate as ``T-gates'', and the set of the S-gate and the S$^{\dagger}$-gate ``S-gates'', unless otherwise noted.
 
 When this set of gates is assembled into a network, we call
-the result a \emph{quantum circuit}. In quantum circuit, inputs come in from the left,
+the result a \emph{quantum circuit}. In a quantum circuit, inputs come in from the left,
 gates are applied in order from left to right, and outputs go out from
 the right. Quantum circuits also have \emph{output qubits}, which
-are the qubits that output quantum states to be measured or used by other quantum circuits. However,
-due to the nature of measurement of qubits, any qubits that are not output qubits will need to
-be restored to the state they were in when the quantum circuit first started.
-We call the action of restoring these non-output qubits to their original states
-\emph{uncomputation}.
+are the qubits that output quantum states to be measured or used by other quantum circuits. 
 
 \subsection{Quantum Boolean Circuits}
 % To utilize quantum computation for solving a specific computational
@@ -129,6 +125,14 @@ In this paper, we consider {\it quantum Boolean circuits}~\cite{bib-circuit}. Th
 
 \blueout{
 Recall that to implement arbitrary Boolean functions, we need both a NOT and either an OR or an AND operation. The sequence of H-gate, S-gate, S-gate, H-gate, gives us the mapping $\ket{0} \rightarrow \ket{1},\ket{1} \rightarrow \ket{0}$. This thus gives us a way to realize the NOT operation. The Toffoli gate, depicted in Fig.~\ref{toffoli}, provides a way to realize the AND operation by implementing the mapping $\ket{x_0}\ket{x_1}\ket{x_2} \rightarrow \ket{x_0}\ket{x_1}\ket{(x_0 \cdot x_1) \oplus x_2}$. If the third qubit is instead set to $x_2 = 0$, we can thus realize the function $x_0 \cdot x_1$ on that qubit with a Toffoli gate. As we can see from Fig.~\ref{toffoli}, Toffoli gates can also be implemented using the Clifford+T gate set. Given these sets of gates, we can therefore realize Boolean operations using the quantum gate set described in Sec.~\ref{Subsec:qubits}. We will call Boolean operations that use the Toffoli gate depicted in Fig.~\ref{toffoli} the \emph{All-Toffoli case}.
+}
+
+\blueout{
+Finally, one aspect of quantum Boolean circuits is when they are implemented to use qubits to store values temporarily during the computation, there is a need to restore these qubits to their original values.
+This is due to the nature of measurement of qubits. This means that any qubits that are not output qubits will need to
+be restored to the state they were in when the quantum circuit first started.
+We call the action of restoring these non-output qubits to their original states
+\emph{uncomputation}.
 }
 \begin{figure}[t]
   \begin{minipage}{\linewidth}
@@ -163,7 +167,7 @@ Recall that to implement arbitrary Boolean functions, we need both a NOT and eit
     \begin{center}
        \scalebox{0.9}{
         \begin{tabular}{c|c}      \hline
-          input & $\theta(\mathbf{x})$  \\\hline
+          $\mathbf{x}$ & $\theta(\mathbf{x})$  \\\hline
           000   & 0      \\
           001   & 0      \\
           010   & 0      \\

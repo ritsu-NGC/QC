@@ -24,7 +24,7 @@ gates.
        \scalebox{0.9}{ 
          \begin{tabular}{c|c|c|c}
            \hline
-           input & $F_{\pi/2}$ & $F_{\pi}$ & $F_{3\pi/2}$ \\ \hline
+           $mathbf{x}$ & $F_{\pi/2}$ & $F_{\pi}$ & $F_{3\pi/2}$ \\ \hline
            000   & 0           & 0         & 0            \\
            001   & 0           & 0         & 0            \\
            010   & 0           & 0         & 0            \\
@@ -43,7 +43,7 @@ gates.
 
 
 \begin{definition}
-  \algblueout{For an $n$-input quantum Boolean circuit, an {\bf added phase function} is defined as a mapping from one specific pattern of $n$ inputs, $\mathbf{x}$, to the resulting phase to the input state corresponding to $x$ by the circuit. In the following, we use the following notation $P(\mathbf{x})$ to denote an added phase function:
+  \algblueout{For an $n$-input quantum Boolean circuit, an {\bf added phase function} is defined as a mapping from one specific pattern of $n$ inputs, $\mathbf{x}$, to the resulting phase to the input state corresponding to $\mathbf{x}$ by the circuit. In the following, we use the following notation $P(\mathbf{x})$ to denote an added phase function:
     \begin{equation}
       P(\textbf{x}) = \theta \ (0 \le \theta < 2\pi).
     \end{equation}
@@ -51,7 +51,7 @@ gates.
 \end{definition}
 
 \blueout{
-For example, recall again the function for the relative phase for the $RTOF$ $\theta(\mathbf{x})$, which is illustrated in Table~\ref{table-rtof}. This is the phase as a function of its inputs, and so we can consider this the added phase function of the RTOF. We can also express it as $\theta(\mathbf{x})= \frac{\pi}{2}(x_0 x_1 \overline{x_2}) + \pi (x_0 \overline{x_1}  x_2) + \frac{3\pi}{2} (x_0 x_1 x_2)$, which will be useful in our next definition. We see it outlined in truth table form in Table~\ref{fig-rtof}. Here we can see that, for example, the input $\ket{101}$ will map to $e^{i(3\pi/2)}\ket{101}$ (that is, an identity for the state, with a relative phase of $3\pi/2$). 
+For example, recall again the function for the relative phase for the $RTOF$ $\theta(\mathbf{x})$, which is illustrated in Table~\ref{table-rtof}. This is the phase as a function of its inputs, and so we can consider this the added phase function of the RTOF. We can also express it as $\theta(\mathbf{x})= \frac{\pi}{2}(x_0 x_1 \overline{x_2}) + \pi (x_0 \overline{x_1}  x_2) + \frac{3\pi}{2} (x_0 x_1 x_2)$, which will be useful in our next definition. We see it outlined in truth table form in Table~\ref{table-rtof}. Here we can see that, for example, the input $\ket{101}$ will map to $e^{i(3\pi/2)}\ket{101}$ (that is, an identity for the state, with a relative phase of $3\pi/2$). 
 }
 We use this in the following definition that is used in our proposed method.
 \begin{definition}
@@ -63,7 +63,9 @@ We use this in the following definition that is used in our proposed method.
 \end{displaymath}
 \end{definition}
 
-As an example, recall the added phase function for the $RTOF$ $\theta(\mathbf{x})= \frac{\pi}{2}(x_0 x_1 \overline{x_2}) + \pi (x_0 \overline{x_1}  x_2) + \frac{3\pi}{2} (x_0 x_1 x_2)$. We can take $F_{\frac{\pi}{2}} = x_0 x_1 \overline{x_2}$, $F_{\pi} = x_0 \overline{x_1}  x_2$, and $F_{\frac{3\pi}{2}} = x_0 x_1 x_2$. These $F_{\frac{\pi}{2}},F_{\pi},F_{\frac{3\pi}{2}}$, then we can express the added phase function as $\theta(\mathbf{x}) = (\pi / 2) F_{\frac{\pi}{2}} + \pi F_{\pi} + (3\pi / 2) F_{\frac{3\pi}{2}}$. These $F_{\frac{\pi}{2}},F_{\pi},F_{\frac{3\pi}{2}}$ are thus phase functions that will be used to calculate our corrections later. We show these values in truth table form in Table~\ref{table-F}. As in the example in Definition 1, we can see that for input $\ket{101}$, $F_{3\pi/2} = 1$, which means that $P(\textbf{x})=3\pi/2$, in turn meaning that $\ket{101} \rightarrow e^{i3\pi/2}\ket{101}$.
+For legibility reasons, we drop $F_{\theta}$'s dependence on $(\mathbf{x})$ from the notation from here on out.
+
+As an example, recall the added phase function for the $RTOF$ $\theta(\mathbf{x})= \frac{\pi}{2}(x_0 x_1 \overline{x_2}) + \pi (x_0 \overline{x_1}  x_2) + \frac{3\pi}{2} (x_0 x_1 x_2)$. We can take $F_{\frac{\pi}{2}} = x_0 x_1 \overline{x_2}$, $F_{\pi} = x_0 \overline{x_1}  x_2$, and $F_{\frac{3\pi}{2}} = x_0 x_1 x_2$. With these $F_{\frac{\pi}{2}},F_{\pi},F_{\frac{3\pi}{2}}$, we can then express the added phase function as $\theta(\mathbf{x}) = (\pi / 2) F_{\frac{\pi}{2}} + \pi F_{\pi} + (3\pi / 2) F_{\frac{3\pi}{2}}$. These $F_{\frac{\pi}{2}},F_{\pi},F_{\frac{3\pi}{2}}$ are thus phase functions that will be used to calculate our corrections later. We show these values in truth table form in Table~\ref{table-F}. As in the example in Definition 1, we can see that for input $\ket{101}$, $F_{3\pi/2}(101) = 1$, which means that $P(\textbf{101})=3\pi/2$, in turn meaning that $\ket{101} \rightarrow e^{i3\pi/2}\ket{101}$.
 
 %% \begin{equation}
 %%   \theta(x_0,x_1,x_2) = \frac{\pi}{2} F_{\frac{\pi}{2}} + \pi F_{\pi} + \frac{3\pi}{2} F_{\frac{3\pi}{2}} \nonumber
@@ -113,7 +115,7 @@ Hereafter, we will use the phrase ``phase function/added phase function \emph{at
 We now present an outline of how to go about replacing the Toffoli gates with RTOFs and erase the relative
 phases. Because it has a lot in common with our proposed method later, we only present its rough outline and then
 illustrate in the following example how it is executed. We subsequently demonstrate what are some inherent issues
-will need to be addressed before proposing the full algorithm.
+that will need to be addressed before proposing the full algorithm.
 
 
 \begin{itemize}[noitemsep,topsep=0pt]
@@ -121,7 +123,7 @@ will need to be addressed before proposing the full algorithm.
 \item[2] \blueout{Calculate $F_{\frac{\pi}{2}}, F_\pi, F_{\frac{3\pi}{2}}$, the phase functions for the relative phases introduced by the previous step.}
 \item[3] \blueout{For each gate $g_i$, calculate the Boolean logic function $f_{i,j}(\textbf{x})$ at its target bit $q_j$ after applying $g_i$, where $i$ is an index we use to iterate through the gates, $x \in \{0,1\}^n$, $j$ is an index for the qubit, and $n$ is the number of input qubits. We then save $f_{i,j}(\textbf{x})$ for later use.
 \item[4] Once we have calculated all $f_{i,j}(\textbf{x})$, search the circuit for any $f_{i,j}(\textbf{x})$ that is identical to one of $F_{\frac{\pi}{2}}, F_\pi, F_{\frac{3\pi}{2}}$.}
-\item[5] \blueout{For every such $f_{i,j}(\textbf{x})$ found, the appropriate number of S-gates are then applied to the location where the $F_{\theta}$ $f_{i,j}(\textbf{x})$ is associated with is realized, e.g. if $f_1$ = $F_{\frac{\pi}{2}}$, then a single S-gate is applied to the target bit of $g_1$, which then drives the S-gate according to $F_{\frac{\pi}{2}}$. We subsequently remove this $F_{\theta}$ from further searches.}
+\item[5] \blueout{For every such $f_{i,j}(\textbf{x})$ found, the appropriate number of S-gates are then applied to the location where the $F_{\theta}$ $f_{i,j}(\textbf{x})$ is associated with is realized, e.g. if $f_1,j$ = $F_{\frac{\pi}{2}}$, then a single S-gate is applied to $q_j$, the target bit of $g_1$, which then drives the S-gate according to $F_{\frac{\pi}{2}}$. We subsequently remove this $F_{\theta}$ from further searches.}
 \item[6] \blueout{If no $f_{i,j}(\textbf{x})$ is found, a circuit implementing the remaining $F_{\frac{\pi}{2}}, F_\pi, F_{\frac{3\pi}{2}}$ not found is synthesized to drive the appropriate S-gates on an ancilla qubit and prepended to the circuit. These act on ancilla bits $p_0,p_1,p_2$, respectively, such that their final state values are $\ket{0}$. Collectively, these circuits create the state $e^{-i(P(\textbf{x}))}\ket{000}$ for the added phase function $P(\textbf{x})$. When these states are added to the original set of qubits $e^{iP(\textbf{x})}\ket{\psi}$ to create the system $e^{-i(P(\textbf{x}))}\ket{000}e^{iP(\textbf{x})}\ket{\psi}$, they erase the relative phase $e^{-iP(\textbf{x})}$ and we are left with $\ket{000}\ket{\psi}$.}
 \end{itemize}
 
@@ -133,7 +135,7 @@ Hereafter we will refer to this method as the \emph{Naive method}. We illustrate
 \algblueout{
   We transform the circuit in Fig~\ref{sample} using the Naive method.
   Table \ref{table-sample} shows the process of calculating the Boolean
-  and phase functions. Each of the cells shows the truth values of the functions $f_{i,j}(\textbf{x})$ at the labeled gate $g_i$, as a one hot string, denoting the value $f_{i,j}(x=000),f_{i,j}(x=001),\cdots,f_{i,j}(x=111)$, where $x_0,x_1,x_3=x$, from left to right. We start from $init$, where $f_{0,j}(\textbf{x})=x_j, j\neq3$ and $f_{0,3}=0$. We denote the added phase function $P(\textbf{x})$ and show its value at every $g_i$.
+  and phase functions. Each of the cells shows the truth values of the functions $f_{i,j}(\textbf{x})$ at the labeled gate $g_i$, as a one hot string, denoting the value $f_{i,j}(\mathbf{x}=000),f_{i,j}(\mathbf{x}=001),\cdots,f_{i,j}(\mathbf{x}=111)$, where $x_0,x_1,x_3=\mathbf{x}$, from left to right. We start from $init$, where $f_{0,j}(\textbf{x})=x_j, j\neq3$ and $f_{0,3}=0$. We denote the added phase function $P(\textbf{x})$ and show its value at every $g_i$.
 
   We start by calculating the action of $g_1$. $g_1$ acts on $q_1$ and now implements the function $f_{1,1}(\textbf{x}) = x_0 \oplus x_1$ such that $q_1 = \ket{x_0 \oplus x_1}$ at $g_1$. We adjust the $q_1$ line in the $g_1$ cell to reflect this function. We do the same for $g_2$ and $g_3$, which are Toffoli gates. Note that we do not calculate the added phase here; this is because their contribution to the total added phase function will be canceled by its corresponding uncomputation gates $g_{20}$ and $g_{19}$ respectively. 
 
@@ -211,12 +213,12 @@ As we will see in Section \ref{Sec:exp}, correcting for three different added ph
 
 We can immediately see the advantage of the $RTOF_S$ here. It means each individual $RTOF_S$ contributes a phase of $\pi$ on the $\ket{101}$ state and subsequent phase-correcting quantum Boolean circuit would only need to act on the $\pi$ phase. 
 
-Another observation is that swapping the CNOT connections of the $RTOF_S$ function, as depicted in Fig.~\ref{alt-rtof},  moves the relative phase to different states without affecting the final Boolean function. It is therefore possible to manipulate the final phase function just by an appropriate choice of $RTOF_S$. We observe that a Boolean function $f$ with $n$ inputs generally require more gates to implement as its ON-set (the number of fulfilling assignments) approaches $2^{n-1}$, or half the total number of possibilities are in the ON-set. We therefore assign the inputs according to whichever assignment pushes the ON-set closer to either 0 or $2^n$. If the ON-set is the same with either assignment, then the input with a ``lower index'' (defined in Algorithm~\ref{pick-algo} is chosen as ``a''. We describe this process using Algorithm~\ref{pick-algo}.
+Another observation is that swapping the CNOT connections of the $RTOF_S$ function, as depicted in Fig.~\ref{alt-rtof},  moves the relative phase to different states without affecting the final Boolean function. It is therefore possible to manipulate the final phase function just by an appropriate choice of $RTOF_S$. We observe that a Boolean function $f$ with $n$ inputs generally requires more gates to implement as its ON-set (the number of fulfilling assignments) approaches $2^{n-1}$, or half the total number of possibilities are in the ON-set. We therefore assign the inputs according to whichever assignment pushes the ON-set closer to either 0 or $2^n$. If the ON-set is the same with either assignment, then the input with a ``lower index'' (defined in Algorithm~\ref{pick-algo} is chosen as ``a''. We describe this process using Algorithm~\ref{pick-algo}.
 
 We can see that the above manipulation is made much easier by using the $RTOF_S$. Because all the $RTOF_S$ only add $\pi$ to the total added phase function, this limits our comparison to one phase function $F_{\pi}$.
 
 \blueout{
-Finally, we observe that adding two S-gates at arbitrary points on the input qubits can change the phase function but maintain the same Boolean mapping. We can thus search for an appropriate point to insert the S-gates on the output qubits to possibly affect the final phase function. Searching for this appears to be difficult at first glance. However, suppose a circuit has a set of gates $g_0,\cdots,g_n$ and the associated functions $f_0,\cdots,f_n$, defined as in Section~\ref{Subsec:Erasing}. The original phase function of the circuit is $F_{\pi} = F_{\pi_{g_0}} \oplus \cdots F_{\pi_{g_{i-1}}} \oplus F_{g_i} \cdots \oplus F_{\pi_{g_n}}$, where each $F_{\pi_{g_i}}$ denotes the phase function from $g_i$. We select a gate $g_i$ that implements the function $f_{i,j}$ from that set. We then apply two S-gates after its target bit $q_j$, the added phase function of the whole circuit thus becomes $F_{\pi_{new}} = F_{\pi_{g_0}} \oplus \cdots F_{\pi_{g_{i-1}}} \oplus F_{g_i} \oplus f_{i,j} \oplus \cdots \oplus F_{\pi_{g_n}}$. By commutativity of the XOR, we can also calculate it as $F_{\pi_{new}} = F_{\pi_{g_0}} \oplus \cdots F_{\pi_{g_n}}  \cdots \oplus F_{g_n} \oplus f_{i,j} = F_{\pi} \oplus f_{i,j} $. Again, using the same ON-set heuristic we used for the input assignments, we thus have a way to reduce the T-count of correcting the resulting added phase function. For any such $f_{i,j}$, if $F_{\pi} \oplus f_{i,j}$ has an ON-set closer to either 0 or $2^n$ than $F_{\pi}$, we add two S-gates after it. Otherwise, we leave the circuit as is and move on to $g_{i+1}$.
+Finally, we observe that adding two S-gates at arbitrary points on the input qubits can change the phase function but maintain the same Boolean mapping. We can thus search for an appropriate point to insert the S-gates on the output qubits to possibly affect the final phase function. Searching for this appears to be difficult at first glance. However, suppose a circuit has a set of gates $g_1,\cdots,g_n$ and their associated functions $f_1,\cdots,f_n$, defined as in Section~\ref{Subsec:Erasing}. The original phase function of the circuit is $F_{\pi} = F_{\pi_{g_1}} \oplus \cdots F_{\pi_{g_{i-1}}} \oplus F_{g_i} \cdots \oplus F_{\pi_{g_n}}$, where each $F_{\pi_{g_i}}$ denotes the phase function from $g_i$. We select a gate $g_i$ that implements the function $f_{i,j}$ from that set. We then apply two S-gates after its target bit $q_j$, the added phase function of the whole circuit thus becomes $F_{\pi_{new}} = F_{\pi_{g_1}} \oplus \cdots F_{\pi_{g_{i-1}}} \oplus F_{g_i} \oplus f_{i,j} \oplus \cdots \oplus F_{\pi_{g_n}}$. By commutativity of the XOR, we can also calculate it as $F_{\pi_{new}} = F_{\pi_{g_1}} \oplus \cdots F_{\pi_{g_n}}  \cdots \oplus F_{g_n} \oplus f_{i,j} = F_{\pi} \oplus f_{i,j} $. Again, using the same ON-set heuristic we used for the input assignments, we thus have a way to reduce the T-count of correcting the resulting added phase function. For any such $f_{i,j}$, if $F_{\pi} \oplus f_{i,j}$ has an ON-set closer to either 0 or $2^n$ than $F_{\pi}$, we add two S-gates after it. Otherwise, we leave the circuit as is and move on to $g_{i+1}$.
 }
 
 \begin{algorithm}[t]
@@ -254,7 +256,7 @@ Finally, we observe that adding two S-gates at arbitrary points on the input qub
       \State \textit{containing $RTOF$ gates in place of Toffoli gates.}
       \State \textit{$\boldmath{x}$ : an n-bit string $x_{n}x_{n-1}\cdots x_1$}*/
       \For{every $f_{0,j}$}
-         \State $f_{0,j}$ $\leftarrow$ $x_j$
+         \State $f_{0,j}$ $\leftarrow$ $x_j$ //input qubits initialized to $x_j$
       \EndFor
       \State $P$ $\leftarrow$ $FALSE$
       \State /*
