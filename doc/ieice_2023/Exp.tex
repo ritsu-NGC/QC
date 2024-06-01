@@ -15,7 +15,7 @@
 
  To have a good distribution of circuits, we take benchmarks from RevLib generated with the methods from
  ~\cite{bib-wd-2009} (WD:2009), ~\cite{bib-ftr-2007} (FTR:2007), and ~\cite{bib-mds-2005} (MDS:2005).
- FTR:2007 is an Exclusive Sum of Products (ESOP) based method that cascades the ESOP terms on the
+ FTR:2007 is an \blueout{Exclusive Sum of Products (ESOP)} based method that cascades the ESOP terms on the
  output qubits, and implements each product term as an MPMCT
  gate. This is shown in Fig~\ref{fig-ftr-2007}. As such, it needs no uncompute logic and every single
  gate contributes to the phase function. These are chosen to measure the contribution of the phase
@@ -86,7 +86,7 @@
  \blueout{
  Additionally, while we used examples in this paper consisting only of NOT, CNOT,
  and Toffoli gates (NCT), very few circuits in our benchmark set limit themselves to this
- set of gates. Within our benchmarks, we see many that use Multi-Polarity Multiple Control (MPMCT) gates. While these are not in our original set, we can nonetheless get a T-count for them by using the clean-ancilla MPMCT decomposition method in~\cite{bib-rtof}. For MPMCTs implemented without a relative phase, we get a T-count of $8n-17$ for inputs $n \geq 4$ (note that the three-input case is the Toffoli that we have already studied here). For MPMCT gates implemented up to a relative phase, we get a T-count of $8n-14$.
+ set of gates. Within our benchmarks, we see many that use Multi-Polarity Multiple Control (MPMCT) gates. While these are not in our original set, we can nonetheless get a T-count for them by using the clean-ancilla MPMCT decomposition method in~\cite{bib-rtof}. For MPMCTs implemented without a relative phase, we get a T-count of $8n-17$ for inputs $n \geq 4$ (note that the three-input case is the Toffoli gate that we have already studied here). For MPMCT gates implemented up to a relative phase, we get a T-count of $8n-14$.
  }
  
  %% To be able to use these benchmarks with our method,
@@ -144,14 +144,14 @@ The numbers from the experiments in Table~\ref{table-results} are as follows:
  \subsection{Analysis}
  \label{sec:exp_an}
  The first thing that we can see is that because of the phase correction logic, the Naive method often performs
- worse than Pairwise. Mmany times it performs worse than the AllToffoli method. This is because phase functions
+ worse than Pairwise. Many times it performs worse than the AllToffoli method. This is because phase functions
  get overly complicated. This is seen in the substantial differences between the T-counts of the Naive method and the
  Pairwise method. The Naive method will need significant improvements such as introducing the $RTOF_S$ in order to
  become practical. Indeed the vsNaive numbers show an overwhelming advantage in favor of the Proposed method. 
 
  \blueout{
  The numbers for vsNaive should be considered against the vsToffoli numbers, which show that the Proposed method has, on average, 27.57\% lower T-count than the AllToffoli case.
- While the advantage of the Naive method is unclear in many cases, the Proposed method is much more unambiguous in its advantage over the AllToffoli.
+ While the advantage of the Naive method is unclear in many cases, the Proposed method is much more unambiguous in its advantage over the AllToffoli method.
  }
 
  \blueout{
@@ -160,8 +160,8 @@ The numbers from the experiments in Table~\ref{table-results} are as follows:
  differs greatly between WD:2009, FTR:2007, and MDS:2005. Because FTR:2007 does not have any uncomputation logic and
  every gate contributes to the overall phase function, this means that its T-count savings is dominated by implementing
  the Toffoli gates that comprise each MPMCT in a relative phase manner. However, this is balanced out by the
- T-count of the phase correction logic. We see that the benchmarks for FTR:2007 vastly underperform, on average, the
- benchmarks taken from the other two sources.
+ T-count of the phase correction logic. We see that the benchmarks for FTR:2007 have vastly higher T-counts, on average, the
+ benchmarks taken from the other two sources under the Proposed method.
  }
  
  Finally, vsJust$RTOF_S$ shows only a modest contribution by the heuristic input reassignment, and is many times actually detrimental

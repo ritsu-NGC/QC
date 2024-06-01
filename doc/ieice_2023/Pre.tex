@@ -49,7 +49,7 @@
     \hspace{5mm}
     \centering
     \begin{align}
-      & & \begin{bmatrix}
+      & & \frac{1}{\sqrt{2}} \begin{bmatrix}
         1 & 1 \\
         1 & -1
       \end{bmatrix} \nonumber
@@ -124,14 +124,12 @@ are the qubits that output quantum states to be measured or used by other quantu
 In this paper, we consider {\it quantum Boolean circuits}~\cite{bib-circuit}. These are a special class of quantum circuits that map computational basis states to other computational basis states. These are equivalent to classical Boolean functions since manipulating the computational basis states is equivalent to manipulating bit-strings.
 
 \blueout{
-Recall that to implement arbitrary Boolean functions, we need both a NOT and either an OR or an AND operation. The sequence of H-gate, S-gate, S-gate, H-gate, gives us the mapping $\ket{0} \rightarrow \ket{1},\ket{1} \rightarrow \ket{0}$. This thus gives us a way to realize the NOT operation. The Toffoli gate, depicted in Fig.~\ref{toffoli}, provides a way to realize the AND operation by implementing the mapping $\ket{x_0}\ket{x_1}\ket{x_2} \rightarrow \ket{x_0}\ket{x_1}\ket{(x_0 \cdot x_1) \oplus x_2}$. If the third qubit is instead set to $x_2 = 0$, we can thus realize the function $x_0 \cdot x_1$ on that qubit with a Toffoli gate. As we can see from Fig.~\ref{toffoli}, Toffoli gates can also be implemented using the Clifford+T gate set. Given these sets of gates, we can therefore realize Boolean operations using the quantum gate set described in Sec.~\ref{Subsec:qubits}. We will call Boolean operations that use the Toffoli gate depicted in Fig.~\ref{toffoli} the \emph{All-Toffoli case}.
+Recall that to implement arbitrary Boolean functions, we need both a NOT and either an OR or an AND operation. The sequence of H-gate, S-gate, S-gate, H-gate, gives us the mapping $\ket{0} \rightarrow \ket{1},\ket{1} \rightarrow \ket{0}$. This thus gives us a way to realize the NOT operation. The Toffoli gate, depicted in Fig.~\ref{toffoli}, provides a way to realize the AND operation by implementing the mapping $\ket{x_0}\ket{x_1}\ket{x_2} \rightarrow \ket{x_0}\ket{x_1}\ket{(x_0 \cdot x_1) \oplus x_2}$. As we can see from Fig.~\ref{toffoli}, Toffoli gates can also be implemented using the Clifford+T gate set. Given these sets of gates, we can therefore realize Boolean operations using the quantum gate set described in Sec.~\ref{Subsec:qubits}. We will call Boolean operations that use the Toffoli gate depicted in Fig.~\ref{toffoli} the \emph{All-Toffoli case}.
 }
 
 \blueout{
-Finally, one aspect of quantum Boolean circuits is when they are implemented to use qubits to store values temporarily during the computation, there is a need to restore these qubits to their original values.
-This is due to the nature of measurement of qubits. This means that any qubits that are not output qubits will need to
-be restored to the state they were in when the quantum circuit first started.
-We call the action of restoring these non-output qubits to their original states
+  Finally, when quantum Boolean circuits use qubits to store values temporarily during the computation, these values
+  can provide undesirable effects on the rest of the computation due to quantum entanglement. There is thus a need to restore these qubits to their original values in order to use the output qubits as input to other quantum circuit elements. We call the action of restoring these non-output qubits to their original states
 \emph{uncomputation}.
 }
 \begin{figure}[t]
@@ -188,7 +186,7 @@ We call the action of restoring these non-output qubits to their original states
  % \label{sec-rtof}
  % RTOFの論理，位相，コスト
 \blueout{
-The Relative-Phase Toffoli gate ($RTOF$)~\cite{bib-rtof} is a relative phase version of the Toffoli gate, depicted in Fig.~\ref{rtof}. Just like the Toffoli gate, it also realizes the Boolean function $(x_0 \cdot x_1) \oplus x_2$. However, it does this at the expense of a relative phase, such that the whole map is $\ket{x_0}\ket{x_1}\ket{x_2} \rightarrow e^{i\theta(x_0,x_1,x_2)} \ket{x_0}\ket{x_1}\ket{(x_0 \cdot x_1) \oplus x_2}$ where $\theta(x_0,x_1,x_2) = \frac{\pi}{2}(x_0 x_1 \overline{x_2}) + \pi (x_0 \overline{x_1}  x_2) + \frac{3\pi}{2} (x_0 x_1 x_2)$. We express $\theta(x_0,x_1,x_2)$ in truth table form in Fig.~\ref{table-rtof}. In exchange for this relative phase, the same Boolean mapping that cost 7 T-gates in Fig.~\ref{rtof} can now be implemented in 4 T-gates in Fig.~\ref{rtof}. Similarly, we can also imagine that the $RTOF$'s inverse, the $RTOF^{\dagger}$, may be implemented using the inverse of the gates in Fig.~\ref{rtof}, applied in reverse order. Throughout this work, when we talk about RTOFs, we also include RTOF$^{\dagger}$s, unless noted otherwise. Note the double circle control on the input $\ket{x_0}$. This denotes which input is connected to the center CNOT gate. We will come back to this in Section~\ref{Sec:proposed} later. 
+The Relative-Phase Toffoli gate ($RTOF$)~\cite{bib-rtof} is a relative phase version of the Toffoli gate, depicted in Fig.~\ref{rtof}. Just like the Toffoli gate, it also realizes the Boolean function $(x_0 \cdot x_1) \oplus x_2$. However, it does this at the expense of a relative phase, such that the whole map is $\ket{x_0}\ket{x_1}\ket{x_2} \rightarrow e^{i\theta(x_0,x_1,x_2)} \ket{x_0}\ket{x_1}\ket{(x_0 \cdot x_1) \oplus x_2}$ where $\theta(x_0,x_1,x_2) = \frac{\pi}{2}(x_0 x_1 \overline{x_2}) + \pi (x_0 \overline{x_1}  x_2) + \frac{3\pi}{2} (x_0 x_1 x_2)$. We express $\theta(x_0,x_1,x_2)$ as a truth table in Fig.~\ref{table-rtof}. In exchange for this relative phase, the same Boolean mapping that cost 7 T-gates in Fig.~\ref{rtof} can now be implemented using 4 T-gates in Fig.~\ref{rtof}. The $RTOF$'s inverse, the $RTOF^{\dagger}$, implements the same Boolean mapping, but with a relative phase with the opposite sign. It can be easily checked that the $RTOF^{\dagger}$ may be implemented using the inverse of the gates in Fig.~\ref{rtof}, applied in reverse order. Throughout this work, when we talk about $RTOF$s, we also include $RTOF^{\dagger}$s, unless noted otherwise. Note the double circle control on the input $\ket{x_0}$. This denotes which input is connected to the center CNOT gate. We will come back to this in Section~\ref{Sec:proposed} later. 
 }
 
 Because of this added phase, $RTOF$s cannot be used naively in place of Toffoli gates. In the next section, we propose a method to erase the relative phase that accumulates from using these gates.
