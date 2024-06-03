@@ -65,20 +65,21 @@
    \scalebox{0.8}{
       \begin{tabular}{c|c|c|c|c|c|c|c|c|c|c|c}
         \hline
- Circuit\_Name & Type & AllToffoli & TGates & Naive & Just$RTOF_S$ & Pairwise & Proposed & vsJust$RTOF_S$\% & vsNaivee\% & vsPairwise\% & vsAllToffoli\% \\ \hline
-        cycle10\_2\_110 & MDS:2005 & 1561 & 29 & 948 & 892 & 976 & 892 & 6.28 & 5.91 & 8.61 & 42.86 \\ \hline
-        decod24-enable\_126 & MDS:2005 & 357 & 25 & 212 & 204 & 276 & 204 & 3.92 & 3.77 & 26.09 & 42.86 \\ \hline
-        hwb6\_56 & MDS:2005 & 4039 & 215 & 2748 & 2308 & 2950 & 2692 & 2.43 & 2.04 & 8.75 & 33.35 \\ \hline
-        hwb8\_115 & MDS:2005 & 30191 & 919 & 20444 & 17252 & 20006 & 20292 & 0.88 & 0.74 & -1.43 & 32.79 \\ \hline
-        rd53\_130 & MDS:2005 & 665 & 25 & 964 & 564 & 446 & 556 & 72.34 & 42.32 & -24.66 & 16.39 \\ \hline
-        mod5adder\_127 & WD:2009 & 413 & 21 & 396 & 236 & 296 & 404 & -3.39 & -2.02 & -36.49 & 2.18 \\ \hline
-        sym9\_317 & WD:2009 & 693 & 43 & 588 & 484 & 432 & 396 & 39.67 & 32.65 & 8.33 & 42.86 \\ \hline
-        rd73\_312 & WD:2009 & 679 & 45 & 1388 & 732 & 436 & 420 & 132.24 & 69.74 & 3.67 & 38.14 \\ \hline
-        mlp4\_245 & FTR:2007 & 9695 & 191 & 10140 & 8556 & 6110 & 8692 & 16.92 & 14.28 & -42.26 & 10.35 \\ \hline
-        rd73\_252 & FTR:2007 & 2835 & 111 & 5860 & 3044 & 1950 & 2940 & 95.93 & 49.83 & -50.77 & -3.7 \\ \hline
-        sao2\_257 & FTR:2007 & 3759 & 43 & 2652 & 2148 & 2274 & 2148 & 23.46 & 19 & 5.54 & 42.86 \\ \hline
-        sqn\_258 & FTR:2007 & 4347 & 91 & 3540 & 3676 & 2754 & 3708 & -4.57 & -4.75 & -34.64 & 14.7 \\ \hline
-        sym9\_148 & FTR:2007 & 12509 & 421 & 7148 & 7148 & 8408 & 7148 & 0 & 0 & 14.99 & 42.86 \\ \hline
+        Circuit\_Name & Type & AllToffoli & TGates & Naive & Just$RTOF_S$ & Pairwise & Proposed & vsJust$RTOF_S$\% & vsNaive\% & vsPairwise\% & vsAllToffoli\% \\ \hline
+        cycle10\_2\_110 & MDS:2005 & 1561 & 29 & 948 & 892 & 976 & 892 & 0 & -2.95 & 8.61 & 42.86 \\ \hline
+        decod24-enable\_126 & MDS:2005 & 357 & 25 & 212 & 204 & 276 & 204 & 0 & -30.19 & 26.09 & 42.86 \\ \hline
+        hwb6\_56 & MDS:2005 & 4039 & 215 & 2748 & 2308 & 2950 & 2692 & -16.64 & -7.35 & 8.75 & 33.35 \\ \hline
+        hwb8\_115 & MDS:2005 & 30191 & 919 & 20444 & 17252 & 20006 & 20292 & -17.62 & 2.14 & -1.43 & 32.79 \\ \hline
+        rd53\_130 & MDS:2005 & 665 & 25 & 964 & 564 & 446 & 556 & 1.42 & 53.73 & -24.66 & 16.39 \\ \hline
+        mod5adder\_127 & WD:2009 & 413 & 21 & 396 & 236 & 296 & 404 & -71.19 & 25.25 & -36.49 & 2.18 \\ \hline
+        sym9\_317 & WD:2009 & 693 & 43 & 588 & 484 & 432 & 396 & 18.18 & 26.53 & 8.33 & 42.86 \\ \hline
+        rd73\_312 & WD:2009 & 679 & 45 & 1388 & 732 & 436 & 420 & 42.62 & 68.59 & 3.67 & 38.14 \\ \hline
+        mlp4\_245 & FTR:2007 & 9695 & 191 & 10140 & 8556 & 6110 & 8692 & -1.59 & 39.74 & -42.26 & 10.35 \\ \hline
+        rd73\_252 & FTR:2007 & 2835 & 111 & 5860 & 3044 & 1950 & 2940 & 3.42 & 66.72 & -50.77 & -3.7 \\ \hline
+        sao2\_257 & FTR:2007 & 3759 & 43 & 2652 & 2148 & 2274 & 2148 & 0 & 14.25 & 5.54 & 42.86 \\ \hline
+        sqn\_258 & FTR:2007 & 4347 & 91 & 3540 & 3676 & 2754 & 3708 & -0.87 & 22.2 & -34.64 & 14.7 \\ \hline
+        sym9\_148 & FTR:2007 & 12509 & 421 & 7148 & 7148 & 8408 & 7148 & 0 & -17.63 & 14.99 & 42.86 \\ \hline\hline
+        Average & ~ & ~ & ~ & ~ & ~ & ~ & ~ & -3.25 & 20.08 & -8.80 & 27.57 \\ \hline
       \end{tabular}
     }
 \end{table*}
@@ -136,7 +137,8 @@ The numbers from the experiments in Table~\ref{table-results} are as follows:
    This means that the comparison is to measure the impact of the generated phase correction elements vs. merely
    performing the replacement of symmetric Toffoli gates.
  \end{itemize}
- 
+
+ At the bottom of the columns for vsToffoli, vsNaive, vsJust$RTOF_S$ and vsPairwise, we take the arithmetic average of each column and list it in the ``Average'' row.
  %% As already established in ~\cite{bib-rtof}, replacing Toffoli gates in this manner creates an advantage in the
  %% majority of cases. Therefore, to understand the true impact of our phase correction method, we scrutinize
  %% these latter numbers more closely. 
