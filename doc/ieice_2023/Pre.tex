@@ -94,8 +94,8 @@
 Quantum computers internally represent data as \emph{qubits}, which are quantum systems that can
 take on the states $\ket{0}$ and $\ket{1}$.  We can combine these qubits into bit strings to
 create multi-qubit states. In particular there exists a specific set of these called the
-\emph{computational basis states} which are of the form $\ket{x_0}\ket{x_1}\cdots\ket{x_{n-1}}=\ket{\mathbf{x}}, x_{0}x_{1}\cdots{x_{n-1}}=\mathbf{x},\mathbf{x} \in \{0,1\}^n$,
-where $n$ is the number of qubits in the system. These computational basis states
+\emph{computational basis states} which are of the form $\ket{x_0}\otimes\ket{x_1}\otimes\cdots\otimes\ket{x_{n-1}}=\ket{\mathbf{x}}$ where $x_{0}x_{1}\cdots{x_{n-1}}=\mathbf{x}$,$\mathbf{x} \in \{0,1\}^n$,
+where $n$ is the number of qubits in the system, and $\otimes$ is tensor multiplication between quantum states~\cite{bib-mike-and-ike}. These computational basis states
 can in turn be used in linear combination to express a generalized quantum state
 $\ket{\psi} = \sum_{k \in [0,1]^n} e^{i {\theta}(\mathbf{k})} \ket{\mathbf{k}}, \mathbf{k} \in \{0,1\}^n$, where ${\theta}(\mathbf{k})\in [-\pi,\pi]$ is
 an arbitrary phase that is a function of $k$. 
@@ -124,7 +124,7 @@ are the qubits that output quantum states to be measured or used by other quantu
 In this paper, we consider {\it quantum Boolean circuits}~\cite{bib-circuit}. These are a special class of quantum circuits that map computational basis states to other computational basis states. These are equivalent to classical Boolean functions since manipulating the computational basis states is equivalent to manipulating bit-strings.
 
 \blueout{
-Recall that to implement arbitrary Boolean functions, we need both a NOT and either an OR or an AND operation. The sequence of H-gate, S-gate, S-gate, H-gate, gives us the mapping $\ket{0} \rightarrow \ket{1},\ket{1} \rightarrow \ket{0}$. This thus gives us a way to realize the NOT operation. The Toffoli gate, depicted in Fig.~\ref{toffoli}, provides a way to realize the AND operation by implementing the mapping $\ket{x_0}\ket{x_1}\ket{x_2} \rightarrow \ket{x_0}\ket{x_1}\ket{(x_0 \cdot x_1) \oplus x_2}$. As we can see from Fig.~\ref{toffoli}, Toffoli gates can also be implemented using the Clifford+T gate set. Given these sets of gates, we can therefore realize Boolean operations using the quantum gate set described in Sec.~\ref{Subsec:qubits}. We will call Boolean operations that use the Toffoli gate depicted in Fig.~\ref{toffoli} the \emph{All-Toffoli case}.
+Recall that to implement arbitrary Boolean functions, we need both a NOT and either an OR or an AND operation. The sequence of H-gate, S-gate, S-gate, H-gate, gives us the mapping $\ket{0} \rightarrow \ket{1},\ket{1} \rightarrow \ket{0}$. This thus gives us a way to realize the NOT operation. The Toffoli gate, depicted in Fig.~\ref{toffoli}, provides a way to realize the AND operation by implementing the mapping $\ket{x_0}\ket{x_1}\ket{x_2} \rightarrow \ket{x_0}\ket{x_1}\ket{(x_0 \cdot x_1) \oplus x_2}$. Suppose we set the third qubit to $x_2=0$. The third qubit thus realizes $x_0 \cdot x_1$. As we can see from Fig.~\ref{toffoli}, Toffoli gates can also be implemented using the Clifford+T gate set. Given these sets of gates, we can therefore realize Boolean operations using the quantum gate set described in Sec.~\ref{Subsec:qubits}. We will call Boolean operations that use the Toffoli gate depicted in Fig.~\ref{toffoli} the \emph{All-Toffoli case}.
 }
 
 \blueout{
