@@ -233,7 +233,7 @@ We can see that the above manipulation is made much easier by using the $RTOF_S$
   \begin{algorithmic}[1]
     \Function{PickAssign}{$g_i$}
        \State /* \textit{$g_i$        : A Toffoli gate}
-       \State \textit{$q_a$,$q_b$ : the control qubits to $g_i$} 
+       \State \textit{$q_a$,$q_b$ : the control qubits of $g_i$} 
        \State \textit{ON($f$) : counts the number of fulfilling assignments of a Boolean }*/
        \State \textit{function $f$} */
        \State lower\_index($q_a$,$q_b$) : returns $q_b$ if $b < a$. Otherwise, return $q_b$
@@ -340,9 +340,9 @@ Lines 16-22 describe the process for calculating the phase functions. Here, we f
   We transform the circuit in Fig~\ref{sample} this time using the proposed method. Table \ref{table-sample-new} outlines the actions of Lines 16-22. This time there are two lines for added phase for each Toffoli: (a) denotes when the (a) input is connected to the qubit with a lower index and (b) denotes when the (b) input is connected to the qubit with a lower index. ``Total Phase'' denotes the resulting phase, with the assignment chosen for the Toffoli gate indicated in parentheses after the bit string.
 
 
-  Walking through the example, we can already see the advantages of our method in the first few steps. Unlike in Example~\ref{ex-table}, when we get to $g_4$, because the gates are acting on the state $\ket{0}$ there is no phase added. When we get to $g_6$, we see that both the (a) assignment adds no phase while the (b) assignment adds a phase of $\pi$ to the $\ket{111}$ state, therefore we choose the (a) assignment and the calculation stays free of relative phases. Moving on to $g_7$, we see that both (a) and (b) assignments move the phase function at $g_i$'s ON-set towards $2^{n-1}$, so we choose (a).
+  Walking through the example, we can already see the advantages of our method in the first few steps. Unlike in Example~\ref{ex-table}, when we get to $g_4$, because the gates are acting on the state $\ket{0}$ there is no phase added. When we get to $g_6$, we see that both the (a) assignment adds no phase while the (b) assignment adds a phase of $\pi$ to the $\ket{111}$ state, therefore we choose the (a) assignment and the calculation stays free of relative phases. Moving on to $g_7$, we see that both (a) and (b) assignments create a phase function with the same size ON-set, so we choose (a).
 
-  Moving on to the next step, we take the final $F_{\pi}$ and XOR it with each line of columns $g_1 - g_{13}$. We find that XORing each of these with $F_{\pi}$ produces a Boolean function with an ON-set closer to closer to $2^{n-1}$ than $F_{\pi}$ and so we leave the circuit as is.
+  Moving on to the next step, we take the final $F_{\pi}$ and XOR it with each line of columns $g_1 - g_{13}$. We find that XORing each of these with $F_{\pi}$ produces a Boolean function with an ON-set which is closer to $2^{n-1}$ than $F_{\pi}$ and so we leave the circuit as it is.
 
   Completing the example, we can see that the resulting phase function $F_{\pi} = \overline{x_2} \cdot x_1$ can be implemented with an RTOF/RTOF$^{\dagger}$ pair with a negated input acting on $p$. We thus synthesize the $RTOF$ with negated $\overline{x_2}$ input and set its target bit to the ancilla $p$. We then apply two S gates on $p$ and repeat the same RTOF's inverse RTOF$^{\dagger}$ to uncompute the states.
 

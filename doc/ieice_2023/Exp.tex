@@ -6,12 +6,12 @@
  Our algorithm was implemented using Qiskit\cite{bib-qiskit} and Python. Calculations for the output logic as well as the phase functions were done by operating on Binary Decision Diagram (BDD) representations of Boolean functions in the quantum circuit using the CUDD interface in the TuLiP DD tool\cite{bib-tulip-dd}. The Qiskit classicalfunction functionality was used to generate the relative-phase correction Boolean logic circuits from the calculated BDDs by converting the latter into the appropriate Boolean function in Python. 
 }
 
- \blueout{
+
  A selection of circuits from RevLib\cite{bib-revlib} were then read from REAL format into Qiskit QuantumCircuit
  format\footnote{Documentation for all benchmarks used are available at the following URL
  http://www.revlib.org/realizations.php}. However, some benchmarks do not contain uncomputation gates as required by quantum computation. We can see this in from Fig.~\ref{fig-wd-2009} with the garbage state $\ket{g}$, which are different from their initial states. We therefore modify them from their normal forms by appending any gates that only act on input
  qubits and ancilla qubits in the reverse order that they appear in the circuit.
-}
+
 
  To have a good distribution of circuits, we take benchmarks from RevLib generated with the methods from
  ~\cite{bib-wd-2009} (WD:2009), ~\cite{bib-ftr-2007} (FTR:2007), and ~\cite{bib-mds-2005} (MDS:2005).
@@ -87,7 +87,7 @@
  \blueout{
  Additionally, while we used examples in this paper consisting only of NOT, CNOT,
  and Toffoli gates (NCT), very few circuits in our benchmark set limit themselves to this
- set of gates. Within our benchmarks, we see many that use Multi-Polarity Multiple Control (MPMCT) gates. While these are not in our original set, we can nonetheless get a T-count for them by using the clean-ancilla MPMCT decomposition method in~\cite{bib-rtof}. For MPMCTs implemented without a relative phase, we get a T-count of $8n-17$ for inputs $n \geq 4$ (note that the three-input case is the Toffoli gate that we have already studied here). For MPMCT gates implemented up to a relative phase, we get a T-count of $8n-14$.
+ set of gates. Within our benchmarks, we see many that use Multi-Polarity Multiple Control Toffoli (MPMCT) gates. While these are not in our original set, we can nonetheless get a T-count for them by using the clean-ancilla MPMCT decomposition method in~\cite{bib-rtof}. For MPMCT gates implemented without a relative phase, we get a T-count of $8n-17$ for inputs $n \geq 4$ (note that the three-input case is the Toffoli gate that we have already studied here). For MPMCT gates implemented up to a relative phase, we get a T-count of $8n-14$.
  }
  
  %% To be able to use these benchmarks with our method,
@@ -125,7 +125,7 @@ The numbers from the experiments in Table~\ref{table-results} are as follows:
  
  In addition, there are four sets of comparison numbers: 
  \begin{itemize}[noitemsep,topsep=10pt]
- \item {\it vsToffoli} is $(AllToffoli - Proposed) / AllToffoli$ i.e. this measures the effect of doing the
+ \item {\it vsToffoli} is $(AllTo\mathit{ff}oli - Proposed) / AllTo\mathit{ff}oli$ i.e. this measures the effect of doing the
    Proposed method vs. not doing anything at all.
  \item {\it vsNaive} is $(Naive - Proposed) / Naive$ and measures the effectiveness of introducing the
    $RTOF_S$ and its corresponding input reassignments to the Naive method described in Sec.~\ref{Subsec:Erasing}.
