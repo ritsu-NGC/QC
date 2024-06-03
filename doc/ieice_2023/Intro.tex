@@ -5,10 +5,9 @@
 Boolean functions are often used as essential components in quantum algorithms. These are calculated using the circuit model called
 {\it quantum Boolean circuits}~\cite{bib-circuit}, which are quantum circuits that realize Boolean functions.
 To realize such quantum Boolean circuits, a
-Toffoli gate is often used as a logic primitive. However, as three qubit operations do not occur
-naturally in the two level systems that enable modern quantum computers, these Toffoli gates
-have to be in turn, composed of physically realizable gates, such as the S-gate, CNOT gate, and T-gate. (e.g., the
-Clifford+T~\cite{bib-gates} basis gate set).
+Toffoli gate is often used as a logic primitive. However, as three-qubit operations do not occur
+naturally in the two-level systems that enable modern quantum computers, these Toffoli gates
+have to be in turn, composed of physically realizable gates, such as the S-gate, CNOT gate, and T-gate. (e.g., the Clifford + T~\cite{bib-gates} basis gate set).
 
 As qubits are famously prone to error and perturbation, it is often useful to consider a
 {\it fault-tolerant} implementation of quantum computation, one which could detect and correct
@@ -20,19 +19,18 @@ these T-gates, in addition to that of their inverse the T$^{\dagger}$-gates, is 
 
 {\it Relative-phase Toffoli gates (RTOF)}~\cite{bib-rtof} have been proposed as an alternative
 implementation of a Toffoli gate in the decomposition of a Toffoli gate. An RTOF can
-calculate the same logic function as a Toffoli gate but with a lower T-count by three. However it introduces a
+calculate the same logic function as a Toffoli gate but with a lower T-count by three. However, it introduces a
 {\it relative phase} among its output quantum states, which means
-that the phase introduced is dependent on the component of the quantum state it acts on. Because of the relative
+that the phase introduced is dependent on the component of the quantum state on which it acts. Because of the relative
 phase, we cannot simply replace a Toffoli gate with an RTOF in general. In~\cite{bib-rtof},
-we see an application of this principle in the decomposition of multiple-control
-Toffoli gate using pairs of RTOFs that are inverses of each other.
+we see an application of this principle in the decomposition of multiple control Toffoli gates using pairs of RTOFs that are inverses of each other.
 
 
 \blueout{In this work\footnote{Previous versions of this paper were presented at ISMVL 2023 and RC 2022}, we observe that
 because RTOFs introduce phases of $\{\frac{\pi}{2},\pi,\frac{3\pi}{2}\}$, their phases can be erased by applying
 $S$- and $S^{\dagger}$-gates appropriately, which can drive phases without increasing the T-count. We propose a
-post-synthesis step replacing all Toffoli gates with RTOFs, and then try to erase the added relative phases by
-adding logic to drive appropriate $S$- and $S^{\dagger}$-gates. We identify several cases where Toffoli gates
+post-synthesis step that replaces all Toffoli gates with RTOFs, and then try to erase the added relative phases by
+adding logic to drive the appropriate $S$- and $S^{\dagger}$-gates. We identify several cases where Toffoli gates
 can be replaced by RTOFs without increasing T-count in this manner. We list the main contributions of the paper below.}
 
 
@@ -47,13 +45,13 @@ can be replaced by RTOFs without increasing T-count in this manner. We list the 
 \item Introduction of a heuristic method of assigning inputs to the RTOF in order to simplify the phase function
 \end{itemize}
 
-The paper is structured as follows. Section~\ref{Sec:prelim} provides necessary information
+The paper is structured as follows. Section~\ref{Sec:prelim} provides the necessary information
 to understand this paper. Then, Section~\ref{Sec:previous} explains
 our idea on how to utilize RTOFs to reduce the T-count  
 of quantum Boolean circuits~\cite{bib-sousai} and subsequently correct the phase. Section~\ref{Sec:proposed}
 proposes our enhancements, including a new variant
 of the RTOF as well as an algorithm to reduce the T-count of quantum
 Boolean circuits by simplifying the phase correction logic. We explain our experimental methodology
-and detail our experimental results in Section~\ref{Sec:exp}. Finally
+and detail our experimental results in Section~\ref{Sec:exp}. Finally,
 Section~\ref{Sec:concl} concludes the paper with our future work.  
 
