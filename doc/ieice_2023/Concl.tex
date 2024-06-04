@@ -6,7 +6,7 @@ the resulting relative phase by adding extra logic. We demonstrate that while th
 reduce the T-count, there are also many other cases where the correcting logic adds too much to the T-count. We
 propose several enhancements to mitigate this increase in T-count, including the $RTOF_S$ and a heuristic method
 to assign inputs in order to simplify the overall phase function.
-
+\blueout{
 We find experimentally that with use of mitigation we find more cases where replacing with $RTOF$s shows an
 advantage. However, there remain many cases where even the simplistic Pairwise method outperforms the Proposed
 method. Looking closer at these cases, it is apparent that cases which use uncompute logic are better suited for
@@ -17,4 +17,4 @@ analytically before performing the transformation, or after the fact by selectin
 the lowest T-count. Future topic of research that have resulted from this study include: development of a
 better heuristic to select input assignments, and an analytical method to decide which method to use before
 doing any synthesis.
-
+}
