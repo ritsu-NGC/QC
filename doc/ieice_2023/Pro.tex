@@ -114,7 +114,7 @@ Hereafter, we will use the phrase ``phase function/added phase function \emph{at
 \label{Subsec:Erasing}
 We now present an outline of how to go about replacing the Toffoli gates with RTOFs and erase the relative
 phases. Because it has a lot in common with our proposed method later, we only present its rough outline and then
-illustrate in the subsequent example how it is executed. We subsequently demonstrate what are some inherent issues
+illustrate in the  example that follows how it is executed. We subsequently demonstrate what are some inherent issues
 that will need to be addressed before proposing the full algorithm.
 
 
@@ -223,7 +223,7 @@ We can see that the above manipulation is made much easier by using the $RTOF_S$
 }
 
 \blueout{
-  We select a gate $g_i$ that implements the function $f_{i,j}$ from that set. If we then apply two S-gates after its target bit $q_j$. The added phase function of the whole circuit thus becomes $F_{\pi_{new}} = F_{\pi_{g_1}} \oplus \cdots F_{\pi_{g_{i-1}}} \oplus F_{\pi_{g_i}} \oplus f_{i,j} \oplus \cdots \oplus F_{\pi_{g_n}}$. By commutativity of the XOR, we can also calculate it as $F_{\pi_{new}} = F_{\pi_{g_1}} \oplus \cdots F_{\pi_{g_i}}  \cdots \oplus F_{\pi_{g_n}} \oplus f_{i,j} = F_{\pi} \oplus f_{i,j} $. Again, using the same ON-set heuristic we used for the input assignments three paragraphs above, we thus have a way to reduce the T-count of correcting the resulting total added phase function. For any such $f_{i,j}$, if $F_{\pi} \oplus f_{i,j}$ has an ON-set closer to either 0 or $2^n$ than $F_{\pi}$, we add two S-gates after it. Otherwise, we leave the circuit as is and move on to $g_{i+1}$.
+  We select a gate $g_i$ that implements the function $f_{i,j}$ from that set. If we then apply two S-gates after its target bit $q_j$, the added phase function of the whole circuit thus becomes $F_{\pi_{new}} = F_{\pi_{g_1}} \oplus \cdots F_{\pi_{g_{i-1}}} \oplus F_{\pi_{g_i}} \oplus f_{i,j} \oplus \cdots \oplus F_{\pi_{g_n}}$. By commutativity of the XOR, we can also calculate it as $F_{\pi_{new}} = F_{\pi_{g_1}} \oplus \cdots F_{\pi_{g_i}}  \cdots \oplus F_{\pi_{g_n}} \oplus f_{i,j} = F_{\pi} \oplus f_{i,j} $. Again, using the same ON-set heuristic we used for the input assignments three paragraphs above, we thus have a way to reduce the T-count of correcting the resulting total added phase function. For any such $f_{i,j}$, if $F_{\pi} \oplus f_{i,j}$ has an ON-set closer to either 0 or $2^n$ than $F_{\pi}$, we add two S-gates after it. Otherwise, we leave the circuit as is and move on to $g_{i+1}$.
 }
 
 \begin{algorithm}[t]
