@@ -94,7 +94,7 @@
 Quantum computers internally represent data as \emph{qubits}, which are quantum systems that can
 take on the states $\ket{0}$ and $\ket{1}$.  We can combine these qubits into bit strings to
 create multi-qubit states. In particular, there exists a specific set of these called
-\emph{computational basis states} which are of the form $\ket{x_0}\otimes\ket{x_1}\otimes\cdots\otimes\ket{x_{n-1}}=\ket{\mathbf{x}}$ where $x_{0}x_{1}\cdots{x_{n-1}}=\mathbf{x}$,$\mathbf{x} \in \{0,1\}^n$,
+\emph{computational basis states} which are of the form $\ket{x_0}\otimes\ket{x_1}\otimes\cdots\otimes\ket{x_{n-1}}=\ket{\mathbf{x}}$ where $x_{0}x_{1}\cdots{x_{n-1}}=\mathbf{x}$, for $\mathbf{x} \in \{0,1\}^n$,
 where $n$ is the number of qubits in the system, and $\otimes$ is tensor multiplication between quantum states~\cite{bib-mike-and-ike}. These computational basis states
 can in turn be used in linear combination to express a generalized quantum state
 $\ket{\psi} = \sum_{k \in [0,1]^n} e^{i {\theta}(\mathbf{k})} \ket{\mathbf{k}}, \mathbf{k} \in \{0,1\}^n$, where ${\theta}(\mathbf{k})\in [-\pi,\pi]$ is
@@ -103,7 +103,7 @@ an arbitrary phase that is a function of $k$.
 \emph{Quantum gates} map quantum states $\ket{\psi} = \sum_{k \in [0,1]^n} e^{i {\theta}(k)} \ket{k}$ to
 other quantum states $\ket{\phi} = \sum_{j \in [0,1]^n} e^{i {\theta}(j)} \ket{j}$.
 
-In this paper, we consider the elementary gate set consisting of the $H$-gate, $CNOT$, $T$-gate, $T^{\dagger}$-gate  (the inverse of the $T$-gate), $S$-gate, and $S^{\dagger}$-gate (the inverse of the $S$-gate), known as the \emph{Clifford+T basis gate set}. We describe
+In this paper, we consider the elementary gate set consisting of the $H$-gate, $\mathit{CNOT}$, $T$-gate, $T^{\dagger}$-gate  (the inverse of the $T$-gate), $S$-gate, and $S^{\dagger}$-gate (the inverse of the $S$-gate), known as the \emph{Clifford+T basis gate set}. We describe
 their behavior in Fig. \ref{fig-basis}. In the fault-tolerant paradigm, $T$-gates and $T^{\dagger}$-gates are much more expensive to implement than
 $H$-gate, $CNOT$, $S$-gate, and $S^{\dagger}$-gates. This means that the number of T-gates is key to lowering the cost of
 the implementation. Hereafter, we will refer to the set of the T-gate and the T$^{\dagger}$-gate as ``T-gates'', and the set of the S-gate and the S$^{\dagger}$-gate ``S-gates'', unless otherwise noted.
@@ -184,7 +184,7 @@ Recall that to implement arbitrary Boolean functions, we need both a NOT and eit
 
 \subsection{Relative-Phase Toffoli Gates ($RTOFs$)}
  % \label{sec-rtof}
- % RTOFの論理，位相，コスト
+
 \blueout{
 The Relative-Phase Toffoli gate ($RTOF$)~\cite{bib-rtof} is a relative phase version of the Toffoli gate, depicted in Fig.~\ref{rtof}. Just like the Toffoli gate, it also realizes the Boolean function $(x_0 \cdot x_1) \oplus x_2$. However, it does this at the expense of a relative phase, such that the whole map is $\ket{x_0}\ket{x_1}\ket{x_2} \rightarrow e^{i\theta(x_0,x_1,x_2)} \ket{x_0}\ket{x_1}\ket{(x_0 \cdot x_1) \oplus x_2}$ where $\theta(x_0,x_1,x_2) = \frac{\pi}{2}(x_0 x_1 \overline{x_2}) + \pi (x_0 \overline{x_1}  x_2) + \frac{3\pi}{2} (x_0 x_1 x_2)$. We express $\theta(x_0,x_1,x_2)$ as a truth table in Fig.~\ref{table-rtof}. In exchange for this relative phase, the same Boolean mapping that cost 7 T-gates in Fig.~\ref{rtof} can now be implemented using 4 T-gates in Fig.~\ref{rtof}. The $RTOF$'s inverse, the $RTOF^{\dagger}$, implements the same Boolean mapping, but with a relative phase with the opposite sign. It can be easily checked that the $RTOF^{\dagger}$ may be implemented using the inverse of the gates in Fig.~\ref{rtof}, applied in reverse order. Throughout this work, when we talk about $RTOF$s, we also include $RTOF^{\dagger}$s, unless otherwise noted. Note the double circle control on the input $\ket{x_0}$. This denotes which input is connected to the center CNOT gate. We will come back to this in Section~\ref{Sec:proposed} later. 
 }

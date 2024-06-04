@@ -12,10 +12,10 @@ have to be in turn, composed of physically realizable gates, such as the S-gate,
 As qubits are famously prone to error and perturbation, it is often useful to consider a
 {\it fault-tolerant} implementation of quantum computation, one which could detect and correct
 errors~\cite{bib-mike-and-ike}. Unfortunately, in the fault-tolerant paradigm, T-gates and their
-inverse the T$^{\dagger}$ gates incur much
+inverse the T$^{\dagger}$-gates incur much
 higher cost than other gate types. Therefore, decreasing the number of T-gates is a
 major design consideration when implementing physically realizable quantum computing. The number of
-these T-gates, in addition to that of their inverse the T$^{\dagger}$-gates, is called the \emph{T-count}.
+these T-gates, in addition to the number of their inverse the T$^{\dagger}$-gates, is called the \emph{T-count}.
 
 {\it Relative-phase Toffoli gates (RTOF)}~\cite{bib-rtof} have been proposed as an alternative
 implementation of a Toffoli gate in the decomposition of a Toffoli gate. An RTOF can
@@ -28,9 +28,9 @@ we see an application of this principle in the decomposition of multiple control
 
 \blueout{In this work\footnote{Previous versions of this paper were presented at ISMVL 2023 and RC 2022}, we observe that
 because RTOFs introduce phases of $\{\frac{\pi}{2},\pi,\frac{3\pi}{2}\}$, their phases can be erased by applying
-$S$- and $S^{\dagger}$-gates appropriately, which can drive phases without increasing the T-count. We propose a
-post-synthesis step that replaces all Toffoli gates with RTOFs, and then try to erase the added relative phases by
-adding logic to drive the appropriate $S$- and $S^{\dagger}$-gates. We identify several cases where Toffoli gates
+$S$-gates and $S^{\dagger}$-gates appropriately. These can drive phases without increasing the T-count. We propose a
+post-synthesis step that replaces all Toffoli gates in a quantum Boolean circuit with RTOFs, and then try to erase the added relative phases by
+adding logic to drive the appropriate $S$-gates and $S^{\dagger}$-gates. We identify several cases where Toffoli gates
 can be replaced by RTOFs without increasing T-count in this manner. We list the main contributions of the paper below.}
 
 
