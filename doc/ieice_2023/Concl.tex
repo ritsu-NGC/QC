@@ -1,14 +1,20 @@
  
 \section{Conclusion}
 \label{Sec:concl}
-This paper proposed a method to convert a quantum circuit to use $RTOF$s instead of Toffoli gates, and then take care of
-the relative phase by adding extra logic. We demonstrate that while there are cases where this could reduce
-the T-count, there are also many other cases where the correcting logic adds too much to the T-count. We propose
-several enhancements to mitigate this, including the $RTOF_S$ and a heuristic method to assign inputs in order to
-simplify the overall phase function.
+This paper proposed a method to convert a quantum circuit to use $RTOF$s instead of Toffoli gates, and then erase
+the resulting relative phase by adding extra logic. We demonstrate that while there are cases where this could
+reduce the T-count, there are also many other cases where the correcting logic adds too much to the T-count. We
+propose several enhancements to mitigate this increase in T-count, including the $RTOF_S$ and a heuristic method
+to assign inputs in order to simplify the overall phase function.
 
-We find experimentally that with the mitigation we find more cases where the method shows an advantage. However,
-there remain many cases where even the simplistic Pairwise method outperforms the Proposed method. Looking
-closer at these cases, it is apparent that cases that use uncompute logic are better suited for using this method.
-This suggests that integrating this methodology into a more top to bottom approach to synthesis merits more
-investigation.
+We find experimentally that with use of mitigation we find more cases where replacing with $RTOF$s shows an
+advantage. However, there remain many cases where even the simplistic Pairwise method outperforms the Proposed
+method. Looking closer at these cases, it is apparent that cases which use uncompute logic are better suited for
+using this method. Additionally, even among the cases we tested, there were some cases where we can get a lower
+T-count by using the heuristic input assignment in the Proposed method. This suggests that a practical
+implementation could use some combination of all of these proposals. We conjecture that this can either be done
+analytically before performing the transformation, or after the fact by selecting the implementation that has
+the lowest T-count. Future topic of research that have resulted from this study include: development of a
+better heuristic to select input assignments, and an analytical method to decide which method to use before
+doing any synthesis.
+
