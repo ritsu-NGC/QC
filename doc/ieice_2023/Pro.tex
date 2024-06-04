@@ -344,7 +344,7 @@ Lines 16-22 describe the process for calculating the phase functions. Here, we f
 
   Moving on to the next step, we take the final $F_{\pi}$ and XOR it with each line of columns $g_1 - g_{13}$. We find that XORing each of these with $F_{\pi}$ produces a Boolean function with an ON-set which is closer to $2^{n-1}$ than $F_{\pi}$ and so we leave the circuit as it is.
 
-  Completing the example, we can see that the resulting phase function $F_{\pi} = \overline{x_2} \cdot x_1$ can be implemented with an RTOF/RTOF$^{\dagger}$ pair with a negated input acting on $p$. We thus synthesize the $RTOF$ with negated $\overline{x_2}$ input and set its target bit to the ancilla $p$. We then apply two S gates on $p$ and repeat the same RTOF's inverse RTOF$^{\dagger}$ to uncompute the states.
+  Completing the example, we can see that the resulting phase function $F_{\pi} = \overline{x_0} \cdot x_1$ can be implemented with an RTOF/RTOF$^{\dagger}$ pair with a negated input acting on $p$. We thus synthesize the $RTOF$ with negated $\overline{x_2}$ input and set its target bit to the ancilla $p$. We then apply two S gates on $p$ and repeat the same RTOF's inverse RTOF$^{\dagger}$ to uncompute the states.
 
   %  With 16 total RTOF, the T-count is 64. With a T-count of 104 in the Naive method, we get a T-count savings of 40 gates against the Naive method, and with a T-count of 64 in the All-Toffoli case, we get a T-count savings of 34 against the All-Toffoli case.
     With 16 total RTOF, the T-count is 64. This is 40 less than the Naive method's T-count of 104, and 34 less than the All-Toffoli case's T-count of 98.
