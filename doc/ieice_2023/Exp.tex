@@ -166,13 +166,15 @@ The numbers from the experiments in Table~\ref{table-results} are as follows:
  T-count of the phase correction logic. We see that the benchmarks for FTR:2007 have vastly higher T-counts, on average, than the
  benchmarks taken from the other two sources under the Proposed method.
  }
+ \blueout{
  Finally, vsJust$RTOF_S$ shows only a modest contribution by the heuristic input reassignment, and is many times actually detrimental
  to the overall T-count. This could be due to the highly complicated Boolean function being implemented, and the
  heuristic could be failing as the Boolean functions' ON-set get closer to the $2^{n-1}$ region where it is unclear whether making the ON-set closer to 0 or $2^n$ will make it simpler. This suggests that it needs a more sophisticated heuristic to decide which assignment to take. Despite the present disadvantages, however, we still see that several cases, such as rd73\_312, still have lower T-count using the Proposed method over the vsJust$RTOF_S$ method.
-
- Taken all together, this means that most of the optimization is dominated by the $RTOF$ replacement procedure for gates
+}
+ \blueout{
+   Taken all together, this means that most of the optimization is dominated by the $RTOF$ replacement procedure for gates
  and their uncomputation logic. However, as we can see, there still remain cases where the Proposed method generates circuits with lower T-count than the Pairwise method. This opens up an interesting further topic of research of how to analytically decide \textit{a priori} whether to use the Proposed method, Pairwise method, or the Just$RTOF_S$ method, before running any generation. In the absence of such a method, however, a practical implementation could simply generate separate circuits using the Proposed method, Pairwise method, and Just$RTOF_S$ method, and then compare their T-counts to decide which implementation to use after the fact, at the cost of additional runtime.
-
+}
 
 
 %%% Local Variables:
