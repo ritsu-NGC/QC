@@ -5,6 +5,10 @@ from qiskit import QuantumRegister, ClassicalRegister, QuantumCircuit
 from qiskit.tools.visualization import circuit_drawer
 import math
 def gen_rev_qc(qc,output):
+    # [Question] Is this uncomputation correct?
+    # Sec. 5.1 says the appended gates uncompute the input/ancilla lines while keeping the outputs.
+    # test/check_gen_rev_qc.py checks this with mqt.qcec: with the input and ancilla lines as don't care
+    # (only the output q016 is measured), gen_rev_qc(original) is not_equivalent to the original circuit.
     rev_gates = []
     for gate in qc.data:
         output_qubit = gate[1][-1].register.name + str(gate[1][-1].index)
